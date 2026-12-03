@@ -22,7 +22,7 @@
                  fitted 1,200 trucks. These are demonstration placeholders.
 
    BEFORE LAUNCH, the invented four go back off — showTrustStats,
-   showInstagram, showFinancingClaims and showGalleryCaptions — unless they
+   showFinancingClaims and showGalleryCaptions — unless they
    have been made true by then. Each is one line here.
    ============================================================ */
 
@@ -90,10 +90,18 @@ window.DROOOLY_FLAGS = {
      obvious gate to hang it on rather than shipping a signup to nowhere. */
   showNewsletter: true,
 
-  /* The Instagram section quotes a follower count we do not have and embeds
-     a grid of posts that are not ours. Off until the account is real and the
-     posts are our own work. */
-  showInstagram: true,
+  /* RETIRED 2026-12-02 — the markup is gone, nothing reads this.
+
+     Chris: "remove the Instagram handle from the site, as it's incorrect and
+     we don't have one yet." The section was built entirely around the handle
+     @drooolywheelco and a follower count we never had, so hiding it behind a
+     flag was no longer the right answer — it is deleted, not parked. The
+     footer's Instagram icon went with it on all twelve pages.
+
+     If an account is opened later this comes back as new markup with the real
+     handle and real counts, not by flipping a flag. The key stays so nothing
+     reading it breaks; delete it once you are sure nothing does. */
+  showInstagram: false,
 
   /* The whole financing story, not just its claims. Off until a lender has
      approved us -- see PAYMENTS.md. showFinancingClaims below still governs
@@ -106,11 +114,13 @@ window.DROOOLY_FLAGS = {
      which the local trucks fitted between November and March will supply. */
   showBuildGallery: true,
 
-  /* The tyre catalogue lists seven makers. We are only pursuing two accounts
-     right now -- Fury and Venom Power -- so only those two are shown. The
-     other five stay in tires.js and data/tires/ untouched and come back with
-     one value. */
-  showAllTireBrands: true,
+  /* OFF as of 2026-12-02, Chris's call. The tyre wall shows the four makers
+     we are actually pursuing — Fury, Venom Power, Falken and BFGoodrich — and
+     not Nitto, Toyo, Mickey Thompson or AMP, which were never chased and
+     whose logos on our page would claim a line we cannot source. The four
+     live ones are listed in catalog.js's TIRE_LIVE; flipping this to true
+     shows all eight again. All eight stay in tires.js and data/tires/. */
+  showAllTireBrands: false,
 
   /* RETIRED 2026-11-09 — nothing reads this any more.
 

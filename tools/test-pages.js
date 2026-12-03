@@ -160,17 +160,31 @@ section('the renderer runs at all');
 
 section('every tire brand page renders — tire.html was blank for all 7');
 {
-  /* Only the brands actually shown. catalog.js filters the lineup to Fury and
-     Venom Power while showAllTireBrands is false; the other five are still in
+  /* Only the brands actually shown. catalog.js filters the lineup with
+     TIRE_LIVE while showAllTireBrands is false; the rest are still in
      tires.js and render nothing, so asserting their sizes appear would fail
-     on a page that is correctly empty. Kept in sync with TIRE_LIVE. */
-  const TIRE_LIVE = ['fury', 'venom-power'];
+     on a page that is correctly empty. Kept in sync with TIRE_LIVE.
+
+     Chris, 2026-12-02: Nitto, Toyo, Mickey Thompson and AMP came off — we
+     hold no account with any of them and a logo on the tyre wall claims a
+     line we can source. Fury, Venom Power, Falken and BFGoodrich stay. */
+  const TIRE_LIVE = ['fury', 'venom-power', 'falken', 'bfgoodrich'];
   const LIVE = TIRES.filter(b => TIRE_LIVE.indexOf(b.slug) >= 0);
-  ok('the live tyre lineup is the two we are pursuing',
-    LIVE.map(b => b.slug).sort(), ['fury', 'venom-power']);
-  ok('and catalog.js agrees with this list',
-    /TIRE_LIVE = \["fury", "venom-power"\]/.test(
-      fs.readFileSync(path.join(ROOT, 'catalog.js'), 'utf8')), true);
+  ok('the live tyre lineup is the four we are pursuing',
+    LIVE.map(b => b.slug).sort(), ['bfgoodrich', 'falken', 'fury', 'venom-power']);
+  /* A tyre brand we show must have a mark to show — AMP had none, which is
+     part of why it came off. */
+  ok('and every live brand has a logo on disk',
+    LIVE.filter(b => !b.logo || !fs.existsSync(path.join(ROOT, b.logo)))
+      .map(b => b.slug), []);
+  /* Read the real array rather than matching a hardcoded spelling of it, so
+     changing the lineup means editing TIRE_LIVE and this list, not a regex. */
+  const catSrc = fs.readFileSync(path.join(ROOT, 'catalog.js'), 'utf8');
+  const m = catSrc.match(/TIRE_LIVE\s*=\s*\[([^\]]*)\]/);
+  const inCatalog = m
+    ? m[1].split(',').map(x => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean).sort()
+    : ['TIRE_LIVE not found in catalog.js'];
+  ok('and catalog.js agrees with this list', inCatalog, TIRE_LIVE.slice().sort());
 
   const broke = [], empty = [], badLink = [];
   LIVE.forEach(b => {
@@ -307,20 +321,20 @@ section('the pre-launch flags are wired, and prices really are off');
   const EXPECTED = {
     showPrices: true, showFinancingClaims: true, showTrustStats: true,
     showMountBalance: true, showUnsignedBrandLogos: true, showNewsletter: true,
-    showInstagram: true, showFinancing: true, showBuildGallery: true,
-    showAllTireBrands: true, showGalleryCaptions: true
+    showInstagram: false, showFinancing: true, showBuildGallery: true,
+    showAllTireBrands: false, showGalleryCaptions: true
   };
   ok('every flag is at its intended launch value',
     Object.keys(EXPECTED).filter(k => declared[k] !== EXPECTED[k])
       .map(k => k + ' is ' + declared[k] + ', expected ' + EXPECTED[k]), []);
 
-  /* The four that are demonstration placeholders, not facts. A shop that has
+  /* The ones that are demonstration placeholders, not facts. A shop that has
      not opened has not fitted 1,200 trucks; we have no lender, no Instagram
      account of our own, and the gallery captions were invented before
      tools/build-gallery.js started reading them off the brand records.
      This does not fail while the site is a demo — it prints the list so the
      answer to "what has to come off before launch" is never a memory. */
-  const INVENTED = ['showTrustStats', 'showInstagram', 'showFinancingClaims'];
+  const INVENTED = ['showTrustStats', 'showFinancingClaims'];
   const liveInvented = INVENTED.filter(k => declared[k]);
   if (liveInvented.length) {
     console.log('  NOTE demo-only claims currently visible: ' + liveInvented.join(', '));
@@ -762,6 +776,35 @@ section('the showcase lineup is one row of wheels, not a row plus a photograph')
   });
   ok('every card has its art on disk', missing, []);
   ok('every card floats on the stage rather than filling it', opaque, []);
+}
+
+section('the site claims no social account we do not have');
+{
+  /* Chris, 2026-12-02: "remove the Instagram handle from the site, as it's
+     incorrect and we don't have one yet." The handle @drooolywheelco was on
+     every page twice — the homepage's Instagram section, built around it and
+     a follower count we never had, and the footer icon on all twelve pages.
+
+     This guards the handle itself rather than the word "instagram", because
+     the icon asset and the word are fine; naming an account we do not own is
+     not. If an account is opened later, update the handle here with it. */
+  const HANDLE = 'drooolywheelco';
+  const offenders = [];
+  fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort().forEach(f => {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    /* Facebook carries the same handle and the same problem — it answers 400
+       — but Chris asked about Instagram, so only Instagram is asserted here.
+       Widen this to the bare handle once he has decided on Facebook. */
+    const hay = html.toLowerCase();
+    if (hay.includes('instagram.com/' + HANDLE) || hay.includes('@' + HANDLE)) {
+      offenders.push(f);
+    }
+  });
+  ok('no page links an Instagram account we do not own', offenders, []);
+
+  const flags = fs.readFileSync(path.join(ROOT, 'site-flags.js'), 'utf8');
+  ok('and the flag that used to show it stays off',
+    /showInstagram:\s*false/.test(flags), true);
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

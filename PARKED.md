@@ -223,10 +223,18 @@ identify products we can source, and that we remove a listing on request.
 Flip it to `false` and every mark becomes plain type again with no other
 change — `brandMark()` in `catalog.js` is still the single gate.
 
-### `showInstagram` — the whole section
+### `showInstagram` — ⚠️ NOT PARKED ANY MORE, DELETED 2026-12-02
 
-Not just the counts. The section quotes a follower count we do not have and
-embeds a grid of posts that are not ours. Back when the account is real.
+Chris: *"remove the Instagram handle from the site, as it's incorrect and we
+don't have one yet."* `@drooolywheelco` does not exist, so there was nothing
+to park: the homepage section was built around that handle and a follower
+count (438 posts / 41.2k followers / 163 following) we never had, and the
+footer icon on all twelve pages pointed at the same account. Both are gone
+from the markup, not hidden behind the flag.
+
+If an account is opened later this comes back as NEW markup with the real
+handle and real counts. Do not restore the old section — its content was the
+part that was wrong. `tools/test-pages.js` fails if the handle reappears.
 
 ### `showFinancing` — the whole financing story
 
@@ -247,11 +255,20 @@ JTX Forged's customer-gallery photos and the page *credits them as such* —
 presenting someone else's truck as ours with an invented caption. Still
 third-party photography, still on the checklist, but not dishonest.
 
-### `showAllTireBrands` — down to the two we are pursuing
+### `showAllTireBrands` — down to the four we are pursuing
 
-`TIRE_LIVE = ["fury", "venom-power"]` in `catalog.js`. AMP, BFGoodrich,
-Falken, Mickey Thompson, Nitto and Toyo stay in `tires.js` and
+`TIRE_LIVE = ["fury", "venom-power", "falken", "bfgoodrich"]` in `catalog.js`.
+AMP, Mickey Thompson, Nitto and Toyo stay in `tires.js` and
 `data/tires/*.json` untouched.
+
+**Widened to four on 2026-12-02**, Chris's call: *"I don't think you're going
+to have accounts with most of these, like Nitto and Toyo... We could do Fury,
+Venom, Falken and BF."* Falken and BFGoodrich joined the two we already
+showed; the other four came off. The reasoning is worth keeping: a maker's
+logo on the tyre wall is a claim we can source that line, and three of those
+four were never chased. AMP also had no logo on file at all — amptires.com
+answers 403 to anything that is not a browser — so it was showing as plain
+type beside seven real marks.
 
 Corrections made while doing it, all from the brands' own sites:
 

@@ -1342,8 +1342,16 @@
 
   // ---- tires ----
   /* The tyre lineup we are actually pursuing. Everything else stays in
-     tires.js; flip showAllTireBrands to show all seven makers again. */
-  var TIRE_LIVE = ["fury", "venom-power"];
+     tires.js; flip showAllTireBrands to show all eight makers again.
+
+     Chris, 2026-12-02: "I don't think you're going to have accounts with most
+     of these, like Nitto and Toyo... We could do Fury, Venom, Falken and BF.
+     Let's just leave those ones on there for now." Nitto, Toyo, Mickey
+     Thompson and AMP come off until an account is real — a tyre wall is a
+     claim about what we can source, and three of those four were never
+     pursued. Nothing is deleted: all eight stay in tires.js and data/tires/,
+     and this line is how they come back. */
+  var TIRE_LIVE = ["fury", "venom-power", "falken", "bfgoodrich"];
   var TIRES = (window.TIRES || []).filter(function (b) {
     return DF("showAllTireBrands") || TIRE_LIVE.indexOf(b.slug) >= 0;
   });

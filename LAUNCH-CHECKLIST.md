@@ -225,11 +225,16 @@ each one is a phone call away from being better.
   photo strip because `builds-data.js` has no `utv` entry. Correct behaviour, but it means
   the newest lane is the one with no proof underneath it.
 
-- 🟡 **4.28 · The Instagram links point at instagram.com/drooolywheelco.** They were all
-  `href="#"`, which reads as broken when a client clicks one, so they now go to the handle
-  the page already prints in three places. Nobody has confirmed that account exists or is
-  the right one — check before launch, and note the follower counts on that section are
-  still fabricated (see 1.x).
+- 🟢 **4.28 · RESOLVED 2026-12-02 — the Instagram handle is off the site.** Chris:
+  *"remove the Instagram handle from the site, as it's incorrect and we don't have one
+  yet."* Nobody had ever confirmed `@drooolywheelco` existed, and it does not. Removed in
+  two places: the homepage's whole Instagram section, which was built around the handle
+  and a follower count (438 posts / 41.2k followers / 163 following) we never had, and the
+  footer icon on all twelve pages. It is deleted rather than flagged off — a section whose
+  entire content is a handle we do not own has nothing to park. `showInstagram` is retired
+  in `site-flags.js` and `tools/test-pages.js` fails if the handle reappears on any page.
+  If an account is opened later it comes back as new markup with the real handle and real
+  counts, not by flipping a flag.
 
 - 🟢 **4.29 · The phone number is settled — the 602 cell stays. Decided 2026-10-08.**
   Chris: *"my number isn't going to change. It's my phone number, my personal number…
@@ -288,9 +293,15 @@ each one is a phone call away from being better.
 - 🔴 **4.34 — the Facebook link is a guess.** The footer's Follow column now carries an
   Instagram mark (real: `instagram.com/drooolywheelco`) and a Facebook mark pointing at
   `facebook.com/drooolywheelco`, which was assumed from the Instagram handle and has not
-  been verified. Nobody supplied a Facebook URL. Either confirm the page exists at that
-  handle, replace the URL, or delete the Facebook mark — a social icon that 404s on a
-  shop's own footer is worse than no icon. The handle appears in all eight page footers.
+  been verified. Nobody supplied a Facebook URL.
+
+  **Checked 2026-12-02: `facebook.com/drooolywheelco` answers 400.** That page does not
+  exist, so this is no longer a guess — it is a dead link live on the site. The Instagram
+  mark beside it came off the same day (4.28) for the same reason; this one was left in
+  place only because Chris asked specifically about Instagram and a Facebook page may
+  exist at some other URL. **Decide one of two things:** supply the real Facebook URL, or
+  delete the mark, which empties the footer's Follow column on all twelve pages. Leaving
+  it is the one option that ships a known-404 icon on a shop's own footer.
 
 - 🔴 **4.35 — the vehicle bolt-pattern table is researched, not verified.**
   `data/fitment/vehicle-bolt-patterns.json` carries 97 entries across 15 makes,
