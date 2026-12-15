@@ -290,18 +290,36 @@ body{background:var(--ink);color:var(--white);
   border-radius:50%;background:var(--blue-2)}
 
 /* ================= 5. inside the wheel ====================== */
-.inside{background:linear-gradient(180deg,var(--ink),#0d0d11)}
-.inside__g{display:grid;gap:clamp(20px,3vw,46px);align-items:center;
-  grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px)}
-.cap{text-align:center}
-.cap img{width:100%;aspect-ratio:1;object-fit:contain;
-  filter:drop-shadow(0 14px 22px rgba(0,0,0,.7))}
-.cap span{display:block;margin-top:8px;font-size:11.5px;color:var(--bone)}
-.spec{display:grid;gap:14px;margin-top:22px}
-.spec div{display:flex;justify-content:space-between;gap:14px;
-  padding-bottom:12px;border-bottom:1px solid rgba(143,146,151,.16);font-size:13.5px}
-.spec dt{color:var(--steel)}.spec dd{color:var(--white);text-align:right}
+.inside{position:relative;height:400svh;background:#08090d}
+.inside .screen{position:sticky;top:0;height:100svh;overflow:hidden;text-align:center;
+  background:radial-gradient(ellipse 65% 44% at 50% 56%,#21334c,#0e1520 60%,transparent)}
+.inside canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.inside__photo,.inside__shadow{position:absolute;left:50%;transform:translateX(-50%);
+  width:var(--size,min(84vw,52svh))}
+.inside__photo{top:54%;transform:translate(-50%,-50%)}
+.inside__shadow{top:calc(54% + var(--size,min(84vw,52svh)) * .494);
+  height:6svh;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse closest-side,#000 15%,transparent)}
+.inside h2{position:absolute;top:max(16%,80px);width:100%;font-size:min(10vw,9svh,144px)}
+.inside h2 span{position:absolute;left:0;width:100%}
+.inside h2 span+span,.inside p{opacity:0}
+.inside ul{position:absolute;inset:0;list-style:none;display:flex;justify-content:center;
+  align-items:flex-start;padding-top:84svh;gap:min(3vw,50px);
+  font:700 clamp(11px,2.5vw,20px)/1 Saira,Inter,sans-serif;
+  font-variation-settings:"wdth" 80;text-transform:uppercase;letter-spacing:.045em}
+.inside li{white-space:nowrap}
+.inside [data-labels] li{position:absolute;transform:translate(-50%,-100%)}
+.inside [data-labels] li::before,.inside [data-labels] li::after{
+  content:"";position:absolute;left:50%;top:calc(100% + 7px);width:1px;
+  height:var(--line);background:#c6dcff}
+.inside [data-labels] li::after{top:calc(100% + 7px + var(--line));width:6px;height:6px;
+  transform:translate(-50%,-50%);border-radius:50%;background:var(--blue-2);box-shadow:0 0 0 1px white}
+.inside p{position:absolute;bottom:5%;width:100%;color:var(--white)}
+@media(max-height:520px){
+  .inside h2{top:18%;font-size:min(9vw,7svh)}
+  .inside ul{font-size:12px}
+  .inside p{bottom:2%;font-size:12px}
+}
 
 /* ================= 6. brands ================================ */
 .brands__row{display:flex;flex-wrap:wrap;padding-top:8px}
@@ -537,28 +555,18 @@ body{background:var(--ink);color:var(--white);
   </div>
 </section>
 
-<section class="sec inside" id="inside">
-  <div class="sec__head">
-    <p class="t-eyebrow">Inside the wheel</p>
-    <h2 class="h-display sec__h">The part you only<br><em>see up close.</em></h2>
-  </div>
-  <div class="inside__g">
-    <div>
-      <p class="t-body">Floating centre caps sit on a bearing so the logo stays upright while the wheel
-        turns. They are a finish choice, not a fitment one, which means you pick them last and they
-        never change what bolts up.</p>
-      <dl class="spec">
-        <div><dt>Cap style</dt><dd>Floating, fixed or recessed</dd></div>
-        <div><dt>Finishes</dt><dd>Gloss black, machined, custom colour</dd></div>
-        <div><dt>Hardware</dt><dd>Exposed or hidden fastener</dd></div>
-        <div><dt>Beadlock</dt><dd>Simulated or true, by model</dd></div>
-      </dl>
-    </div>
-    <div class="caps">
-      <div class="cap"><img src="w/cap-black.webp" alt="Floating centre cap in gloss black"><span>Gloss black</span></div>
-      <div class="cap"><img src="w/cap-machined.webp" alt="Floating centre cap, machined face"><span>Machined</span></div>
-      <div class="cap"><img src="w/cap-purple.webp" alt="Floating centre cap in custom purple"><span>Custom colour</span></div>
-    </div>
+<section class="inside" id="inside" aria-label="Inside the wheel">
+  <div class="screen">
+    <div class="inside__shadow"></div>
+    <img class="inside__photo" src="studio/silencer.webp" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="h-display">
+      <span>Inside the <em>wheel.</em></span>
+      <span>Five <em>parts.</em></span>
+      <span>Back <em>together.</em></span>
+    </h2>
+    <ul><li>Tire</li><li>Wheel</li><li>Hub</li><li>Lug nuts</li><li>Center cap</li></ul>
+    <p class="t-body">We check fitment before you order.</p>
   </div>
 </section>
 
@@ -921,6 +929,35 @@ uniform sampler2D photo, surface, face;
 uniform bool mirror, configured;
 uniform float time, rimScale;
 uniform vec3 keyColor;
+#ifdef EXPLODED
+uniform int part;
+uniform float lift;
+// Local coordinates in the Silencer photograph, measured from the top left.
+float ellipse(vec2 p, vec2 center, vec2 axes){
+  return (length((p-center)/axes)-1.)*min(axes.x,axes.y);
+}
+float partEdge(vec2 p, float rim){
+  if(part==1) return -rim;
+  float hub = ellipse(p,vec2(550.,479.),vec2(167.,211.));
+  if(part==2) return max(rim,-hub);
+  float cap = ellipse(p,vec2(573.,472.),vec2(107.,123.));
+  if(part==5) return cap;
+  // The projecting nuts narrow on the far side of the bolt circle.
+  const vec4 bolts[10] = vec4[10](
+    vec4(565.,326.,24.,22.), vec4(642.,357.,21.,22.),
+    vec4(686.,429.,13.,25.), vec4(686.,514.,13.,25.),
+    vec4(644.,590.,21.,22.), vec4(569.,622.,25.,26.),
+    vec4(492.,593.,27.,29.), vec4(446.,516.,28.,26.),
+    vec4(444.,426.,28.,27.), vec4(490.,353.,27.,26.)
+  );
+  float nuts = 1000.;
+  for(int i=0;i<10;i++){
+    nuts = min(nuts,ellipse(p,bolts[i].xy,bolts[i].zw));
+  }
+  if(part==4) return max(nuts,-cap);
+  return max(hub,-min(nuts,cap));
+}
+#endif
 varying vec3 photoUV;
 varying vec3 eye;
 void main(){
@@ -935,6 +972,16 @@ void main(){
   // replace the metal and openings together, including in the mirror.
   vec2 rim = (coord-vec2(.575,.5))/vec2(.324,.394);
   float radius = length(rim);
+  #ifdef EXPLODED
+    if(part!=0){
+      float edge = partEdge(vec2(coord.x,1.-coord.y)*960.,(radius-1.)*311.);
+      float aa = max(.5,fwidth(edge)*.5);
+      if(edge>aa) discard;
+      art.a *= 1.-smoothstep(-aa,aa,edge);
+      art.rgb += lift*vec3(.13,.24,.41)*(1.-smoothstep(0.,4.,abs(edge)));
+    }
+    if(mirror) art.a *= 1.-lift;
+  #endif
   if(configured && radius<1.01){
     // Keep the outside tyre diameter fixed for the size comparison.
     rim /= rimScale;
@@ -970,7 +1017,7 @@ void main(){
    resting sight lines. The DOM supplies the square and the contact point. */
 var WheelRelief = (function(){
   "use strict";
-  function create(T,canvas,refresh){
+  function create(T,canvas,refresh,parts){
     var renderer = new T.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
     renderer.autoClear = false;
     var scene = new T.Scene(), camera = new T.PerspectiveCamera(2*Math.atan(1/3)*180/Math.PI,1,.1,10);
@@ -987,14 +1034,18 @@ var WheelRelief = (function(){
       restEye:{value:new T.Vector3(0,0,3)},relief:{value:.32},
       time:{value:0},rimScale:{value:1},keyColor:{value:new T.Vector3()}
     };
+    var reflection;
+    if(parts) Object.assign(shared,parts);
     [true,false].forEach(function(mirror){
       var material = new T.ShaderMaterial({
+        defines:parts ? {EXPLODED:1} : {},
         uniforms:Object.assign({mirror:{value:mirror}},shared),
         vertexShader:document.getElementById("relief-vertex").textContent,
         fragmentShader:document.getElementById("relief-fragment").textContent,
         transparent:true,depthWrite:!mirror,side:T.DoubleSide,forceSinglePass:true
       });
       var mesh = new T.Mesh(geometry,material);
+      if(mirror) reflection = mesh;
       mesh.renderOrder = mirror ? 0 : 1;
       scene.add(mesh);
     });
@@ -1007,6 +1058,7 @@ var WheelRelief = (function(){
       var surface = texture("studio/"+name+"-map.webp");
       var face = finish ? texture("wheels/"+name+"-front-"+finish+".webp") : photo;
       if(!photo.image || !surface.image || !face.image) return false;
+      if(parts) reflection.visible = parts.lift.value<1;
       shared.photo.value = photo;
       shared.surface.value = surface;
       shared.face.value = face;
@@ -1184,6 +1236,107 @@ var WheelRelief = (function(){
     }).catch(function(error){console.warn("Wheel relief unavailable",error);});
   },{rootMargin:"100% 0px"});
   preload.observe(root);
+})();
+</script>
+<script type="module">
+(function(){
+  "use strict";
+  var root = document.getElementById("inside"), screen = root.querySelector(".screen");
+  var photo = root.querySelector("img"), shadow = root.querySelector(".inside__shadow");
+  var titles = root.querySelectorAll("h2 span"), note = root.querySelector("p");
+  var list = root.querySelector("ul"), labels = list.children;
+  var parts = {part:{value:0},lift:{value:0}}, light = [1,1.04,1.14];
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var renderer, frame, width, height, size, visible = false, loading = false;
+  // Photo center and vertical radius of each mask, in source pixels.
+  var masks = [[480,480,474],[552,480,378],[550,479,211],[568,475,177],[573,472,123]];
+  function ease(p,start,end){
+    var t = Math.max(0,Math.min(1,(p-start)/(end-start)));
+    return t*t*(3-2*t);
+  }
+  function mix(a,b,t){return a+(b-a)*t;}
+  function invalidate(){
+    if(visible && !frame) frame = requestAnimationFrame(render);
+  }
+  function resize(){
+    width = screen.clientWidth;
+    height = screen.clientHeight;
+    size = Math.min(width*.84,height*.52);
+    screen.style.setProperty("--size",size+"px");
+    if(renderer) renderer.resize(width,height);
+    invalidate();
+  }
+  function render(){
+    frame = 0;
+    if(!visible) return;
+    var p = Math.max(0,Math.min(1,-root.getBoundingClientRect().top/Math.max(1,root.offsetHeight-height)));
+    var open = ease(p,.14,.42)-ease(p,.62,.88);
+    if(reduced.matches) open = open>.5 ? 1 : 0;
+    var intro = ease(p,.12,.21), closing = ease(p,.62,.71);
+    titles[0].style.opacity = 1-intro;
+    titles[1].style.opacity = intro-closing;
+    titles[2].style.opacity = closing;
+    note.style.opacity = ease(p,.88,.96);
+
+    var compact = width<height || width<580;
+    var span = Math.min(width,height*2.08), left = (width-span)/2;
+    var row = compact ? [.26,.74,.18,.51,.83] : [.16,.43,.63,.78,.92];
+    var scale = compact ? [.43,.5,.65,.68,.83] : [.25,.28,.34,.35,.39];
+    var lift = ease(open,0,.28);
+    var time = reduced.matches ? 0 : .8+p*7.8;
+    var ready = false;
+    if(renderer){
+      renderer.clear();
+      parts.lift.value = lift;
+      parts.part.value = 0;
+      if(!open){
+        ready = renderer.draw({x:width/2-size/2,y:height*.46-size/2,size:size},
+          "silencer",null,light,0,0,time);
+      }
+    }
+    if(renderer && open){
+      masks.forEach(function(mask,i){
+        var x = left+span*row[i];
+        var y = height*(compact ? (i<2 ? .46 : .79) : .59);
+        var target = Math.min(span*scale[i],height*(compact ? .24 : .42)*480/mask[2]);
+        var side = mix(size,target,open);
+        // WheelRelief takes the bottom left of the original, untrimmed square.
+        var box = {size:side,x:mix((width-size)/2,x-target*mask[0]/960,open),
+          y:mix(height*.46-size/2,height-y-target*(1-mask[1]/960),open)};
+        parts.part.value = i+1;
+        var yaw = reduced.matches ? 0 : open*(i-2)*.042;
+        ready = renderer.draw(box,"silencer",null,light,yaw,0,time+open*i*.32);
+        var label = labels[i].style;
+        var radius = side*mask[2]/960;
+        var gap = Math.min(height*(compact ? .045 : .065),span*.055);
+        label.left = (box.x+side*mask[0]/960)+"px";
+        label.top = (height-box.y-side*(1-mask[1]/960)-radius-gap)+"px";
+        label.setProperty("--line",(gap+radius*.12-7)+"px");
+      });
+    }
+    photo.hidden = ready;
+    shadow.style.opacity = ready ? 1-lift : 1;
+    var annotated = ready && open>.82;
+    list.toggleAttribute("data-labels",annotated);
+    list.style.opacity = !ready ? 1 : .65+.35*(annotated ? ease(open,.82,.98) : 1-ease(open,.67,.82));
+  }
+  new IntersectionObserver(function(entries){
+    visible = entries[0].isIntersecting;
+    if(!visible) return;
+    invalidate();
+    if(renderer) return;
+    if(!loading){
+      loading = true;
+      import("https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js").then(function(T){
+        renderer = WheelRelief.create(T,root.querySelector("canvas"),invalidate,parts);
+        resize();
+      }).catch(function(error){console.warn("Inside wheel relief unavailable",error);});
+    }
+  },{rootMargin:"60% 0px"}).observe(root);
+  new ResizeObserver(resize).observe(screen);
+  window.addEventListener("scroll",invalidate,{passive:true});
+  reduced.addEventListener("change",invalidate);
+  resize();
 })();
 </script>
 <script>
