@@ -84,16 +84,7 @@ body{background:var(--ink);color:var(--white);
   background:radial-gradient(ellipse 58% 74% at 50% 52%,
     rgba(5,5,10,0) 24%,rgba(5,5,10,.74) 62%,#05050a 100%)}
 
-/* White neon, not blue: the building already wears blue along the
-   roofline and a blue sign would sink into it. Positioned against the
-   film itself, not the viewport, so it stays on the roof at any size. */
-.hero__sign{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0}
-.hero__sign i{display:block;width:100%;aspect-ratio:1180/190;background:#fff;
-  -webkit-mask:url(logo-ink.png) center/contain no-repeat;
-          mask:url(logo-ink.png) center/contain no-repeat;
-  filter:drop-shadow(0 0 5px rgba(255,255,255,.92))
-         drop-shadow(0 0 16px rgba(150,195,255,.8))
-         drop-shadow(0 0 42px rgba(7,91,230,.6))}
+
 
 .hero__msgs{position:absolute;inset:0;z-index:3;
   padding:84px var(--gutter) calc(150px + var(--bar));
@@ -165,54 +156,112 @@ body{background:var(--ink);color:var(--white);
 .rule{height:1px;background:linear-gradient(90deg,rgba(143,146,151,.35),transparent)}
 
 /* ================= 2. choose your wheel ===================== */
-.wheels{background:linear-gradient(180deg,var(--ink) 0%,#0e0e12 45%,var(--ink) 100%)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{padding:9px 16px;border-radius:999px;font:500 13px Inter,sans-serif;
-  color:var(--bone);background:rgba(143,146,151,.12);
-  border:1px solid rgba(143,146,151,.2);cursor:pointer;
-  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
-.chip[data-on="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
-.rail{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:4px 0 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 clamp(248px,25vw,330px);scroll-snap-align:start;
-  border-radius:20px;padding:22px 20px 20px;background:
-  radial-gradient(120% 70% at 50% 0%,rgba(52,132,255,.12),transparent 60%),#121216;
-  border:1px solid rgba(143,146,151,.16);
-  transition:transform .55s var(--ease),border-color .4s var(--ease)}
-.card:hover{transform:translateY(-6px);border-color:rgba(52,132,255,.45)}
-.card[hidden]{display:none}
-/* the wheel sits ON a floor: contact shadow under it, a reflection
-   below that, and it turns a little as the rail moves */
-.stage{position:relative;height:clamp(190px,17vw,232px);margin-bottom:16px;
-  display:grid;place-items:end center}
-.stage__w{width:84%;aspect-ratio:1;object-fit:contain;position:relative;z-index:2;
-  transform:rotate(var(--spin,0deg));transition:transform .1s linear;
-  filter:drop-shadow(0 18px 26px rgba(0,0,0,.72))}
-.stage__sh{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
-  width:70%;height:16px;z-index:1;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.85),transparent 70%);
-  filter:blur(5px)}
-.stage__rf{position:absolute;bottom:-56px;left:50%;width:84%;aspect-ratio:1;
-  transform:translateX(-50%) scaleY(-.42);transform-origin:top center;
-  object-fit:contain;opacity:.2;filter:blur(2.4px);
-  -webkit-mask-image:linear-gradient(#000,transparent 55%);
-          mask-image:linear-gradient(#000,transparent 55%);pointer-events:none}
-.card__b{font:700 11px Saira,Inter,sans-serif;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--blue-2)}
-.card__m{font-family:Saira,Inter,sans-serif;font-weight:800;
-  font-variation-settings:"wdth" 78;font-size:clamp(19px,1.8vw,24px);
-  text-transform:uppercase;line-height:1;margin:6px 0 10px;color:var(--white)}
-.card__r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tag{font-size:11px;padding:4px 9px;border-radius:6px;color:var(--bone);
-  background:rgba(143,146,151,.14)}
-.card__f{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:12px;border-top:1px solid rgba(143,146,151,.16)}
-.card__p{font:600 14px Inter,sans-serif;color:var(--white)}
-.card__p small{display:block;font-weight:400;font-size:11px;color:var(--steel)}
-.dots{display:flex;gap:5px}
-.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
-
+.wheels{position:relative;height:190svh}
+.wheels .screen{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
+  --seam:53%;--panel:clamp(320px,35vw,464px);
+  background:radial-gradient(ellipse 74% 51% at 50% var(--seam),#4284ce80,transparent),
+    linear-gradient(#152437 var(--seam),#314358 65%,#101721 88%,#08090c)}
+.wheels .screen::before,.wheels .screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2}
+.wheels .screen::before{height:var(--seam);
+  background:linear-gradient(#010916cc,transparent 68%,#021a4433 96%,#020b21aa),
+    repeating-linear-gradient(90deg,#00184366 0 2px,#fff2 4px,#ffffff09 6px,transparent 8px 19px,#00123e44 22px 24px),
+    radial-gradient(ellipse at 50% 100%,#459aff,#075be6 55%,#031e5b);
+  border-bottom:4px solid #07152a;box-shadow:0 4px 12px #050d19,0 8px 50px #2984ff88}
+.wheels .screen::after{background:radial-gradient(ellipse at center,transparent 46%,#0006),
+  url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.81' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.12' d='M0 0h180v180H0z'/%3E%3C/svg%3E") 0 0/180px}
+.wheels canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wheels button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.wheels :focus-visible{outline:3px solid white;outline-offset:3px}
+.wheels [hidden]{display:none!important}
+.wheels__title{position:absolute;top:max(84px,16%);width:100%;text-align:center;text-shadow:0 3px 22px #00153499}
+.wheels__title h2{font-size:min(8vw,12svh,152px)}
+.wheels__title span{display:inline-block;opacity:0;transform:translateY(.52em);
+  transition:opacity .7s,transform .85s var(--ease)}
+.wheels__title span:nth-child(2){transition-delay:.09s}
+.wheels__title span:last-child{transition-delay:.18s}
+.wheels[data-in] .wheels__title span{opacity:1;transform:none}
+.wheels__title p{margin-top:1.8svh;color:var(--white)}
+.wheels .pick,.wheels .inspect{position:absolute;left:var(--x);top:var(--foot);
+  width:var(--size);aspect-ratio:1;transform:translate(-50%,-100%);border-radius:50%}
+.wheels .pick{--foot:74%;--size:min(20vw,35svh)}
+.wheels .pick:nth-child(even){--foot:63%;--size:min(16.8vw,28svh)}
+.wheels .pick:nth-child(3){--foot:77%;--size:min(21.5vw,37svh)}
+.wheels .pick::before,.wheels .inspect::before{content:"";position:absolute;inset:91% -16% -8%;
+  background:radial-gradient(ellipse 25% 12% at center,#000 25%,transparent),
+    radial-gradient(ellipse closest-side,#000e,#0007 52%,transparent);z-index:-1}
+.wheels img{display:block;width:100%;height:100%;border-radius:0}
+.wheels [data-rendered] img{visibility:hidden}
+.wheels .caption{position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  padding-top:clamp(12px,3svh,36px);white-space:nowrap;text-shadow:0 2px 8px #000;
+  font-size:clamp(11px,1vw,16px);line-height:1.4}
+.wheels .caption b{display:block;font-size:clamp(19px,2.45vw,48px);margin-bottom:8px}
+.wheels .caption::after{content:"";display:block;height:3px;margin:9px auto 0;
+  background:var(--blue-2);width:0;transition:width .35s var(--ease)}
+.wheels .pick:is(:hover,:focus-visible) .caption::after{width:100%}
+.wheels .inspect{--x:calc((100% - var(--panel) - var(--gutter))/2);--foot:76%;
+  --size:min(calc(95vw - var(--panel) - var(--gutter)),62svh);
+  touch-action:none;cursor:grab;user-select:none}
+.wheels .inspect:active{cursor:grabbing}
+.wheels .inspect img{pointer-events:none}
+.wheels .drag{position:absolute;top:104%;width:100%;display:flex;justify-content:center;
+  gap:16px;align-items:center;font-size:13px;text-shadow:0 2px 8px black}
+.wheels .drag b{font-size:clamp(40px,7svh,94px)}
+.wheels .panel{position:absolute;right:var(--gutter);top:calc(50% + 30px);
+  transform:translateY(-50%);width:var(--panel);max-height:calc(100% - 100px);
+  overflow:auto;padding:clamp(18px,3svh,36px);background:#0a101bf5;
+  border:1px solid #ffffff30;border-radius:24px;box-shadow:0 14px 60px #01071755}
+.wheels .back{font-size:13px;padding:4px 0 14px;color:var(--bone)}
+.wheels .panel h3{font-size:clamp(34px,4vw,60px)}
+.wheels fieldset{border:0;display:flex;gap:5px;min-width:0;margin:clamp(10px,2svh,24px) 0}
+.wheels legend{font-size:12px;font-weight:600;color:#c8d6ee;margin-bottom:7px}
+.wheels fieldset button,.wheels .actions>*{border-radius:999px;flex:1;padding:11px 0;
+  border:1px solid #ffffff38;font:500 12px Inter,sans-serif;text-align:center;white-space:nowrap}
+.wheels fieldset button:hover{border-color:white}
+.wheels button[aria-pressed=true]{background:var(--white);color:var(--ink)}
+.wheels .actions{display:flex;gap:6px}
+.wheels .actions a{color:white;text-decoration:none;background:var(--blue);border-color:var(--blue)}
+.wheels .truck{position:absolute;left:calc((100% - var(--panel) - var(--gutter))/2);
+  top:72%;transform:translate(-50%,-100%);width:min(calc(96vw - var(--panel) - var(--gutter)),118svh);
+  aspect-ratio:1000/370;z-index:-1}
+.wheels .truck svg{width:100%;height:100%;display:block}
+.wheels .truck img{position:absolute;bottom:0;width:18%;height:auto;aspect-ratio:1}
+.wheels .truck img:first-of-type{left:11%}
+.wheels .truck img:last-of-type{left:71%}
+.wheels .truck::before{content:"";position:absolute;inset:94% 0 -6%;
+  background:radial-gradient(ellipse closest-side,#000c,transparent),
+    radial-gradient(ellipse 10% 35% at 20% 50%,#000,transparent),
+    radial-gradient(ellipse 10% 35% at 80% 50%,#000,transparent)}
+.wheels .truck p{position:absolute;top:105%;width:100%;text-align:center;font-size:12px}
+@media(max-aspect-ratio:1/1),(max-width:700px) and (orientation:portrait){
+  .wheels .screen{--seam:43%}
+  .wheels__title{top:max(76px,12%)}
+  .wheels__title h2{font-size:min(9vw,8svh)}
+  .wheels__title p{font-size:clamp(12px,3vw,16px)}
+  .wheels .lineup .pick{--size:min(29vw,20svh);--foot:49%;left:var(--mobile)}
+  .wheels .lineup .pick:nth-child(n+4){--size:min(40vw,24svh);--foot:84%}
+  .wheels .caption{font-size:clamp(9px,2.55vw,13px);padding-top:1.6svh}
+  .wheels .caption b{font-size:clamp(16px,4.8vw,30px);margin-bottom:4px}
+  .wheels .screen:has(.panel:not([hidden])){--seam:31%}
+  .wheels .truck{left:50%;width:min(94vw,calc(100svh - 200px));top:37%}
+  .wheels .truck p{font-size:11px}
+  .wheels .panel{top:auto;bottom:8px;right:3%;width:94%;max-height:53%;transform:none;padding:14px}
+  .wheels .panel h3{font-size:28px}
+  .wheels .back{float:right;padding:4px 6px}
+  .wheels fieldset{margin:9px 0}
+  .wheels legend{margin-bottom:4px}
+  .wheels fieldset button,.wheels .actions>*{padding:9px 0;font-size:11px}
+  .wheels .inspect{--x:50%;--foot:39%;--size:min(65vw,calc(39svh - 76px))}
+  .wheels .drag{width:100vw;left:50%;transform:translateX(-50%);font-size:11px;gap:10px}
+  .wheels .drag b{font-size:4.5svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .wheels__title{top:70px}
+  .wheels__title h2{font-size:8svh}
+  .wheels__title p{font-size:12px;margin-top:4px}
+  .wheels .caption{padding-top:6px}
+  .wheels .caption b{font-size:18px;margin-bottom:4px}
+  .wheels .inspect{--size:min(50svh,calc(94vw - var(--panel) - var(--gutter)))}
+}
 /* ================= 3. the shop floor ======================== */
 .shop{position:relative;height:300svh}
 .shop__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#08080b;
@@ -339,7 +388,8 @@ body{background:var(--ink);color:var(--white);
     <img class="hero__first" id="first" src="film/0000.jpg" alt="A lifted dually parked in the lit bay of the DROOOLY shop at dusk">
     <canvas class="hero__canvas" id="film"></canvas>
     <div class="hero__shade"></div>
-    <div class="hero__sign" id="sign"><i></i></div>
+    <!-- The sign is baked into the film frames, so it is part of the
+         building and cannot drift against it. Nothing to place here. -->
     <div class="hero__door" id="door"></div>
 
     <div class="hero__msgs" id="msgs">
@@ -379,20 +429,80 @@ body{background:var(--ink);color:var(--white);
   </div>
 </section>
 
-<section class="sec wheels" id="wheels">
-  <div class="sec__head">
-    <p class="t-eyebrow">Choose your wheel</p>
-    <h2 class="h-display sec__h">Duallys first.<br><em>Then everything wide.</em></h2>
-    <p class="t-body sec__sub">The 8-lug and dually setups most shops will not touch, then the wide single
-      fitments, then side-by-side. Every one of these is a real wheel we can source.</p>
+<section class="wheels" id="wheels" aria-label="Choose your wheel">
+  <style>
+    #wheels .fallback-face{position:absolute;left:57.5%;top:50%;transform:translate(-50%,-50%);
+      width:64.8%;height:78.8%;border-radius:50%;background:#101621;object-fit:fill}
+    #wheels .inspect{--tint:none}
+    #wheels .inspect img{filter:var(--tint)}
+  </style>
+  <div class="screen">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wheels__title">
+      <h2 class="h-display"><span>Choose</span> <span>your</span> <span>wheel.</span></h2>
+      <p class="t-body">Pick a JTX Forged wheel to build your setup.</p>
+    </div>
+    <div class="lineup">
+      <button class="pick" style="--x:11%;--mobile:17%">
+        <img src="studio/silencer.webp" loading="lazy" alt="">
+        <span class="caption"><b class="h-display">Silencer</b>From $897 per wheel</span>
+      </button>
+      <button class="pick" style="--x:30%;--mobile:50%">
+        <img src="studio/flight.webp" loading="lazy" alt="">
+        <span class="caption"><b class="h-display">Flight</b>From $1,373 per wheel</span>
+      </button>
+      <button class="pick" style="--x:50%;--mobile:83%">
+        <img src="studio/capo.webp" loading="lazy" alt="">
+        <span class="caption"><b class="h-display">Capo</b>From $897 per wheel</span>
+      </button>
+      <button class="pick" style="--x:70%;--mobile:26%">
+        <img src="studio/centerfire.webp" loading="lazy" alt="">
+        <span class="caption"><b class="h-display">Centerfire</b>From $897 per wheel</span>
+      </button>
+      <button class="pick" style="--x:89%;--mobile:74%">
+        <img src="studio/combat.webp" loading="lazy" alt="">
+        <span class="caption"><b class="h-display">Combat</b>From $1,373 per wheel</span>
+      </button>
+    </div>
+    <div class="inspect" tabindex="0" role="group" aria-label="Drag or use arrow keys to look around" hidden>
+      <img alt="">
+      <img class="fallback-face" alt="">
+      <div class="drag"><b class="h-display">26″</b>Drag the wheel to look around.</div>
+    </div>
+    <div class="truck" hidden>
+      <svg viewBox="0 0 1000 370" fill="none" stroke="#e0eeff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+        <path fill="#081426" d="M44 260H956L926 312H68Z"/>
+        <path fill="#143467" d="M24 270V177L46 146 258 117 366 30Q382 19 409 19H620L643 129H968L963 265 908 280
+          Q896 174 800 174T692 282H308Q296 174 200 174T92 282Z"/>
+        <path fill="#081325" d="M298 117L383 41H473V117ZM493 41H602L616 117H493Z"/>
+        <path d="M351 133L337 255H624V133M482 126V255M649 133V278M438 148H464M581 148H607M307 293H691M652 148H943M32 175L240 148H325"/>
+        <path fill="#c9e9ff" d="M28 184H105L85 209H28ZM942 162H967V208H942Z"/>
+        <path fill="#07182e" d="M12 239H89L72 274H12ZM923 239H984V274H938ZM324 100H370V130H324Z"/>
+      </svg>
+      <img alt=""><img alt="">
+      <p>Illustration only. We check fitment before you order.</p>
+    </div>
+    <aside class="panel" aria-labelledby="wheel-model" hidden>
+      <button class="back">← Back</button>
+      <h3 class="h-display" id="wheel-model"></h3>
+      <fieldset data-option="diameter"><legend>Diameter</legend>
+        <button>22″</button><button>24″</button><button>26″</button><button>28″</button><button>30″</button>
+      </fieldset>
+      <fieldset data-option="finish"><legend>Finish</legend>
+        <button>Polished</button><button>Black</button>
+      </fieldset>
+      <fieldset data-option="lighting"><legend>Lighting</legend>
+        <button>Studio</button><button>Cool</button><button>Warm</button>
+      </fieldset>
+      <fieldset data-option="setup"><legend>Setup</legend>
+        <button>Dually</button><button>Super single</button><button>Wides</button>
+      </fieldset>
+      <div class="actions">
+        <button class="preview">See it on the truck</button>
+        <a href="#quote">Get a quote ↗</a>
+      </div>
+    </aside>
   </div>
-  <div class="filters" id="filters">
-    <button class="chip" data-f="all" data-on="true">Everything</button>
-    <button class="chip" data-f="dually">Dually</button>
-    <button class="chip" data-f="wides">Wides</button>
-    <button class="chip" data-f="sxs">Side-by-side</button>
-  </div>
-  <div class="rail" id="rail"></div>
 </section>
 
 <section class="shop" id="shop">
@@ -656,42 +766,11 @@ function doorAt(p){
 }
 
 /* p, top and width as fractions of the FILM, and opacity */
-/* Keyed off the roofline, measured frame by frame (the blue strip sits
-   at 0.268 of the frame at rest and climbs to 0.137 by the doorway), so
-   the sign rides the building instead of drifting against it. */
-/* ON the building, not floating in the sky: the corrugated fascia
-   between the roofline neon (measured at 0.271 of the frame at rest)
-   and the top of the bay opening. Keyed to the measured strip so it
-   stays mounted as the camera closes in. */
-var SIGN = [
-  [0.000, 0.2814, 0.130, 1],
-  [0.133, 0.2724, 0.145, 1],
-  [0.267, 0.2344, 0.175, 1],
-  [0.333, 0.1974, 0.205, 1],
-  [0.400, 0.1454, 0.250, 0.5],
-  [0.430, 0.0600, 0.320, 0]
-];
-var signEl = document.getElementById("sign");
-function placeSign(p){
-  if (!rect){ signEl.style.opacity = 0; return; }
-  var a = SIGN[0], b = SIGN[SIGN.length-1], t = 1;
-  for (var i=1;i<SIGN.length;i++){
-    if (p <= SIGN[i][0]){
-      a = SIGN[i-1]; b = SIGN[i];
-      t = (p-a[0]) / Math.max(1e-6, b[0]-a[0]);
-      break;
-    }
-  }
-  if (p >= b[0]) { t = 1; }
-  var top = a[1] + (b[1]-a[1])*t;
-  var wid = a[2] + (b[2]-a[2])*t;
-  var op  = a[3] + (b[3]-a[3])*t;
-  var w = wid * rect.w;
-  signEl.style.width = w + "px";
-  signEl.style.left  = (rect.x + rect.w/2 - w/2) + "px";
-  signEl.style.top   = (rect.y + top*rect.h) + "px";
-  signEl.style.opacity = Math.max(0, Math.min(1, op));
-}
+/* The DROOOLY WHEEL & TIRE sign is not drawn here. It is composited into
+   the film frames themselves, on the corrugated fascia above the bay, at
+   the scale the dolly gives it on each frame. That is the only way it
+   reads as a sign bolted to the building rather than a graphic floating
+   over it: baked in, it cannot slide, lag or rescale on its own. */
 
 function messageAt(p){
   for (var i=0;i<AT.length;i++) if (p>=AT[i][0] && p<AT[i][1]) return i;
@@ -706,7 +785,6 @@ function onScroll(){
   var p = Math.max(0, Math.min(1, (window.scrollY - top) / Math.max(1,span)));
   target = frameAt(p);
   document.getElementById("door").style.opacity = doorAt(p);
-  placeSign(p);
   near = window.scrollY < top + hero.offsetHeight + window.innerHeight;
   var m = messageAt(p);
   if (m !== live){
@@ -813,83 +891,304 @@ document.fonts && document.fonts.ready.then(movePill);
 setBar(); resize(); onScroll(); movePill(); stream(); bar(); tick();
 })();
 </script>
+<script id="relief-vertex" type="x-shader/x-vertex">
+uniform sampler2D surface;
+uniform vec3 restEye;
+uniform float relief;
+uniform bool mirror;
+varying vec3 photoUV;
+varying vec3 eye;
+void main(){
+
+  float depth = texture2D(surface,uv).b;
+  vec3 point = position + normalize(restEye-position) * ((depth-.45)*relief);
+  // Homogeneous UVs cancel perspective interpolation at the rest eye.
+  photoUV = vec3(uv,1.) * (restEye.z-point.z);
+  eye = normalize(cameraPosition-point);
+  vec4 clip = projectionMatrix * modelViewMatrix * vec4(point,1.);
+  // Recenter the contact as the eye rises or falls during orbit.
+  vec3 contact = vec3(0.,-.494,0.);
+  contact += normalize(restEye-contact)*((texture2D(surface,vec2(.5,.006)).b-.45)*relief);
+  vec4 foot = projectionMatrix * modelViewMatrix * vec4(contact,1.);
+  clip.xy -= (foot.xy/foot.w + vec2(0.,.494))*clip.w;
+  // Reflect the displaced projection about the tyre's contact line.
+  if(mirror) clip.y = -.494*clip.w - (clip.y + .494*clip.w)*.82;
+  gl_Position = clip;
+}
+</script>
+<script id="relief-fragment" type="x-shader/x-fragment">
+uniform sampler2D photo, surface, face;
+uniform bool mirror, configured;
+uniform float time, rimScale;
+uniform vec3 keyColor;
+varying vec3 photoUV;
+varying vec3 eye;
+void main(){
+  vec2 coord = photoUV.xy / photoUV.z;
+  float distanceUp = max(0.,coord.y-.006);
+  if(mirror && distanceUp>.53) discard;
+  float blur = mirror ? log2(1.+distanceUp*54.) : 0.;
+  vec4 art = texture2D(photo,coord,blur);
+  if(art.a < .02) discard;
+
+  // All five studio shots share this elliptical rim. Keep the tyre and
+  // replace the metal and openings together, including in the mirror.
+  vec2 rim = (coord-vec2(.575,.5))/vec2(.324,.394);
+  float radius = length(rim);
+  if(configured && radius<1.01){
+    // Keep the outside tyre diameter fixed for the size comparison.
+    rim /= rimScale;
+    float edge = length(rim);
+    vec4 finish = texture2D(face,rim*.5+.5,blur);
+    vec3 metal = mix(vec3(.026,.034,.05),finish.rgb,finish.a);
+    vec3 rubber = vec3(.065,.075,.095) + .035*cos(100.*radius);
+    vec3 insertColor = mix(metal,rubber,smoothstep(.985,1.,edge));
+    art.rgb = mix(insertColor,art.rgb,smoothstep(.995,1.01,radius));
+  }
+
+  vec2 xy = texture2D(surface,coord,blur).rg*2.-1.;
+  vec3 n = normalize(vec3(xy,sqrt(max(.001,1.-dot(xy,xy)))));
+  vec3 v = normalize(eye);
+  float key = max(0.,(dot(n,normalize(vec3(-.58,.73,.65)))+.42)/1.42);
+  float bounce = max(0.,-n.y)*(1.-coord.y);
+  float fresnel = pow(1.-clamp(dot(n,v),0.,1.),2.);
+  float silhouette = smoothstep(.45,.495,length(coord-.5))*(.4+.6*abs(n.x));
+  float band = coord.x+.21*coord.y+.18*reflect(-v,n).x;
+  float strip = exp(-pow(abs(band-(fract(time*.105)*1.95-.36))*14.,2.));
+  vec3 fill = vec3(.60,.63,.69) + bounce*vec3(.26,.32,.42);
+  vec3 color = art.rgb*(fill + key*.63*keyColor);
+  color += (fresnel+.45*silhouette)*vec3(.12,.25,.45) + strip*keyColor*(.038+.16*art.r);
+  if(mirror){
+    color *= vec3(.68,.82,1.);
+    art.a *= .56*(1.-smoothstep(0.,.53,distanceUp));
+  }
+  gl_FragColor = vec4(color,art.a);
+}
+</script>
+<script>
+/* Shared relief renderer. Each viewport uses a unit wheel and its own
+   resting sight lines. The DOM supplies the square and the contact point. */
+var WheelRelief = (function(){
+  "use strict";
+  function create(T,canvas,refresh){
+    var renderer = new T.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    renderer.autoClear = false;
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(2*Math.atan(1/3)*180/Math.PI,1,.1,10);
+    var geometry = new T.PlaneGeometry(1,1,156,120);
+    var loader = new T.TextureLoader(), cache = Object.create(null);
+    function texture(path){
+      if(!cache[path]){
+        cache[path] = loader.load(path,refresh);
+      }
+      return cache[path];
+    }
+    var shared = {
+      photo:{value:null},surface:{value:null},face:{value:null},configured:{value:false},
+      restEye:{value:new T.Vector3(0,0,3)},relief:{value:.32},
+      time:{value:0},rimScale:{value:1},keyColor:{value:new T.Vector3()}
+    };
+    [true,false].forEach(function(mirror){
+      var material = new T.ShaderMaterial({
+        uniforms:Object.assign({mirror:{value:mirror}},shared),
+        vertexShader:document.getElementById("relief-vertex").textContent,
+        fragmentShader:document.getElementById("relief-fragment").textContent,
+        transparent:true,depthWrite:!mirror,side:T.DoubleSide,forceSinglePass:true
+      });
+      var mesh = new T.Mesh(geometry,material);
+      mesh.renderOrder = mirror ? 0 : 1;
+      scene.add(mesh);
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    function resize(width,height){
+      renderer.setSize(width,height,false);
+    }
+    function draw(box,name,finish,light,yaw,pitch,time,diameter){
+      var photo = texture("studio/"+name+".webp");
+      var surface = texture("studio/"+name+"-map.webp");
+      var face = finish ? texture("wheels/"+name+"-front-"+finish+".webp") : photo;
+      if(!photo.image || !surface.image || !face.image) return false;
+      shared.photo.value = photo;
+      shared.surface.value = surface;
+      shared.face.value = face;
+      shared.configured.value = !!finish;
+      shared.time.value = time;
+      shared.rimScale.value = diameter ? diameter/30 : 1;
+      shared.keyColor.value.fromArray(light);
+      camera.position.setFromSphericalCoords(3,Math.PI/2-pitch,yaw);
+      camera.lookAt(0,0,0);
+      renderer.setViewport(box.x-box.size/2,box.y-box.size/2,2*box.size,2*box.size);
+      renderer.clearDepth();
+      renderer.render(scene,camera);
+      return true;
+    }
+    return {resize:resize,clear:function(){renderer.clear();},draw:draw};
+  }
+  return {create:create};
+})();
+</script>
+<script type="module">
+(function(){
+  "use strict";
+  var root = document.getElementById("wheels");
+  function find(selector){return root.querySelector(selector);}
+  var screen = find(".screen"), lineup = find(".lineup"), title = find(".wheels__title");
+  var picks = [].slice.call(lineup.children), inspect = find(".inspect"), panel = find(".panel");
+  var truck = find(".truck"), preview = find(".preview");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var lights = {Studio:[1,.98,.96],Cool:[.52,.91,1.6],Warm:[1.55,.93,.48]};
+  var choice = {diameter:"26″",finish:"Polished",lighting:"Studio",setup:"Dually"};
+  var active = null, renderer, boxes, visible = false, frame = 0, pointer = null;
+  var yaw = 0, pitch = 0;
+  function model(pick){return pick.querySelector("b").textContent;}
+  function syncFallback(){
+    if(!active) return;
+    var face = find(".fallback-face");
+    face.src = "wheels/"+model(active).toLowerCase()+"-front-"+choice.finish.toLowerCase()+".webp";
+    face.style.padding = (1-parseInt(choice.diameter,10)/30)*32.4+"%";
+    inspect.style.setProperty("--tint",choice.lighting==="Cool" ? "sepia(.45) hue-rotate(165deg)" :
+      choice.lighting==="Warm" ? "sepia(.45)" : "none");
+  }
+  function invalidate(){
+    if(visible && renderer && !frame) frame = requestAnimationFrame(render);
+  }
+  function layout(){
+    var rect = screen.getBoundingClientRect();
+    if(renderer && (rect.width!==layout.width || rect.height!==layout.height)){
+      renderer.resize(rect.width,rect.height);
+      layout.width = rect.width;
+      layout.height = rect.height;
+    }
+    var items = !truck.hidden ? [].slice.call(truck.querySelectorAll("img")) : active ? [inspect] : picks;
+    boxes = items.map(function(el){
+      var r = el.getBoundingClientRect();
+      return {x:r.left-rect.left,y:rect.bottom-r.bottom,size:r.width};
+    });
+    invalidate();
+  }
+  function render(now){
+    frame = 0;
+    if(!visible) return;
+    renderer.clear();
+    boxes.forEach(function(box,i){
+      var pick = active || picks[i], target = !truck.hidden ? truck : active ? inspect : pick;
+      var ready = renderer.draw(box,model(pick).toLowerCase(),active && choice.finish.toLowerCase(),
+        lights[active ? choice.lighting : "Studio"],yaw,pitch,reduced.matches ? 0 : now/1000-i*.42,active ? parseInt(choice.diameter,10) : null);
+      target.toggleAttribute("data-rendered",ready);
+    });
+    if(!reduced.matches) invalidate();
+  }
+  new IntersectionObserver(function(entries){
+    visible = entries[0].isIntersecting;
+    if(visible) invalidate();
+  }).observe(screen);
+  new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){
+      root.setAttribute("data-in","");
+      this.disconnect();
+    }
+  },{threshold:.4}).observe(title);
+  function resize(){
+    if(renderer) renderer.resize(screen.clientWidth,screen.clientHeight);
+    layout();
+  }
+  new ResizeObserver(resize).observe(screen);
+  reduced.addEventListener("change",invalidate);
+
+  function select(pick){
+    var previous = active;
+    active = pick;
+    pointer = null;
+    yaw = pitch = 0;
+    truck.hidden = true;
+    preview.textContent = "See it on the truck";
+    panel.hidden = inspect.hidden = !pick;
+    lineup.hidden = title.hidden = !!pick;
+    if(pick){
+      panel.scrollTop = 0;
+      find("#wheel-model").textContent = model(pick);
+      inspect.querySelector("img").src = pick.querySelector("img").src;
+      syncFallback();
+      find(".back").focus({preventScroll:true});
+      var bounds = screen.getBoundingClientRect();
+      if(bounds.top>1 || bounds.top< -1) root.scrollIntoView();
+    }else{
+      previous.focus({preventScroll:true});
+    }
+    layout();
+  }
+  picks.forEach(function(pick){
+    pick.addEventListener("click",function(){select(pick);});
+  });
+  find(".back").addEventListener("click",function(){select(null);});
+  root.addEventListener("keydown",function(e){
+    if(active && e.key==="Escape") select(null);
+  });
+  [].forEach.call(panel.querySelectorAll("fieldset"),function(group){
+    var key = group.dataset.option;
+    function update(){
+      [].forEach.call(group.querySelectorAll("button"),function(btn){
+        btn.setAttribute("aria-pressed",String(btn.textContent===choice[key]));
+      });
+      find(".drag b").textContent = choice.diameter;
+      invalidate();
+    }
+    group.addEventListener("click",function(e){
+      if(e.target.tagName!=="BUTTON") return;
+      choice[key] = e.target.textContent;
+      syncFallback();
+      update();
+    });
+    update();
+  });
+  preview.addEventListener("click",function(){
+    truck.hidden = !truck.hidden;
+    inspect.hidden = !truck.hidden;
+    preview.textContent = truck.hidden ? "See it on the truck" : "See the wheel";
+    [].forEach.call(truck.querySelectorAll("img"),function(img){img.src=inspect.querySelector("img").src;});
+    yaw = pitch = 0;
+    layout();
+  });
+  find(".actions a").addEventListener("click",function(){
+    var form = document.getElementById("quoteForm");
+    form.elements.wi.value = ["JTX Forged",model(active),choice.diameter,choice.finish].join(" ");
+    form.elements.cf.value = choice.setup==="Wides" ? "Wides (single rear)" : choice.setup;
+  });
+  function orbit(x,y){
+    yaw = Math.max(-.26,Math.min(.26,x));
+    pitch = Math.max(-.13,Math.min(.13,y));
+    invalidate();
+  }
+  inspect.addEventListener("pointerdown",function(e){
+    if(!e.isPrimary || e.button!==0) return;
+    inspect.setPointerCapture(e.pointerId);
+    pointer = {id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch};
+  });
+  inspect.addEventListener("pointermove",function(e){
+    if(!pointer || pointer.id!==e.pointerId) return;
+    var scale = .56/inspect.clientWidth;
+    orbit(pointer.yaw+(e.clientX-pointer.x)*scale,pointer.pitch-(e.clientY-pointer.y)*scale);
+  });
+  inspect.addEventListener("lostpointercapture",function(){pointer=null;});
+  inspect.addEventListener("keydown",function(e){
+    var delta = {ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,.03],ArrowDown:[0,-.03]}[e.key];
+    if(delta){e.preventDefault();orbit(yaw+delta[0],pitch+delta[1]);}
+  });
+
+  // Leave the static photo buttons usable while loading or without WebGL.
+  var preload = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting) return;
+    preload.disconnect();
+    import("https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js").then(function(T){
+      renderer = WheelRelief.create(T,find("canvas"),invalidate);
+      resize();
+    }).catch(function(error){console.warn("Wheel relief unavailable",error);});
+  },{rootMargin:"100% 0px"});
+  preload.observe(root);
+})();
+</script>
 <script>
 (function(){
 "use strict";
-
-/* Real wheels from the DROOOLY catalog. Prices only where the catalog
-   carries one: the rest are MAP-restricted, so they say so rather than
-   showing a number we are not allowed to advertise. Ordered dually
-   first, and no two lookalikes next to each other. */
-var WHEELS = [
-  {b:"JTX Forged", m:"Centerfire", g:"dually", img:"centerfire", p:897,
-   r:["Dually","Super single","22–30in"], f:["#cfd3d8","#8e949c","#17181b","#2b2d31"]},
-  {b:"Amani Forged", m:"Allora", g:"dually", img:"allora", p:null,
-   r:["Dually","Forged"], f:["#d7dade","#15161a","#6d7278"]},
-  {b:"American Force", m:"6N33 Barrage SD", g:"dually", img:"6n33barragesd", p:null,
-   r:["Dually","Super single"], f:["#c9ced4","#1a1b1f","#7e848b"]},
-  {b:"KG1 Forged", m:"KD115 Guilttrip", g:"dually", img:"kd115guilttrip", p:null,
-   r:["Dually","Forged"], f:["#babfc6","#101114","#4a4e55"]},
-  {b:"JTX Forged", m:"Combat", g:"dually", img:"combat", p:1373,
-   r:["Dually","Super single","8-lug HD"], f:["#cfd3d8","#8e949c","#17181b"]},
-  {b:"Hostile", m:"H142 Warrior", g:"wides", img:"h142warrior", p:774,
-   r:["Single","Wide"], f:["#15161a","#9aa0a7","#3a3d43"]},
-  {b:"Method Race Wheels", m:"MR305 NV", g:"wides", img:"mr305nv", p:355,
-   r:["Single","Cast"], f:["#2c2f34","#b7bcc3","#141518"]},
-  {b:"Fuel", m:"FFC130 Impulse", g:"wides", img:"ffc130impulseconcave", p:null,
-   r:["Single","Concave"], f:["#16171b","#c3c8ce","#5b6068"]},
-  {b:"Price Designs", m:"Pro-R Black Machined", g:"sxs", img:"pro-r-black-machined", p:null,
-   r:["Side-by-side","Beadlock"], f:["#16171b","#c7ccd2"]},
-  {b:"Price Designs", m:"Pro-R Black Chrome", g:"sxs", img:"pro-r-black-chrome", p:null,
-   r:["Side-by-side","Beadlock"], f:["#111216","#dfe3e8"]},
-  {b:"Price Designs", m:"Pro-R Purple Black", g:"sxs", img:"pro-r-purple-black", p:null,
-   r:["Side-by-side","Beadlock"], f:["#6c3fb5","#15161a"]}
-];
-
-var rail = document.getElementById("rail");
-function card(w){
-  var price = w.p ? ('<div class="card__p">$' + w.p + '<small>per wheel, before tyres</small></div>')
-                  : '<div class="card__p">Price on request<small>brand sets the advertised floor</small></div>';
-  return '<article class="card" data-g="' + w.g + '">' +
-    '<div class="stage">' +
-      '<img class="stage__rf" src="w/' + w.img + '.webp" alt="" aria-hidden="true">' +
-      '<div class="stage__sh"></div>' +
-      '<img class="stage__w" src="w/' + w.img + '.webp" alt="' + w.b + ' ' + w.m + '" loading="lazy">' +
-    '</div>' +
-    '<p class="card__b">' + w.b + '</p>' +
-    '<h3 class="card__m">' + w.m + '</h3>' +
-    '<div class="card__r">' + w.r.map(function(t){return '<span class="tag">'+t+'</span>';}).join("") + '</div>' +
-    '<div class="card__f">' + price +
-      '<div class="dots">' + w.f.map(function(c){return '<i class="dot" style="background:'+c+'"></i>';}).join("") + '</div>' +
-    '</div></article>';
-}
-rail.innerHTML = WHEELS.map(card).join("");
-
-/* filters */
-var chips = [].slice.call(document.querySelectorAll("#filters .chip"));
-chips.forEach(function(c){
-  c.addEventListener("click", function(){
-    chips.forEach(function(o){ o.dataset.on = (o===c) ? "true" : "false"; });
-    var f = c.dataset.f;
-    [].forEach.call(rail.children, function(el){
-      el.hidden = !(f === "all" || el.dataset.g === f);
-    });
-    rail.scrollTo({left:0, behavior:"smooth"});
-  });
-});
-
-/* the wheel turns a little as the rail moves, so it reads as an object
-   on a floor rather than a picture pasted onto the card */
-function spin(){
-  var mid = rail.scrollLeft + rail.clientWidth/2;
-  [].forEach.call(rail.children, function(el){
-    var c = el.offsetLeft + el.offsetWidth/2;
-    var w = el.querySelector(".stage__w");
-    if (w) w.style.setProperty("--spin", ((c-mid)/26).toFixed(2) + "deg");
-  });
-}
-rail.addEventListener("scroll", spin, {passive:true});
-spin();
 
 /* ---- the shop wall, which keeps climbing while the section is pinned */
 var WALL = ["centerfire","allora","6n33barragesd","kd115guilttrip","combat",
@@ -941,7 +1240,7 @@ document.getElementById("send").addEventListener("click", function(){
 });
 
 window.addEventListener("scroll", wallScroll, {passive:true});
-window.addEventListener("resize", function(){ wallScroll(); spin(); });
+window.addEventListener("resize", wallScroll);
 wallScroll();
 })();
 </script>
