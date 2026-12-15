@@ -76,7 +76,8 @@ Google to index a draft full of placeholder prices.
 | 1.16 | **Venom Power tread renders and two tyre logos**, read 2026-11-09. Nine Venom Power treads came off each product page on venompowertires.com (the element their template marks as the product shot); before this the brand had been live on the site with nine broken images, because `tireCard()` emitted `src="null"` with no guard. Falken's mark is the Wikimedia Commons SVG, the same source Toyo's uses; Mickey Thompson's is their own site header, recoloured locally because theirs is drawn white for a dark bar. AMP has no logo — amptires.com answers 403 to anything that is not a browser and we do not work around bot gates. | `assets/tires/`, `data/tires/*.json` | 🔴 Their photography and marks, same ask as 1.1/1.2. |
 | 1.9 | **Payment-network marks in the footer** — Visa, Mastercard, Amex, Discover and PayPal from `aaronfagan/svg-credit-card-payment-icons` (Apache-2.0); Apple Pay and Google Pay from `simple-icons` (CC0). The licence covers the *files*; it does not license the trademarks. | `assets/pay/` | 🟡 Normal acceptance-mark use, but each network publishes rules: Visa and Mastercard specify minimum size and clear space, Apple requires the Apple Pay mark only where Apple Pay is actually accepted and Google the same for Google Pay. Confirm against the real processor line-up before launch and drop any mark we do not in fact accept. |
 | 1.10 | **Affirm and Klarna marks** reused from `assets/lenders/`, now also in the footer as accepted payment | `assets/pay/affirm.svg`, `assets/pay/klarna.svg` | 🔴 Both require an active merchant agreement before their mark may be displayed. Tied to 2.7 and 4.33 — the footer now makes the claim twice as hard as the text badges did. |
-| 1.11 | **Instagram and Facebook glyphs** from `simple-icons` (CC0 files, Meta trademarks) | `assets/social/` | 🟡 Standard profile-link use. Fine as long as each links to a real DROOOLY account — see 4.34. |
+| 1.11 | **Instagram and Facebook glyphs** from `simple-icons` (CC0 files, Meta trademarks); the email signature's PNG versions (`email-*.png`) are those same SVG paths rasterised at 48px in `#1f7bff` | `assets/social/` | 🟡 Standard profile-link use. Fine as long as each links to a real DROOOLY account — see 4.34. |
+| 1.15 | **The chrome-wheel logo** (email signature, `assets/email-logo.jpg`; full-size master `assets/drooooly-logo-full.png`) — 2026-10-12 version carries our own marks (DWT FORGED on the rim lips, DROOOLY on the centre cap), but the wheel shape is still a JTX Forged dually design. | `assets/email-logo.jpg`, `docs/email-signature.html` | 🟡 Fine for a pre-launch email signature. Before it goes on signage, merch or the site header, either get JTX's OK in the same media-kit ask (1.1) or have the wheel redrawn as an original design. |
 | 1.4 | **Truck photography** — 40 files, rights unconfirmed, predates this work | `assets/builds/` | 🔴 Still used on the homepage build gallery. Replace with owned photos or license. |
 | 1.5 | **Fabricated captions** on the homepage build gallery | `index.html` | 🔴 Captions describe builds that aren't ours. Rewrite or remove. |
 | 1.6 | **Visualizer placeholder plate** | `data/plates/f450-dually-16.json` (`cleared: false`) | 🟢 Page removed; data retained but no longer rendered anywhere. |
@@ -745,3 +746,20 @@ each one is a phone call away from being better.
   key is never in the repo. Cap 60 sign-in emails an hour. Open: no DMARC record on
   drooolywt.com yet (a `p=none` record would help inbox placement); the projects sit in
   Matthew's personal Supabase org and Resend account.
+
+## Homepage showroom rebuild — brands shown on the rack
+
+The rack wall shows twelve brands, six wheels each, read from `brands.js`
+and copied into `showroom-3d/standalone/rack/`. Before launch:
+
+- `brands.js` marks raceline, price-designs, american-force, fuel,
+  black-rhino and kmc as `authorized: true`. Dealer notes disagree on at
+  least two of those: the Raceline application is unfinished and Price
+  Designs is unsigned. **Reconcile the flag with the signed agreements
+  and drop any bay whose brand is not cleared.** The rack is generated
+  from the data, so removing a brand is a data edit, not a layout one.
+- Brand logos in `rack/logo/` are the manufacturers' marks, used to
+  identify their own product. Confirm each is permitted under the
+  dealer agreement before the page leaves noindex.
+- Several product shots had their backgrounds knocked out so they sit on
+  the dark rack. The originals are untouched under `assets/wheels/`.
