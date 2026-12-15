@@ -160,118 +160,99 @@ body{background:var(--ink);color:var(--white);
    shelves can be walked through and the wheels can be clicked. Geometry
    follows the last film frame: three bays, three shelves, a strip light
    under every shelf and a wet floor underneath. ---- */
-.rack{position:relative;background:#06070a}
+/* The rack is the room. It never travels: the shelves, their lit lips and
+   the bay frames hold still while the stock on them is changed out. */
+.rack{position:relative}
 .rack .screen{position:sticky;top:0;height:100svh;overflow:hidden;
-  background:
-    radial-gradient(130% 80% at 50% -10%,rgba(7,91,230,.20),transparent 62%),
-    linear-gradient(180deg,#07080c 0%,#0a0b10 58%,#05060a 100%)}
-/* corrugated back wall */
-.rack .screen::before{content:"";position:absolute;inset:0 0 26% 0;
-  background:repeating-linear-gradient(90deg,
-    #0a0b10 0 10px,#0d0e14 10px 11px,#090a0f 11px 21px,#060709 21px 22px);
-  opacity:.9}
-.rack__blue{position:absolute;left:0;right:0;top:0;height:5px;
-  background:linear-gradient(90deg,transparent,#2f7bff 12%,#5ea2ff 50%,#2f7bff 88%,transparent);
-  box-shadow:0 0 28px 6px rgba(47,123,255,.55),0 0 90px 24px rgba(7,91,230,.35)}
-
-.rack__stage{position:absolute;left:50%;top:clamp(58px,7.4vh,92px);transform:translateX(-50%);
-  width:min(1500px,94vw);height:66%}
-.rack__page{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);
-  gap:clamp(8px,1vw,18px);will-change:transform,opacity}
-.rack__page[data-off="true"]{pointer-events:none}
+  background:linear-gradient(180deg,#05060a 0%,#0a1020 42%,#060a14 100%)}
+.rack__blue{position:absolute;inset:0;
+  background:radial-gradient(120% 70% at 50% 8%,rgba(28,92,214,.40),transparent 62%);
+  pointer-events:none}
+.rack__floor{position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,rgba(10,18,36,.0),rgba(6,10,20,.95));
+  pointer-events:none}
+.rack__stage{position:absolute;left:50%;top:clamp(54px,6.8vh,88px);
+  transform:translateX(-50%);width:min(1500px,94vw);height:70%;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.7vw,30px)}
 
 .bay{position:relative;display:flex;flex-direction:column;
-  border-left:3px solid #15171d;border-right:3px solid #15171d;
-  background:linear-gradient(180deg,#07080b,#0b0c11 40%,#06070a);
-  box-shadow:inset 0 0 70px rgba(0,0,0,.9)}
-/* the steel upright, punched like real rack steel */
-.bay::before,.bay::after{content:"";position:absolute;top:0;bottom:0;width:11px;
-  background:
-    repeating-linear-gradient(180deg,transparent 0 13px,rgba(0,0,0,.85) 13px 19px),
-    linear-gradient(90deg,#2a2d35,#15171c 45%,#0c0d11);
-  z-index:3}
-.bay::before{left:-7px}
-.bay::after{right:-7px}
+  border-radius:12px;padding:0 clamp(6px,.8vw,14px);
+  background:linear-gradient(180deg,rgba(14,22,42,.55),rgba(6,10,20,.35));
+  box-shadow:inset 0 0 0 1px rgba(120,160,230,.09)}
 
-.bay__head{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:5px;height:clamp(54px,7vh,82px);flex:0 0 auto;
-  background:linear-gradient(180deg,#14161c,#0a0b0f);
-  border-bottom:1px solid rgba(255,255,255,.07);
-  box-shadow:0 10px 24px rgba(0,0,0,.6)}
-.bay__head img{height:clamp(19px,2.7vh,32px);width:auto;max-width:74%;object-fit:contain;
-  filter:drop-shadow(0 2px 10px rgba(0,0,0,.75));opacity:.97}
-.bay__head img[data-dark="true"]{filter:invert(1) brightness(1.7)
+/* the brand plate, part of the bay rather than a caption floating over it */
+.bay__head{position:relative;height:clamp(52px,6.8vh,80px);flex:none;
+  border-bottom:1px solid rgba(120,160,230,.14)}
+.bay__mark{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  opacity:0;will-change:transform,opacity}
+.bay__mark img{height:clamp(18px,2.5vh,30px);width:auto;max-width:74%;
+  object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.75));opacity:.97}
+.bay__mark img[data-dark="true"]{filter:invert(1) brightness(1.7)
   drop-shadow(0 0 9px rgba(150,195,255,.4))}
-.bay__head b{font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--steel)}
+.bay__mark b{font:600 clamp(8px,1.02vh,10px)/1 Inter,system-ui,sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(170,196,236,.62)}
 
-.shelf{position:relative;flex:1 1 0;display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;justify-items:center;padding:clamp(3px,.6vh,9px) 1.5% clamp(11px,1.6vh,19px)}
-/* the strip light along the shelf lip, and the lip itself */
-.shelf::after{content:"";position:absolute;left:3%;right:3%;bottom:4px;height:3px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(220,235,255,.1),#dbe9ff 14%,#ffffff 50%,#dbe9ff 86%,rgba(220,235,255,.1));
-  box-shadow:0 0 16px 3px rgba(190,220,255,.7),0 6px 40px 10px rgba(120,170,255,.28)}
-.shelf::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
-  background:linear-gradient(180deg,#23262e,#0e0f13);border-top:1px solid rgba(255,255,255,.1)}
+.shelf{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;
+  align-items:end;gap:clamp(4px,.6vw,12px);padding:0 clamp(2px,.4vw,8px)}
+/* the lit front lip the wheels stand on */
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
+  border-radius:3px;
+  background:linear-gradient(180deg,#31405c,#0b1222);
+  box-shadow:0 0 16px rgba(80,150,255,.34),0 1px 0 rgba(170,205,255,.30) inset}
 
-.wheel{position:relative;width:100%;height:100%;display:grid;place-items:center;
-  background:none;border:0;padding:0;cursor:pointer;color:inherit}
-.wheel img{width:min(100%,19vh);aspect-ratio:1;object-fit:contain;
-  filter:drop-shadow(0 14px 18px rgba(0,0,0,.85));
-  transition:transform .55s var(--ease),filter .55s var(--ease)}
-.wheel:hover img,.wheel:focus-visible img{transform:translateY(-4px) scale(1.055);
-  filter:drop-shadow(0 18px 24px rgba(0,0,0,.9)) brightness(1.1)}
-.wheel span{position:absolute;left:0;right:0;bottom:11px;text-align:center;
-  font:600 10px/1.2 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;
-  color:rgba(232,228,221,.0);transition:color .4s var(--ease)}
-.wheel:hover span,.wheel:focus-visible span{color:rgba(232,228,221,.92)}
+.rack__count{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:clamp(58px,8.4vh,96px);margin:0;
+  font:500 clamp(10px,1.24vh,12.5px)/1 Inter,system-ui,sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(165,192,232,.66);
+  text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.rack__count b{color:#fff;font-weight:700}
+.rack__cue{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:clamp(30px,4.4vh,54px);margin:0;
+  font:500 clamp(9.5px,1.14vh,11.5px)/1 Inter,system-ui,sans-serif;
+  letter-spacing:.14em;color:rgba(140,170,214,.5)}
+.rack__cue span{display:inline-block;margin-left:5px;animation:racknudge 2.1s var(--ease) infinite}
+@keyframes racknudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
 
-/* wet floor: the rack's own reflection, squashed and blurred */
-.rack__floor{position:absolute;left:0;right:0;bottom:0;height:26%;
-  background:linear-gradient(180deg,#0b0d12,#070809 60%,#050609);
-  box-shadow:inset 0 22px 44px rgba(0,0,0,.85)}
-.rack__mirror{position:absolute;left:50%;top:clamp(58px,7.4vh,92px);transform:translateX(-50%) scaleY(-1);
-  transform-origin:bottom center;width:min(1500px,94vw);height:66%;z-index:0;
-  opacity:.17;filter:blur(3px) saturate(.6);pointer-events:none;
-  -webkit-mask:linear-gradient(0deg,#000,transparent 72%);mask:linear-gradient(0deg,#000,transparent 72%)}
-.rack__floor::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(140,180,255,.05) 60px 62px);
-  opacity:.6}
+.rack__card{position:absolute;left:50%;bottom:clamp(26px,4vh,52px);
+  transform:translate(-50%,14px);width:min(430px,88vw);
+  padding:17px 20px 16px;border-radius:15px;z-index:6;
+  background:linear-gradient(180deg,rgba(12,19,36,.96),rgba(6,10,20,.97));
+  box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(120,165,235,.22);
+  opacity:0;pointer-events:none;transition:opacity .34s var(--ease),transform .34s var(--ease)}
+.rack__card[data-on="true"]{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* the running count steps aside rather than sitting under the card */
+.rack__count,.rack__cue{transition:opacity .2s var(--ease)}
+.rack.is-reading .rack__count,.rack.is-reading .rack__cue{opacity:0}
+.rack__card .by{margin:0 0 3px;font:600 10px/1 Inter,system-ui,sans-serif;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--blue-2)}
+.rack__card h3{margin:0 0 11px;font:700 clamp(17px,2.3vh,21px)/1.15 Inter,system-ui,sans-serif;
+  color:#f7f5f2;letter-spacing:-.01em}
+.rack__card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}
+.rack__card dt{font:600 9.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(150,178,220,.62)}
+.rack__card dd{margin:0;font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#dfe7f4}
+.rack__card .row{display:flex;gap:9px}
+.rack__card button{flex:1;border:0;border-radius:9px;cursor:pointer;
+  padding:10px 12px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.03em}
+.rack__card .close{background:rgba(120,160,230,.13);color:#cfdcf2}
+.rack__card .close:hover{background:rgba(120,160,230,.22)}
+.rack__card .go{background:var(--blue);color:#fff}
+.rack__card .go:hover{background:var(--blue-2)}
 
-.rack__cue{position:absolute;left:50%;bottom:clamp(14px,3vh,30px);transform:translateX(-50%);
-  display:flex;align-items:center;gap:9px;z-index:6;
-  font:600 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--steel)}
-.rack__count{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(44px,8vh,74px);z-index:6;
-  font:700 12px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--steel)}
-.rack__count b{color:var(--white)}
-
-/* the clicked wheel */
-.rack__card{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);z-index:9;
-  width:min(430px,88vw);padding:24px 24px 20px;border-radius:18px;
-  background:rgba(10,11,15,.93);border:1px solid rgba(143,146,151,.26);
-  box-shadow:0 40px 110px rgba(0,0,0,.8);backdrop-filter:blur(14px);
-  opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
-.rack__card[data-on="true"]{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.rack__card h3{font:700 23px/1.1 Inter,sans-serif;color:var(--white);margin:0 0 3px}
-.rack__card .by{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--blue-2);margin-bottom:14px}
-.rack__card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 17px}
-.rack__card dt{font:600 11px/1.4 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
-.rack__card dd{margin:0;font:500 13px/1.4 Inter,sans-serif;color:var(--bone)}
-.rack__card .row{display:flex;gap:10px}
-.rack__card button{flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(143,146,151,.3);
-  background:transparent;color:var(--bone);font:600 12px/1 Inter,sans-serif;cursor:pointer;
-  letter-spacing:.06em;transition:background .3s var(--ease),color .3s var(--ease)}
-.rack__card button.go{background:var(--blue);border-color:var(--blue);color:#fff}
-.rack__card button:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
-
-@media (max-width:820px){
-  .rack__stage{width:96vw;height:70%}
-  .rack__page{grid-template-columns:1fr;gap:0}
-  .bay:nth-child(n+2){display:none}
-  .wheel img{width:min(70%,17vh)}
-}
-
+.slot{position:relative;height:100%;overflow:hidden}
+.wheel{position:absolute;left:0;right:0;bottom:9px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:0;padding:0;cursor:pointer;opacity:0;
+  will-change:transform,opacity}
+.wheel img{width:min(100%,18.4vh);aspect-ratio:1;object-fit:contain;
+  filter:drop-shadow(0 9px 16px rgba(0,0,0,.66))}
+.wheel span{font:500 clamp(7.5px,.98vh,9.5px)/1.15 Inter,system-ui,sans-serif;
+  letter-spacing:.07em;color:rgba(190,210,240,.74);text-align:center;
+  max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wheel:hover img{filter:drop-shadow(0 11px 20px rgba(40,110,230,.5))}
+.wheel:hover span{color:#eaf1ff}
+.wheel:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:7px}
 .wheels{position:relative;height:190svh}
 .wheels .screen{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
   --seam:53%;--panel:clamp(320px,35vw,464px);
@@ -599,231 +580,157 @@ body{background:var(--ink);color:var(--white);
     <div class="rack__blue"></div>
     <div class="rack__floor"></div>
     <div class="rack__stage">
-      <div class="rack__page" data-page="0">
         <div class="bay">
           <div class="bay__head">
-            <img src="rack/logo/raceline.png" alt="Raceline Wheels" loading="lazy">
-            <b>Off-Road</b>
+            <span class="bay__mark" data-set="0"><img src="rack/logo/raceline.png" alt="Raceline Wheels" loading="lazy"><b>Off-Road</b></span>
+            <span class="bay__mark" data-set="1"><img src="rack/logo/american-force.svg" alt="American Force" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="2"><img src="rack/logo/kmc.svg" alt="KMC Forged" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="3"><img src="rack/logo/hardrock.png" alt="Hardrock Offroad" loading="lazy"><b>Off-Road</b></span>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="Stryker" data-sizes="16x8, 17x9, 18x9" data-configs="single"><img src="rack/raceline-stryker.png" alt="Raceline Wheels Stryker" loading="lazy"><span>Stryker</span></button>
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="Hostage" data-sizes="14x7, 16x8, 17x9, 18x9" data-configs="single, utv"><img src="rack/raceline-hostage.png" alt="Raceline Wheels Hostage" loading="lazy"><span>Hostage</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-stryker.png" alt="Raceline Wheels Stryker" loading="lazy" data-sizes="16x8  ·  17x9  ·  18x9" data-fits="Single" data-brand="Raceline Wheels"><span>Stryker</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-n65-scout-ss.png" alt="American Force N65 Scout SS" loading="lazy" data-sizes="20x9  ·  20x10  ·  20x12  ·  20x14  ·  22x10" data-fits="Single" data-brand="American Force"><span>N65 Scout SS</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km445-impact-forged-beadlock.png" alt="KMC Forged KM445 Impact Forged Beadlock" loading="lazy" data-sizes="17x9  ·  18x9" data-fits="Single" data-brand="KMC Forged"><span>KM445 Impact Forged Beadlock</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h905.png" alt="Hardrock Offroad H905" loading="lazy" data-sizes="20x10  ·  22x10  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H905</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-hostage.png" alt="Raceline Wheels Hostage" loading="lazy" data-sizes="14x7  ·  16x8  ·  17x9  ·  18x9" data-fits="Single, UTV" data-brand="Raceline Wheels"><span>Hostage</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-6n33-barrage-sd.png" alt="American Force 6N33 Barrage SD" loading="lazy" data-sizes="22x8.25  ·  24x8.25  ·  26x8.25" data-fits="Dually, Super single" data-brand="American Force"><span>6N33 Barrage SD</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km447-impact-forged-monoblock.png" alt="KMC Forged KM447 Impact Forged Monoblock" loading="lazy" data-sizes="17x8.5  ·  18x9" data-fits="Single" data-brand="KMC Forged"><span>KM447 Impact Forged Monoblock</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h906.png" alt="Hardrock Offroad H906" loading="lazy" data-sizes="20x8.25  ·  20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H906</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="Rock 8" data-sizes="16x8, 17x9, 18x9" data-configs="single"><img src="rack/raceline-rock-8.png" alt="Raceline Wheels Rock 8" loading="lazy"><span>Rock 8</span></button>
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="RT-51" data-sizes="16x8, 17x9, 18x9" data-configs="single"><img src="rack/raceline-rt-51.png" alt="Raceline Wheels RT-51" loading="lazy"><span>RT-51</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-rock-8.png" alt="Raceline Wheels Rock 8" loading="lazy" data-sizes="16x8  ·  17x9  ·  18x9" data-fits="Single" data-brand="Raceline Wheels"><span>Rock 8</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-n64-dread-ss.png" alt="American Force N64 Dread SS" loading="lazy" data-sizes="20x9  ·  20x10  ·  20x12  ·  20x14  ·  22x10" data-fits="Single" data-brand="American Force"><span>N64 Dread SS</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km444-mesa-forged-beadlock.png" alt="KMC Forged KM444 Mesa Forged Beadlock" loading="lazy" data-sizes="17x9" data-fits="Single" data-brand="KMC Forged"><span>KM444 Mesa Forged Beadlock</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h907.png" alt="Hardrock Offroad H907" loading="lazy" data-sizes="20x8.25  ·  20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H907</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-rt-51.png" alt="Raceline Wheels RT-51" loading="lazy" data-sizes="16x8  ·  17x9  ·  18x9" data-fits="Single" data-brand="Raceline Wheels"><span>RT-51</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-n33-barrage-drw.png" alt="American Force N33 Barrage DRW" loading="lazy" data-sizes="22x8.25  ·  22.5x8.25  ·  24x8.25  ·  30x8.25" data-fits="Dually" data-brand="American Force"><span>N33 Barrage DRW</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km451-mesa-forged-monoblock.png" alt="KMC Forged KM451 Mesa Forged Monoblock" loading="lazy" data-sizes="17x8.5  ·  18x9" data-fits="Single" data-brand="KMC Forged"><span>KM451 Mesa Forged Monoblock</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h908.png" alt="Hardrock Offroad H908" loading="lazy" data-sizes="20x8.25  ·  20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H908</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="Avenger" data-sizes="16x8, 17x9, 18x9" data-configs="single"><img src="rack/raceline-avenger.png" alt="Raceline Wheels Avenger" loading="lazy"><span>Avenger</span></button>
-            <button class="wheel" type="button" data-brand="Raceline Wheels" data-model="Rockcrusher" data-sizes="16x8, 17x9, 18x9" data-configs="single"><img src="rack/raceline-rockcrusher.png" alt="Raceline Wheels Rockcrusher" loading="lazy"><span>Rockcrusher</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-avenger.png" alt="Raceline Wheels Avenger" loading="lazy" data-sizes="16x8  ·  17x9  ·  18x9" data-fits="Single" data-brand="Raceline Wheels"><span>Avenger</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-ckh69-perfection-cc.png" alt="American Force CKH69 Perfection CC" loading="lazy" data-sizes="20x12  ·  22x12  ·  22x14  ·  24x12  ·  24x14" data-fits="Single" data-brand="American Force"><span>CKH69 Perfection CC</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km450-mesa-forged-slotted-beadlock.png" alt="KMC Forged KM450 Mesa Forged Slotted Beadlock" loading="lazy" data-sizes="22x12  ·  24x14  ·  26x14" data-fits="Single" data-brand="KMC Forged"><span>KM450 Mesa Forged Slotted Beadlock</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h909.png" alt="Hardrock Offroad H909" loading="lazy" data-sizes="20x8.25  ·  20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H909</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/raceline-rockcrusher.png" alt="Raceline Wheels Rockcrusher" loading="lazy" data-sizes="16x8  ·  17x9  ·  18x9" data-fits="Single" data-brand="Raceline Wheels"><span>Rockcrusher</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/american-force-g17-evo-dbo.png" alt="American Force G17 Evo DBO" loading="lazy" data-sizes="22x8.25  ·  24x8.25  ·  26x8.25" data-fits="Dually, Super single" data-brand="American Force"><span>G17 Evo DBO</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kmc-km400.png" alt="KMC Forged KM400" loading="lazy" data-sizes="22x12  ·  24x14  ·  26x14" data-fits="Single" data-brand="KMC Forged"><span>KM400</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/hardrock-h910.png" alt="Hardrock Offroad H910" loading="lazy" data-sizes="20x8.25  ·  20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hardrock Offroad"><span>H910</span></button>
+            </div>
           </div>
         </div>
         <div class="bay">
           <div class="bay__head">
-            <img src="rack/logo/price-designs.png" alt="Price Designs" loading="lazy">
-            <b>Forged</b>
+            <span class="bay__mark" data-set="0"><img src="rack/logo/price-designs.png" alt="Price Designs" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="1"><img src="rack/logo/fuel.svg" alt="Fuel" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="2"><img data-dark="true" src="rack/logo/hostile.png" alt="Hostile" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="3"><img src="rack/logo/fittipaldi.png" alt="Fittipaldi Off Road" loading="lazy"><b>Forged</b></span>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="17×9 simulated beadlock" data-sizes="17x9" data-configs="single"><img src="rack/price-designs-17-9-simulated-beadlock.png" alt="Price Designs 17×9 simulated beadlock" loading="lazy"><span>17×9 simulated beadlock</span></button>
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="Pro R &amp; Turbo R beadlock" data-sizes="15x8, 15x10.5, 15x12, 17x8" data-configs="utv"><img src="rack/price-designs-pro-r-turbo-r-beadlock.png" alt="Price Designs Pro R &amp; Turbo R beadlock" loading="lazy"><span>Pro R &amp; Turbo R beadlock</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-17-9-simulated-beadlock.png" alt="Price Designs 17×9 simulated beadlock" loading="lazy" data-sizes="17x9" data-fits="Single" data-brand="Price Designs"><span>17×9 simulated beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-ffc130-impulse-concave.png" alt="Fuel FFC130 Impulse Concave" loading="lazy" data-sizes="20x12  ·  22x12  ·  22x14  ·  24x12  ·  24x14" data-fits="Single" data-brand="Fuel"><span>FFC130 Impulse Concave</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-h142-warrior.png" alt="Hostile H142 Warrior" loading="lazy" data-sizes="20x8.25  ·  22x8.25  ·  22x12" data-fits="Single" data-brand="Hostile"><span>H142 Warrior</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-fa16.png" alt="Fittipaldi Off Road FA16" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FA16</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-pro-r-turbo-r-beadlock.png" alt="Price Designs Pro R &amp; Turbo R beadlock" loading="lazy" data-sizes="15x8  ·  15x10.5  ·  15x12  ·  17x8  ·  17x11" data-fits="UTV" data-brand="Price Designs"><span>Pro R &amp; Turbo R beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-ffc129-crime-concave.png" alt="Fuel FFC129 Crime Concave" loading="lazy" data-sizes="20x12  ·  22x12  ·  22x14  ·  24x12  ·  24x14" data-fits="Single" data-brand="Fuel"><span>FFC129 Crime Concave</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-reaper.png" alt="Hostile Reaper" loading="lazy" data-sizes="20x10  ·  20x12  ·  22x12" data-fits="Single" data-brand="Hostile"><span>Reaper</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-ft100.png" alt="Fittipaldi Off Road FT100" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FT100</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="Maverick R beadlock" data-sizes="15x8, 15x10.5, 15x12, 17x8" data-configs="utv"><img src="rack/price-designs-maverick-r-beadlock.png" alt="Price Designs Maverick R beadlock" loading="lazy"><span>Maverick R beadlock</span></button>
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="X3 beadlock" data-sizes="15x8, 15x10.5, 15x12" data-configs="utv"><img src="rack/price-designs-x3-beadlock.png" alt="Price Designs X3 beadlock" loading="lazy"><span>X3 beadlock</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-maverick-r-beadlock.png" alt="Price Designs Maverick R beadlock" loading="lazy" data-sizes="15x8  ·  15x10.5  ·  15x12  ·  17x8  ·  17x11" data-fits="UTV" data-brand="Price Designs"><span>Maverick R beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-ff127-illusion.png" alt="Fuel FF127 Illusion" loading="lazy" data-sizes="20x9  ·  20x10  ·  20x12  ·  20x14  ·  22x10" data-fits="Single" data-brand="Fuel"><span>FF127 Illusion</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-h108-sprocket.png" alt="Hostile H108 Sprocket" loading="lazy" data-sizes="20x12  ·  22x12  ·  24x12" data-fits="Single" data-brand="Hostile"><span>H108 Sprocket</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-ft106.png" alt="Fittipaldi Off Road FT106" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FT106</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-x3-beadlock.png" alt="Price Designs X3 beadlock" loading="lazy" data-sizes="15x8  ·  15x10.5  ·  15x12" data-fits="UTV" data-brand="Price Designs"><span>X3 beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-circuit-dually.png" alt="Fuel Circuit Dually" loading="lazy" data-sizes="20x8.25  ·  22x8.25  ·  24x8.25" data-fits="Dually" data-brand="Fuel"><span>Circuit Dually</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-h116-jigsaw.png" alt="Hostile H116 Jigsaw" loading="lazy" data-sizes="20x8.25  ·  22x8.25  ·  22x12" data-fits="Single" data-brand="Hostile"><span>H116 Jigsaw</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-ft101.png" alt="Fittipaldi Off Road FT101" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FT101</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="RZR beadlock" data-sizes="15x6, 15x7, 15x8" data-configs="utv"><img src="rack/price-designs-rzr-beadlock.png" alt="Price Designs RZR beadlock" loading="lazy"><span>RZR beadlock</span></button>
-            <button class="wheel" type="button" data-brand="Price Designs" data-model="Expedition beadlock" data-sizes="15x8, 15x10.5, 15x12, 17x8" data-configs="utv"><img src="rack/price-designs-expedition-beadlock.png" alt="Price Designs Expedition beadlock" loading="lazy"><span>Expedition beadlock</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-rzr-beadlock.png" alt="Price Designs RZR beadlock" loading="lazy" data-sizes="15x6  ·  15x7  ·  15x8" data-fits="UTV" data-brand="Price Designs"><span>RZR beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-catalyst-dually.png" alt="Fuel Catalyst Dually" loading="lazy" data-sizes="20x8.25  ·  22x8.25  ·  24x8.25" data-fits="Dually" data-brand="Fuel"><span>Catalyst Dually</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-h109-alpha.png" alt="Hostile H109 Alpha" loading="lazy" data-sizes="20x8.25  ·  22x8.25  ·  22x12" data-fits="Single" data-brand="Hostile"><span>H109 Alpha</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-fa21.png" alt="Fittipaldi Off Road FA21" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FA21</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/price-designs-expedition-beadlock.png" alt="Price Designs Expedition beadlock" loading="lazy" data-sizes="15x8  ·  15x10.5  ·  15x12  ·  17x8  ·  17x11" data-fits="UTV" data-brand="Price Designs"><span>Expedition beadlock</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/fuel-foxhound.png" alt="Fuel Foxhound" loading="lazy" data-sizes="17x9  ·  18x9  ·  20x9" data-fits="Single" data-brand="Fuel"><span>Foxhound</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/hostile-omega.png" alt="Hostile Omega" loading="lazy" data-sizes="20x10  ·  20x12  ·  22x12" data-fits="Single" data-brand="Hostile"><span>Omega</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/fittipaldi-fa08.png" alt="Fittipaldi Off Road FA08" loading="lazy" data-sizes="22x8.25  ·  24x8.25" data-fits="Single" data-brand="Fittipaldi Off Road"><span>FA08</span></button>
+            </div>
           </div>
         </div>
         <div class="bay">
           <div class="bay__head">
-            <img src="rack/logo/jtx.png" alt="JTX Forged" loading="lazy">
-            <b>Forged</b>
+            <span class="bay__mark" data-set="0"><img src="rack/logo/jtx.png" alt="JTX Forged" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="1"><img data-dark="true" src="rack/logo/black-rhino.svg" alt="Black Rhino" loading="lazy"><b>Off-Road</b></span>
+            <span class="bay__mark" data-set="2"><img data-dark="true" src="rack/logo/kg1.png" alt="KG1 Forged" loading="lazy"><b>Forged</b></span>
+            <span class="bay__mark" data-set="3"><img src="rack/logo/tis.webp" alt="TIS Wheels" loading="lazy"><b>Off-Road</b></span>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Centerfire" data-sizes="20x10, 20x12, 20x14, 22x8.25" data-configs="single, dually, super single"><img src="rack/jtx-centerfire.png" alt="JTX Forged Centerfire" loading="lazy"><span>Centerfire</span></button>
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Capo" data-sizes="20x10, 20x12, 20x14, 22x8.25" data-configs="single, dually, super single"><img src="rack/jtx-capo.png" alt="JTX Forged Capo" loading="lazy"><span>Capo</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-centerfire.png" alt="JTX Forged Centerfire" loading="lazy" data-sizes="20x10  ·  20x12  ·  20x14  ·  22x8.25  ·  22x10" data-fits="Single, Dually, Super single" data-brand="JTX Forged"><span>Centerfire</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-taleo.png" alt="Black Rhino Taleo" loading="lazy" data-sizes="17x8.5  ·  18x9  ·  20x9" data-fits="Single" data-brand="Black Rhino"><span>Taleo</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kc1021-spaded.png" alt="KG1 Forged KC1021 Spaded" loading="lazy" data-sizes="22x12  ·  24x10  ·  24x12  ·  24x14  ·  26x10" data-fits="Single" data-brand="KG1 Forged"><span>KC1021 Spaded</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-567.png" alt="TIS Wheels TIS 567" loading="lazy" data-sizes="20x9  ·  20x10  ·  22x10  ·  22x12  ·  24x12" data-fits="Single" data-brand="TIS Wheels"><span>TIS 567</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-capo.png" alt="JTX Forged Capo" loading="lazy" data-sizes="20x10  ·  20x12  ·  20x14  ·  22x8.25  ·  22x10" data-fits="Single, Dually, Super single" data-brand="JTX Forged"><span>Capo</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-sahara.png" alt="Black Rhino Sahara" loading="lazy" data-sizes="17x9" data-fits="Single" data-brand="Black Rhino"><span>Sahara</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kd115-guilttrip.png" alt="KG1 Forged KD115 Guilttrip" loading="lazy" data-sizes="22x8.25  ·  24x8.25  ·  26x8.25  ·  28x8.25  ·  30x8.25" data-fits="Dually" data-brand="KG1 Forged"><span>KD115 Guilttrip</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-566.png" alt="TIS Wheels TIS 566" loading="lazy" data-sizes="20x9  ·  20x10  ·  20x12  ·  22x10  ·  22x12" data-fits="Single" data-brand="TIS Wheels"><span>TIS 566</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Combat" data-sizes="22x8.25, 22x10, 22x12, 22x14" data-configs="dually, super single"><img src="rack/jtx-combat.png" alt="JTX Forged Combat" loading="lazy"><span>Combat</span></button>
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Silencer" data-sizes="20x10, 20x12, 20x14, 22x8.25" data-configs="single, dually, super single"><img src="rack/jtx-silencer.png" alt="JTX Forged Silencer" loading="lazy"><span>Silencer</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-combat.png" alt="JTX Forged Combat" loading="lazy" data-sizes="22x8.25  ·  22x10  ·  22x12  ·  22x14  ·  24x8.25" data-fits="Dually, Super single" data-brand="JTX Forged"><span>Combat</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-armory.png" alt="Black Rhino Armory" loading="lazy" data-sizes="16x8  ·  17x8  ·  17x9.5  ·  18x9.5  ·  20x9.5" data-fits="Single" data-brand="Black Rhino"><span>Armory</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kc1001-hardtail.png" alt="KG1 Forged KC1001 Hardtail" loading="lazy" data-sizes="22x12  ·  24x10  ·  24x12  ·  24x14  ·  26x10" data-fits="Single" data-brand="KG1 Forged"><span>KC1001 Hardtail</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-563.png" alt="TIS Wheels TIS 563" loading="lazy" data-sizes="17x9  ·  18x9  ·  20x9  ·  20x10  ·  22x12" data-fits="Single" data-brand="TIS Wheels"><span>TIS 563</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-silencer.png" alt="JTX Forged Silencer" loading="lazy" data-sizes="20x10  ·  20x12  ·  20x14  ·  22x8.25  ·  22x10" data-fits="Single, Dually, Super single" data-brand="JTX Forged"><span>Silencer</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-sentinel.png" alt="Black Rhino Sentinel" loading="lazy" data-sizes="17x8.5  ·  20x9.5" data-fits="Single" data-brand="Black Rhino"><span>Sentinel</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kd090-allure.png" alt="KG1 Forged KD090 Allure" loading="lazy" data-sizes="22x12  ·  22x14  ·  24x10  ·  24x12  ·  24x14" data-fits="Single" data-brand="KG1 Forged"><span>KD090 Allure</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-560.png" alt="TIS Wheels TIS 560" loading="lazy" data-sizes="18x9  ·  20x9  ·  20x10  ·  20x12  ·  22x12" data-fits="Single" data-brand="TIS Wheels"><span>TIS 560</span></button>
+            </div>
           </div>
           <div class="shelf">
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Ballistic" data-sizes="20x10, 20x12, 20x14, 22x8.25" data-configs="single, dually, super single"><img src="rack/jtx-ballistic.png" alt="JTX Forged Ballistic" loading="lazy"><span>Ballistic</span></button>
-            <button class="wheel" type="button" data-brand="JTX Forged" data-model="Savage" data-sizes="20x10, 20x12, 20x14, 22x10" data-configs="single"><img src="rack/jtx-savage.png" alt="JTX Forged Savage" loading="lazy"><span>Savage</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="rack__page" data-page="1">
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/american-force.svg" alt="American Force" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="American Force" data-model="N65 Scout SS" data-sizes="20x9, 20x10, 20x12, 20x14" data-configs="single"><img src="rack/american-force-n65-scout-ss.png" alt="American Force N65 Scout SS" loading="lazy"><span>N65 Scout SS</span></button>
-            <button class="wheel" type="button" data-brand="American Force" data-model="6N33 Barrage SD" data-sizes="22x8.25, 24x8.25, 26x8.25" data-configs="dually, super single"><img src="rack/american-force-6n33-barrage-sd.png" alt="American Force 6N33 Barrage SD" loading="lazy"><span>6N33 Barrage SD</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="American Force" data-model="N64 Dread SS" data-sizes="20x9, 20x10, 20x12, 20x14" data-configs="single"><img src="rack/american-force-n64-dread-ss.png" alt="American Force N64 Dread SS" loading="lazy"><span>N64 Dread SS</span></button>
-            <button class="wheel" type="button" data-brand="American Force" data-model="N33 Barrage DRW" data-sizes="22x8.25, 22.5x8.25, 24x8.25, 30x8.25" data-configs="dually"><img src="rack/american-force-n33-barrage-drw.png" alt="American Force N33 Barrage DRW" loading="lazy"><span>N33 Barrage DRW</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="American Force" data-model="CKH69 Perfection CC" data-sizes="20x12, 22x12, 22x14, 24x12" data-configs="single"><img src="rack/american-force-ckh69-perfection-cc.png" alt="American Force CKH69 Perfection CC" loading="lazy"><span>CKH69 Perfection CC</span></button>
-            <button class="wheel" type="button" data-brand="American Force" data-model="G17 Evo DBO" data-sizes="22x8.25, 24x8.25, 26x8.25" data-configs="dually, super single"><img src="rack/american-force-g17-evo-dbo.png" alt="American Force G17 Evo DBO" loading="lazy"><span>G17 Evo DBO</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/fuel.svg" alt="Fuel" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fuel" data-model="FFC130 Impulse Concave" data-sizes="20x12, 22x12, 22x14, 24x12" data-configs="single"><img src="rack/fuel-ffc130-impulse-concave.png" alt="Fuel FFC130 Impulse Concave" loading="lazy"><span>FFC130 Impulse Concave</span></button>
-            <button class="wheel" type="button" data-brand="Fuel" data-model="FFC129 Crime Concave" data-sizes="20x12, 22x12, 22x14, 24x12" data-configs="single"><img src="rack/fuel-ffc129-crime-concave.png" alt="Fuel FFC129 Crime Concave" loading="lazy"><span>FFC129 Crime Concave</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fuel" data-model="FF127 Illusion" data-sizes="20x9, 20x10, 20x12, 20x14" data-configs="single"><img src="rack/fuel-ff127-illusion.png" alt="Fuel FF127 Illusion" loading="lazy"><span>FF127 Illusion</span></button>
-            <button class="wheel" type="button" data-brand="Fuel" data-model="Circuit Dually" data-sizes="20x8.25, 22x8.25, 24x8.25" data-configs="dually"><img src="rack/fuel-circuit-dually.png" alt="Fuel Circuit Dually" loading="lazy"><span>Circuit Dually</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fuel" data-model="Catalyst Dually" data-sizes="20x8.25, 22x8.25, 24x8.25" data-configs="dually"><img src="rack/fuel-catalyst-dually.png" alt="Fuel Catalyst Dually" loading="lazy"><span>Catalyst Dually</span></button>
-            <button class="wheel" type="button" data-brand="Fuel" data-model="Foxhound" data-sizes="17x9, 18x9, 20x9" data-configs="single"><img src="rack/fuel-foxhound.png" alt="Fuel Foxhound" loading="lazy"><span>Foxhound</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img data-dark="true" src="rack/logo/black-rhino.svg" alt="Black Rhino" loading="lazy">
-            <b>Off-Road</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Taleo" data-sizes="17x8.5, 18x9, 20x9" data-configs="single"><img src="rack/black-rhino-taleo.png" alt="Black Rhino Taleo" loading="lazy"><span>Taleo</span></button>
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Sahara" data-sizes="17x9" data-configs="single"><img src="rack/black-rhino-sahara.png" alt="Black Rhino Sahara" loading="lazy"><span>Sahara</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Armory" data-sizes="16x8, 17x8, 17x9.5, 18x9.5" data-configs="single"><img src="rack/black-rhino-armory.png" alt="Black Rhino Armory" loading="lazy"><span>Armory</span></button>
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Sentinel" data-sizes="17x8.5, 20x9.5" data-configs="single"><img src="rack/black-rhino-sentinel.png" alt="Black Rhino Sentinel" loading="lazy"><span>Sentinel</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Arsenal" data-sizes="16x8, 17x8, 17x9.5, 18x8" data-configs="single"><img src="rack/black-rhino-arsenal.png" alt="Black Rhino Arsenal" loading="lazy"><span>Arsenal</span></button>
-            <button class="wheel" type="button" data-brand="Black Rhino" data-model="Kelso" data-sizes="17x9, 18x9, 20x9" data-configs="single"><img src="rack/black-rhino-kelso.png" alt="Black Rhino Kelso" loading="lazy"><span>Kelso</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="rack__page" data-page="2">
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/kmc.svg" alt="KMC Forged" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM445 Impact Forged Beadlock" data-sizes="17x9, 18x9" data-configs="single"><img src="rack/kmc-km445-impact-forged-beadlock.png" alt="KMC Forged KM445 Impact Forged Beadlock" loading="lazy"><span>KM445 Impact Forged Beadlock</span></button>
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM447 Impact Forged Monoblock" data-sizes="17x8.5, 18x9" data-configs="single"><img src="rack/kmc-km447-impact-forged-monoblock.png" alt="KMC Forged KM447 Impact Forged Monoblock" loading="lazy"><span>KM447 Impact Forged Monoblock</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM444 Mesa Forged Beadlock" data-sizes="17x9" data-configs="single"><img src="rack/kmc-km444-mesa-forged-beadlock.png" alt="KMC Forged KM444 Mesa Forged Beadlock" loading="lazy"><span>KM444 Mesa Forged Beadlock</span></button>
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM451 Mesa Forged Monoblock" data-sizes="17x8.5, 18x9" data-configs="single"><img src="rack/kmc-km451-mesa-forged-monoblock.png" alt="KMC Forged KM451 Mesa Forged Monoblock" loading="lazy"><span>KM451 Mesa Forged Monoblock</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM450 Mesa Forged Slotted Beadlock" data-sizes="22x12, 24x14, 26x14" data-configs="single"><img src="rack/kmc-km450-mesa-forged-slotted-beadlock.png" alt="KMC Forged KM450 Mesa Forged Slotted Beadlock" loading="lazy"><span>KM450 Mesa Forged Slotted Beadlock</span></button>
-            <button class="wheel" type="button" data-brand="KMC Forged" data-model="KM400" data-sizes="22x12, 24x14, 26x14" data-configs="single"><img src="rack/kmc-km400.png" alt="KMC Forged KM400" loading="lazy"><span>KM400</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img data-dark="true" src="rack/logo/hostile.png" alt="Hostile" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hostile" data-model="H142 Warrior" data-sizes="20x8.25, 22x8.25, 22x12" data-configs="single"><img src="rack/hostile-h142-warrior.png" alt="Hostile H142 Warrior" loading="lazy"><span>H142 Warrior</span></button>
-            <button class="wheel" type="button" data-brand="Hostile" data-model="Reaper" data-sizes="20x10, 20x12, 22x12" data-configs="single"><img src="rack/hostile-reaper.png" alt="Hostile Reaper" loading="lazy"><span>Reaper</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hostile" data-model="H108 Sprocket" data-sizes="20x12, 22x12, 24x12" data-configs="single"><img src="rack/hostile-h108-sprocket.png" alt="Hostile H108 Sprocket" loading="lazy"><span>H108 Sprocket</span></button>
-            <button class="wheel" type="button" data-brand="Hostile" data-model="H116 Jigsaw" data-sizes="20x8.25, 22x8.25, 22x12" data-configs="single"><img src="rack/hostile-h116-jigsaw.png" alt="Hostile H116 Jigsaw" loading="lazy"><span>H116 Jigsaw</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hostile" data-model="H109 Alpha" data-sizes="20x8.25, 22x8.25, 22x12" data-configs="single"><img src="rack/hostile-h109-alpha.png" alt="Hostile H109 Alpha" loading="lazy"><span>H109 Alpha</span></button>
-            <button class="wheel" type="button" data-brand="Hostile" data-model="Omega" data-sizes="20x10, 20x12, 22x12" data-configs="single"><img src="rack/hostile-omega.png" alt="Hostile Omega" loading="lazy"><span>Omega</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img data-dark="true" src="rack/logo/kg1.png" alt="KG1 Forged" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KC1021 Spaded" data-sizes="22x12, 24x10, 24x12, 24x14" data-configs="single"><img src="rack/kg1-kc1021-spaded.png" alt="KG1 Forged KC1021 Spaded" loading="lazy"><span>KC1021 Spaded</span></button>
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KD115 Guilttrip" data-sizes="22x8.25, 24x8.25, 26x8.25, 28x8.25" data-configs="dually"><img src="rack/kg1-kd115-guilttrip.png" alt="KG1 Forged KD115 Guilttrip" loading="lazy"><span>KD115 Guilttrip</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KC1001 Hardtail" data-sizes="22x12, 24x10, 24x12, 24x14" data-configs="single"><img src="rack/kg1-kc1001-hardtail.png" alt="KG1 Forged KC1001 Hardtail" loading="lazy"><span>KC1001 Hardtail</span></button>
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KD090 Allure" data-sizes="22x12, 22x14, 24x10, 24x12" data-configs="single"><img src="rack/kg1-kd090-allure.png" alt="KG1 Forged KD090 Allure" loading="lazy"><span>KD090 Allure</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KC114 Joker" data-sizes="22x12, 22x14, 24x10, 24x12" data-configs="single"><img src="rack/kg1-kc114-joker.png" alt="KG1 Forged KC114 Joker" loading="lazy"><span>KC114 Joker</span></button>
-            <button class="wheel" type="button" data-brand="KG1 Forged" data-model="KD064 Taze" data-sizes="22x12, 24x10, 24x12, 24x14" data-configs="single"><img src="rack/kg1-kd064-taze.png" alt="KG1 Forged KD064 Taze" loading="lazy"><span>KD064 Taze</span></button>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-ballistic.png" alt="JTX Forged Ballistic" loading="lazy" data-sizes="20x10  ·  20x12  ·  20x14  ·  22x8.25  ·  22x10" data-fits="Single, Dually, Super single" data-brand="JTX Forged"><span>Ballistic</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-arsenal.png" alt="Black Rhino Arsenal" loading="lazy" data-sizes="16x8  ·  17x8  ·  17x9.5  ·  18x8  ·  18x9.5" data-fits="Single" data-brand="Black Rhino"><span>Arsenal</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kc114-joker.png" alt="KG1 Forged KC114 Joker" loading="lazy" data-sizes="22x12  ·  22x14  ·  24x10  ·  24x12  ·  24x14" data-fits="Single" data-brand="KG1 Forged"><span>KC114 Joker</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-556.png" alt="TIS Wheels TIS 556" loading="lazy" data-sizes="17x9  ·  20x9  ·  20x10  ·  22x9  ·  22x10" data-fits="Single" data-brand="TIS Wheels"><span>TIS 556</span></button>
+            </div>
+            <div class="slot">
+              <button class="wheel" type="button" data-set="0"><img src="rack/jtx-savage.png" alt="JTX Forged Savage" loading="lazy" data-sizes="20x10  ·  20x12  ·  20x14  ·  22x10  ·  22x11" data-fits="Single" data-brand="JTX Forged"><span>Savage</span></button>
+              <button class="wheel" type="button" data-set="1"><img src="rack/black-rhino-kelso.png" alt="Black Rhino Kelso" loading="lazy" data-sizes="17x9  ·  18x9  ·  20x9" data-fits="Single" data-brand="Black Rhino"><span>Kelso</span></button>
+              <button class="wheel" type="button" data-set="2"><img src="rack/kg1-kd064-taze.png" alt="KG1 Forged KD064 Taze" loading="lazy" data-sizes="22x12  ·  24x10  ·  24x12  ·  24x14  ·  26x10" data-fits="Single" data-brand="KG1 Forged"><span>KD064 Taze</span></button>
+              <button class="wheel" type="button" data-set="3"><img src="rack/tis-tis-554.png" alt="TIS Wheels TIS 554" loading="lazy" data-sizes="20x10  ·  22x10  ·  22x12" data-fits="Single" data-brand="TIS Wheels"><span>TIS 554</span></button>
+            </div>
           </div>
         </div>
       </div>
-      <div class="rack__page" data-page="3">
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/hardrock.png" alt="Hardrock Offroad" loading="lazy">
-            <b>Off-Road</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H905" data-sizes="20x10, 22x10, 24x12" data-configs="single"><img src="rack/hardrock-h905.png" alt="Hardrock Offroad H905" loading="lazy"><span>H905</span></button>
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H906" data-sizes="20x8.25, 20x12, 22x12, 24x12" data-configs="single"><img src="rack/hardrock-h906.png" alt="Hardrock Offroad H906" loading="lazy"><span>H906</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H907" data-sizes="20x8.25, 20x12, 22x12, 24x12" data-configs="single"><img src="rack/hardrock-h907.png" alt="Hardrock Offroad H907" loading="lazy"><span>H907</span></button>
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H908" data-sizes="20x8.25, 20x12, 22x12, 24x12" data-configs="single"><img src="rack/hardrock-h908.png" alt="Hardrock Offroad H908" loading="lazy"><span>H908</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H909" data-sizes="20x8.25, 20x12, 22x12, 24x12" data-configs="single"><img src="rack/hardrock-h909.png" alt="Hardrock Offroad H909" loading="lazy"><span>H909</span></button>
-            <button class="wheel" type="button" data-brand="Hardrock Offroad" data-model="H910" data-sizes="20x8.25, 20x12, 22x12, 24x12" data-configs="single"><img src="rack/hardrock-h910.png" alt="Hardrock Offroad H910" loading="lazy"><span>H910</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/fittipaldi.png" alt="Fittipaldi Off Road" loading="lazy">
-            <b>Forged</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FA16" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-fa16.png" alt="Fittipaldi Off Road FA16" loading="lazy"><span>FA16</span></button>
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FT100" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-ft100.png" alt="Fittipaldi Off Road FT100" loading="lazy"><span>FT100</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FT106" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-ft106.png" alt="Fittipaldi Off Road FT106" loading="lazy"><span>FT106</span></button>
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FT101" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-ft101.png" alt="Fittipaldi Off Road FT101" loading="lazy"><span>FT101</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FA21" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-fa21.png" alt="Fittipaldi Off Road FA21" loading="lazy"><span>FA21</span></button>
-            <button class="wheel" type="button" data-brand="Fittipaldi Off Road" data-model="FA08" data-sizes="22x8.25, 24x8.25" data-configs="single"><img src="rack/fittipaldi-fa08.png" alt="Fittipaldi Off Road FA08" loading="lazy"><span>FA08</span></button>
-          </div>
-        </div>
-        <div class="bay">
-          <div class="bay__head">
-            <img src="rack/logo/tis.webp" alt="TIS Wheels" loading="lazy">
-            <b>Off-Road</b>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 567" data-sizes="20x9, 20x10, 22x10, 22x12" data-configs="single"><img src="rack/tis-tis-567.png" alt="TIS Wheels TIS 567" loading="lazy"><span>TIS 567</span></button>
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 566" data-sizes="20x9, 20x10, 20x12, 22x10" data-configs="single"><img src="rack/tis-tis-566.png" alt="TIS Wheels TIS 566" loading="lazy"><span>TIS 566</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 563" data-sizes="17x9, 18x9, 20x9, 20x10" data-configs="single"><img src="rack/tis-tis-563.png" alt="TIS Wheels TIS 563" loading="lazy"><span>TIS 563</span></button>
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 560" data-sizes="18x9, 20x9, 20x10, 20x12" data-configs="single"><img src="rack/tis-tis-560.png" alt="TIS Wheels TIS 560" loading="lazy"><span>TIS 560</span></button>
-          </div>
-          <div class="shelf">
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 556" data-sizes="17x9, 20x9, 20x10, 22x9" data-configs="single"><img src="rack/tis-tis-556.png" alt="TIS Wheels TIS 556" loading="lazy"><span>TIS 556</span></button>
-            <button class="wheel" type="button" data-brand="TIS Wheels" data-model="TIS 554" data-sizes="20x10, 22x10, 22x12" data-configs="single"><img src="rack/tis-tis-554.png" alt="TIS Wheels TIS 554" loading="lazy"><span>TIS 554</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
     <p class="rack__count"><b>12</b> of 22 brands</p>
     <p class="rack__cue">Keep scrolling for the next brands <span aria-hidden="true">&darr;</span></p>
     <div class="rack__card" role="dialog" aria-label="Wheel details">
@@ -1755,7 +1662,7 @@ var WheelRelief = (function(){
   resize();
 })();
 </script>
-<script id="road-data" type="application/json">[{"key": "dually", "label": "Dually", "items": [{"brand": "JTX Forged", "slug": "jtx", "logo": "road/logo/jtx.png", "model": "Centerfire", "img": "road/jtx-centerfire.png", "sizes": ["20x10", "20x12", "20x14", "22x8.25"], "cta": "Get a quote"}, {"brand": "American Force", "slug": "american-force", "logo": "road/logo/american-force.svg", "model": "6N33 Barrage SD", "img": "road/american-force-6n33-barrage-sd.png", "sizes": ["22x8.25", "24x8.25", "26x8.25"], "cta": "Configure"}, {"brand": "Fenix Forged", "slug": "fenix", "logo": "road/logo/fenix.jpg", "model": "BT001 Talon", "img": "road/fenix-bt001-talon.png", "sizes": ["24x8.25", "24x10", "24x12", "24x14"], "cta": "Get a quote"}]}, {"key": "lifted", "label": "Lifted", "items": [{"brand": "Fuel", "slug": "fuel", "logo": "road/logo/fuel.svg", "model": "FFC130 Impulse Concave", "img": "road/fuel-ffc130-impulse-concave.png", "sizes": ["20x12", "22x12", "22x14", "24x12"], "cta": "Configure"}, {"brand": "Hostile", "slug": "hostile", "logo": "road/logo/hostile.png", "model": "H142 Warrior", "img": "road/hostile-h142-warrior.png", "sizes": ["20x8.25", "22x8.25", "22x12"], "cta": "Get a quote"}, {"brand": "Black Rhino", "slug": "black-rhino", "logo": "road/logo/black-rhino.svg", "model": "Taleo", "img": "road/black-rhino-taleo.png", "sizes": ["17x8.5", "18x9", "20x9"], "cta": "Configure"}]}, {"key": "sxs", "label": "Side-by-side", "items": [{"brand": "Price Designs", "slug": "price-designs", "logo": "road/logo/price-designs.png", "model": "Pro R & Turbo R beadlock", "img": "road/price-designs-pro-r-turbo-r-beadlock.jpg", "sizes": ["15x8", "15x10.5", "15x12", "17x8"], "cta": "Configure"}, {"brand": "Raceline Wheels", "slug": "raceline", "logo": "road/logo/raceline.png", "model": "Hostage", "img": "road/raceline-hostage.png", "sizes": ["14x7", "16x8", "17x9", "18x9"], "cta": "Configure"}]}, {"key": "tires", "label": "Tires", "items": [{"brand": "Nitto", "slug": "ridge-grappler", "logo": "road/logo/tire-ridge-grappler.svg", "model": "Ridge Grappler", "img": "road/tire-ridge-grappler.png", "sizes": ["17\"", "18\"", "20\"", "22\""], "cta": "Ask about this tire", "terrain": "Hybrid all-terrain and mud"}, {"brand": "AMP", "slug": "mta", "logo": null, "model": "Mud Terrain Attack M/T A", "img": "road/tire-mta.png", "sizes": ["20\"", "22\"", "24\""], "cta": "Ask about this tire", "terrain": "Mud-terrain"}, {"brand": "Fury", "slug": "country-hunter", "logo": "road/logo/tire-country-hunter.png", "model": "Country Hunter M/T", "img": "road/tire-country-hunter.png", "sizes": ["20\"", "22\"", "24\"", "26\""], "cta": "Ask about this tire", "terrain": "Mud-terrain"}]}]</script>
+<script id="road-data" type="application/json">[{"key":"dually","label":"Dually","items":[{"brand":"JTX Forged","slug":"jtx","logo":"road/logo/jtx.png","model":"Centerfire","img":"road/jtx-centerfire.png","sizes":["20x10","20x12","20x14","22x8.25"],"cta":"Get a quote","map":"road/jtx-centerfire-map.webp"},{"brand":"American Force","slug":"american-force","logo":"road/logo/american-force.svg","model":"6N33 Barrage SD","img":"road/american-force-6n33-barrage-sd.png","sizes":["22x8.25","24x8.25","26x8.25"],"cta":"Configure","map":"road/american-force-6n33-barrage-sd-map.webp"},{"brand":"Fenix Forged","slug":"fenix","logo":"road/logo/fenix.jpg","model":"BT001 Talon","img":"road/fenix-bt001-talon.png","sizes":["24x8.25","24x10","24x12","24x14"],"cta":"Get a quote","map":"road/fenix-bt001-talon-map.webp"}]},{"key":"lifted","label":"Lifted","items":[{"brand":"Fuel","slug":"fuel","logo":"road/logo/fuel.svg","model":"FFC130 Impulse Concave","img":"road/fuel-ffc130-impulse-concave.png","sizes":["20x12","22x12","22x14","24x12"],"cta":"Configure","map":"road/fuel-ffc130-impulse-concave-map.webp"},{"brand":"Hostile","slug":"hostile","logo":"road/logo/hostile.png","model":"H142 Warrior","img":"road/hostile-h142-warrior.png","sizes":["20x8.25","22x8.25","22x12"],"cta":"Get a quote","map":"road/hostile-h142-warrior-map.webp"},{"brand":"Black Rhino","slug":"black-rhino","logo":"road/logo/black-rhino.svg","model":"Taleo","img":"road/black-rhino-taleo.png","sizes":["17x8.5","18x9","20x9"],"cta":"Configure","map":"road/black-rhino-taleo-map.webp"}]},{"key":"sxs","label":"Side-by-side","items":[{"brand":"Price Designs","slug":"price-designs","logo":"road/logo/price-designs.png","model":"Pro R & Turbo R beadlock","img":"road/price-designs-pro-r-turbo-r-beadlock.jpg","sizes":["15x8","15x10.5","15x12","17x8"],"cta":"Configure","map":"road/price-designs-pro-r-turbo-r-beadlock-map.webp"},{"brand":"Raceline Wheels","slug":"raceline","logo":"road/logo/raceline.png","model":"Hostage","img":"road/raceline-hostage.png","sizes":["14x7","16x8","17x9","18x9"],"cta":"Configure","map":"road/raceline-hostage-map.webp"}]},{"key":"tires","label":"Tires","items":[{"brand":"Nitto","slug":"ridge-grappler","logo":"road/logo/tire-ridge-grappler.svg","model":"Ridge Grappler","img":"road/tire-ridge-grappler.png","sizes":["17\"","18\"","20\"","22\""],"cta":"Ask about this tire","terrain":"Hybrid all-terrain and mud","map":"road/tire-ridge-grappler-map.webp"},{"brand":"AMP","slug":"mta","logo":null,"model":"Mud Terrain Attack M/T A","img":"road/tire-mta.png","sizes":["20\"","22\"","24\""],"cta":"Ask about this tire","terrain":"Mud-terrain","map":"road/tire-mta-map.webp"},{"brand":"Fury","slug":"country-hunter","logo":"road/logo/tire-country-hunter.png","model":"Country Hunter M/T","img":"road/tire-country-hunter.png","sizes":["20\"","22\"","24\"","26\""],"cta":"Ask about this tire","terrain":"Mud-terrain","map":"road/tire-country-hunter-map.webp"}]}]</script>
 <script type="module">
 /* The showroom road. One corridor, built once, walked by the scroll.
    Every station is a branded poster on the wall, the wheel on a plinth
@@ -1795,6 +1702,57 @@ var WheelRelief = (function(){
 
   /* ---- canvas-drawn signage. Sharper than a photograph of a sign and
      it can carry the real logo file. ---- */
+
+  /* The relief pair. Blue is depth, red and green are the surface normal,
+     the same encoding the studio bakes use. */
+  var ROAD_RELIEF_V = [
+    "uniform sampler2D surface;",
+    "uniform sampler2D photo;",
+    "uniform float relief;",
+    "varying vec2 vUv;",
+    "varying vec3 vNormalMap;",
+    "varying float vDepth;",
+    "void main(){",
+    "  vUv = uv;",
+    "  vec3 m = texture2D(surface, uv).rgb;",
+    "  vDepth = m.b;",
+    "  vNormalMap = normalize(vec3((m.r-0.5)*2.0, (m.g-0.5)*2.0, 1.0));",
+    /* A hole between the spokes is a metre deep in the map and nothing at
+       all on screen. Displacing it drags the mesh into a wall across every
+       gap, so the empty parts are held flat at the rest plane and only the
+       metal is pushed. The shading still reads the true depth. */
+    "  float solid = smoothstep(0.12, 0.62, texture2D(photo, uv).a);",
+    "  float d = mix(0.45, m.b, solid);",
+    "  vec3 p = position + vec3(0.0, 0.0, (d - 0.45) * relief);",
+    "  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);",
+    "}"
+  ].join("\n");
+
+  var ROAD_RELIEF_F = [
+    "uniform sampler2D photo;",
+    "uniform float glow;",
+    "varying vec2 vUv;",
+    "varying vec3 vNormalMap;",
+    "varying float vDepth;",
+    "void main(){",
+    "  vec4 c = texture2D(photo, vUv);",
+    "  if(c.a < 0.35) discard;",
+    "  vec3 n = normalize(vNormalMap);",
+    /* a showroom: broad bright ceiling, cool bounce off the blue walls,
+       one hard key from the strip lights overhead */
+    "  float key  = max(dot(n, normalize(vec3(-0.40, 0.72, 0.78))), 0.0);",
+    "  float fill = max(dot(n, normalize(vec3( 0.66,-0.22, 0.72))), 0.0);",
+    "  float rim  = pow(1.0 - max(n.z, 0.0), 2.4);",
+    "  vec3 lit = c.rgb * (0.62 + 0.64 * key * key);",
+    "  lit += c.rgb * fill * 0.26 * vec3(0.64, 0.78, 1.0);",
+    "  lit += rim * 0.30 * vec3(0.72, 0.85, 1.0);",
+    /* recesses hold shade, so a gap between spokes reads as a hole */
+    "  lit *= 0.52 + 0.48 * smoothstep(0.08, 0.72, vDepth);",
+    "  lit += glow * 0.22 * vec3(0.35, 0.62, 1.0);",
+    "  gl_FragColor = vec4(lit, c.a);",
+    "}"
+  ].join("\n");
+
   function panel(w,h,draw){
     var c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -1952,26 +1910,38 @@ var WheelRelief = (function(){
       var disc = new T.Mesh(new T.CircleGeometry(1.68,44), discMat);
       disc.rotation.x = -Math.PI/2; disc.position.set(px, 0.47, pz); scene.add(disc);
 
-      /* the product itself */
-      var wt = new T.TextureLoader().load(st.img, invalidate);
+      /* The product itself, as real geometry rather than a picture of one.
+         Every vertex is pushed along the wheel's own normal by the depth
+         its map carries, so the spokes stand off the barrel and the whole
+         thing turns properly as you drive past it. */
+      /* The photographs are not square. Mapping one onto a square plane
+         stretches the wheel into an oval, so the plane takes the photo's
+         own proportions as soon as it is known. */
+      var wm;
+      var wt = new T.TextureLoader().load(st.img, function(t){
+        var im = t.image;
+        if(wm && im && im.width) wm.scale.y = im.height / im.width;
+        invalidate();
+      });
       wt.colorSpace = T.SRGBColorSpace;
       wt.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      /* Double-sided: the stand is turned up-road, and a single-sided
-         plane simply vanishes when its back is to you. */
-      var wm = new T.Mesh(new T.PlaneGeometry(4.0,4.0),
-        new T.MeshBasicMaterial({map:wt, transparent:true, alphaTest:.04,
-          side:T.DoubleSide}));
+      var mt = new T.TextureLoader().load(st.map, invalidate);
+      mt.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      wm = new T.Mesh(new T.PlaneGeometry(4.0,4.0,150,150),
+        new T.ShaderMaterial({
+          uniforms:{photo:{value:wt},surface:{value:mt},relief:{value:0.42},
+                    glow:{value:0}},
+          transparent:true, side:T.DoubleSide, forceSinglePass:true,
+          vertexShader:ROAD_RELIEF_V, fragmentShader:ROAD_RELIEF_F
+        }));
       /* Turned a third of the way up-road, so the face reads as you
          approach instead of only when you are level with it. */
       wm.position.set(px, 2.42, pz); wm.rotation.y = face - st.side*0.62;
       scene.add(wm);
       st.mesh = wm;
-      /* its reflection on the wet floor */
-      var rf = wm.clone();
-      rf.material = wm.material.clone();
-      rf.material.opacity = .2; rf.material.transparent = true;
-      rf.scale.y = -1; rf.position.y = -2.0;
-      scene.add(rf);
+      /* No mirrored copy on the floor: a ShaderMaterial writes its own
+         alpha, so material.opacity never reached it and it drew at full
+         strength as a second wheel fused to the first. */
     });
 
     /* the wall the corridor ends on */
@@ -2081,71 +2051,91 @@ var WheelRelief = (function(){
 })();
 </script>
 <script>
-/* The rack wall. One brand per bay, six wheels each, three brands on
-   screen. Scrolling lifts the set out of frame and raises the next one,
-   which is the only way to show twenty-two brands on one wall. */
+/* Changing the stock on a rack that does not move.
+   Scroll advances a cursor through the brand sets; each wheel reads its own
+   distance from that cursor and either stands on the shelf, lifts away above
+   it, or waits below it. The shelves, lips and bay frames are untouched, so
+   the room holds still and only what is on it changes. */
 (function(){
   "use strict";
   var root = document.getElementById("rack");
   if(!root) return;
   var screen = root.querySelector(".screen");
-  var pages = [].slice.call(root.querySelectorAll(".rack__page"));
-  var card = root.querySelector(".rack__card");
-  var cue = root.querySelector(".rack__cue");
-  var count = root.querySelector(".rack__count");
-  var N = pages.length;
-  /* One screen of scroll per set, plus one to read the last one. */
-  root.style.height = (N + 1) * 100 + "svh";
+  var marks  = [].slice.call(root.querySelectorAll(".bay__mark"));
+  var wheels = [].slice.call(root.querySelectorAll(".wheel"));
+  var bays   = [].slice.call(root.querySelectorAll(".bay"));
+  var N = 0;
+  marks.forEach(function(m){ N = Math.max(N, +m.getAttribute("data-set") + 1); });
+  if(!N) return;
 
-  function ease(t){ return t<0 ? 0 : t>1 ? 1 : t*t*(3-2*t); }
+  /* Each wheel gets a sliver of delay so a set arrives shelf by shelf
+     instead of snapping in as one flat sheet. */
+  wheels.forEach(function(w){
+    var slot = w.parentNode, shelf = slot.parentNode, bay = shelf.parentNode;
+    var col  = [].indexOf.call(shelf.children, slot);
+    var row  = [].indexOf.call(bay.children, shelf) - 1;
+    var b    = bays.indexOf(bay);
+    w.__lag = (b * 0.9 + row * 2 + col) * 0.016;
+    w.__set = +w.getAttribute("data-set");
+  });
+  marks.forEach(function(m){
+    m.__lag = bays.indexOf(m.parentNode.parentNode) * 0.9 * 0.016;
+    m.__set = +m.getAttribute("data-set");
+  });
 
+  root.style.height = (N + 0.55) * 100 + "svh";
+
+  function ease(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+
+  function settle(el, at, rise){
+    var d = at - el.__set - el.__lag;
+    /* Full strength while a set is the one on the shelf, handing over
+       across a wide enough overlap that no moment is half-lit. */
+    var v = ease(1 - (Math.abs(d) - 0.30) / 0.40);
+    el.style.opacity = v;
+    el.style.transform = "translate3d(0," + (-d * rise) + "%,0)";
+    el.style.pointerEvents = v > 0.55 ? "auto" : "none";
+  }
+
+  var frame = 0;
   function place(){
-    var box = root.getBoundingClientRect();
+    frame = 0;
     var span = Math.max(1, root.offsetHeight - screen.offsetHeight);
-    var p = Math.max(0, Math.min(1, -box.top / span));
-    /* Hold each set still, then hand over in the last third. */
-    var at = p * N;
-    pages.forEach(function(page,i){
-      var d = at - i;                      // <0 below, 0 in place, >0 leaving
-      var out = ease((d - 0.62) / 0.38);   // lifts away
-      var inn = ease((d + 1 - 0.62) / 0.38); // rises in
-      var shift, fade;
-      if (d >= 0.62){ shift = -out * 118; fade = 1 - out; }
-      else if (d >= -0.38){ shift = (1 - inn) * 118; fade = inn; }
-      else { shift = 118; fade = 0; }
-      if (d < -1) { shift = 118; fade = 0; }
-      page.style.transform = "translate3d(0," + shift + "%,0)";
-      page.style.opacity = fade;
-      page.setAttribute("data-off", fade < .5);
-    });
-    var shown = Math.min(N, Math.floor(at + 0.62) + 1) * 3;
-    count.innerHTML = "<b>" + shown + "</b> of 22 brands";
-    cue.style.opacity = at > N - 0.5 ? 0 : 1;
+    var at = Math.max(0, Math.min(1, -root.getBoundingClientRect().top / span)) * (N - 1);
+    wheels.forEach(function(w){ settle(w, at, 62); });
+    marks.forEach(function(m){ settle(m, at, 46); });
   }
+  function schedule(){ if(!frame) frame = requestAnimationFrame(place); }
 
-  function open(btn){
-    card.querySelector(".by").textContent = btn.getAttribute("data-brand");
-    card.querySelector("h3").textContent = btn.getAttribute("data-model");
-    card.querySelector(".sz").textContent = btn.getAttribute("data-sizes");
-    card.querySelector(".cf").textContent = btn.getAttribute("data-configs");
-    card.setAttribute("data-on","true");
+  /* Clicking a wheel opens its card. The sizes on it are the real ones
+     from the catalogue, so the card is worth opening. */
+  var card = root.querySelector(".rack__card");
+  function show(w){
+    var img = w.querySelector("img");
+    card.querySelector(".by").textContent = img.getAttribute("data-brand") || "";
+    card.querySelector("h3").textContent  = w.querySelector("span").textContent;
+    card.querySelector(".sz").textContent = img.getAttribute("data-sizes") || "Ask";
+    card.querySelector(".cf").textContent = img.getAttribute("data-fits")  || "Ask";
+    card.setAttribute("data-on", "true");
+    root.classList.add("is-reading");
   }
-  function shut(){ card.setAttribute("data-on","false"); }
-
   root.addEventListener("click", function(e){
-    var btn = e.target.closest(".wheel");
-    if (btn){ open(btn); return; }
-    if (e.target.closest(".close")) shut();
-    if (e.target.closest(".go")){
-      shut();
+    var w = e.target.closest(".wheel");
+    if(w){ show(w); return; }
+    if(e.target.closest(".close")){ card.setAttribute("data-on","false"); root.classList.remove("is-reading"); }
+    if(e.target.closest(".go")){
+      card.setAttribute("data-on", "false");
+      root.classList.remove("is-reading");
       var q = document.getElementById("quote");
-      if (q) q.scrollIntoView({behavior:"smooth"});
+      if(q) q.scrollIntoView({behavior:"smooth"});
     }
   });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") shut(); });
+  window.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ card.setAttribute("data-on","false"); root.classList.remove("is-reading"); }
+  });
 
-  window.addEventListener("scroll", place, {passive:true});
-  window.addEventListener("resize", place);
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
   place();
 })();
 </script>
