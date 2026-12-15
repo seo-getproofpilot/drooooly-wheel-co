@@ -379,19 +379,50 @@ body{background:var(--ink);color:var(--white);
   .wheels .inspect{--size:min(50svh,calc(94vw - var(--panel) - var(--gutter)))}
 }
 /* ================= 3. the shop floor ======================== */
-.shop{position:relative;height:300svh}
-.shop__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#08080b;
-  display:grid;place-items:center}
-.shop__wall{position:absolute;inset:-18% 0;display:grid;gap:clamp(14px,2vw,30px);
-  grid-template-columns:repeat(auto-fit,minmax(118px,1fr));padding:0 var(--gutter);
-  will-change:transform;opacity:.5}
-.shop__wall img{width:100%;aspect-ratio:1;object-fit:contain;
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
-.shop__copy{position:relative;z-index:2;text-align:center;max-width:46ch;
-  padding:34px;border-radius:24px;background:rgba(8,8,11,.6);
-  -webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+/* ---- The road. A corridor you drive down as you scroll, with a
+   branded stand every few seconds. The canvas carries the world; the
+   DOM carries the words, so the copy stays selectable and readable. ---- */
+.road{position:relative;background:#eef1f6}
+.road .screen{position:sticky;top:0;height:100svh;overflow:hidden;background:#f3f5f9}
+.road canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-/* ================= 4. truck types =========================== */
+.road__open{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:2;
+  pointer-events:none;mix-blend-mode:normal}
+.road__open h2{font-size:clamp(46px,9.4vw,150px);line-height:.88;color:var(--ink);
+  text-shadow:0 18px 50px rgba(10,12,20,.22)}
+.road__open p{margin-top:16px;font:500 15px/1.5 Inter,sans-serif;color:#424752;
+  max-width:36ch;margin-left:auto;margin-right:auto}
+
+/* the plate that rides with the wheel the camera is alongside */
+.road__plate{position:absolute;z-index:4;bottom:15%;
+  width:min(340px,76vw);padding:16px 19px 15px;border-radius:15px;
+  background:rgba(8,10,16,.9);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 26px 70px rgba(10,14,25,.45);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.road__plate[data-side="left"]{left:clamp(16px,5vw,76px);right:auto;transform:translateY(14px)}
+.road__plate[data-side="right"]{right:clamp(16px,5vw,76px);left:auto;transform:translateY(14px)}
+.road__plate[data-on="true"]{opacity:1;transform:translateY(0)}
+.road__plate .brand{font:700 10px/1 Inter,sans-serif;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blue-2);margin-bottom:7px}
+.road__plate h3{font:700 21px/1.12 Inter,sans-serif;color:var(--white);margin:0 0 7px}
+.road__plate .sz{font:500 12px/1.45 Inter,sans-serif;color:var(--steel);margin:0 0 13px}
+.road__plate button{width:100%;padding:11px 16px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--blue);color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:.05em;
+  transition:background .3s var(--ease)}
+.road__plate button:hover{background:var(--blue-2)}
+
+/* the four stops, which also jump the scroll */
+.road__stops{position:absolute;left:50%;bottom:clamp(14px,3.4vh,30px);transform:translateX(-50%);
+  z-index:5;display:flex;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(8,10,16,.82);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.road__stops button{padding:9px 17px;border-radius:999px;border:0;cursor:pointer;background:none;
+  color:rgba(232,228,221,.72);font:600 11px/1 Inter,sans-serif;letter-spacing:.09em;
+  transition:background .3s var(--ease),color .3s var(--ease)}
+.road__stops button[data-on="true"]{background:var(--white);color:var(--ink)}
+
+/* the same products as text, for anyone the canvas fails */
+.road__plain{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:700px){ .road__plate{width:min(360px,92vw);bottom:20%} }
 .types__g{display:grid;gap:clamp(14px,1.6vw,22px);
   grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
 .type{padding:clamp(24px,2.6vw,36px);border-radius:20px;background:#121216;
@@ -880,13 +911,41 @@ body{background:var(--ink);color:var(--white);
   </div>
 </section>
 
-<section class="shop" id="shop">
-  <div class="shop__pin">
-    <div class="shop__wall" id="wall"></div>
-    <div class="shop__copy">
-      <p class="t-eyebrow">The shop floor</p>
-      <h2 class="h-display sec__h" style="font-size:clamp(28px,4.4vw,56px)">Rack after rack,<br><em>in stock sizes.</em></h2>
-      <p class="t-body sec__sub" style="margin-inline:auto">Keep scrolling. The wall keeps going.</p>
+<section class="road" id="shop" aria-label="The showroom road">
+  <div class="screen">
+    <canvas aria-hidden="true"></canvas>
+    <div class="road__open"><h2 class="h-display">Leave 'em<br>drooling.</h2><p>Dually, lifted trucks, side-by-sides and tires. Twenty-two wheel brands, shipped to all fifty states or straight to your installer.</p></div>
+    <div class="road__plate">
+      <p class="brand"></p><h3></h3><p class="sz"></p>
+      <button type="button"></button>
+    </div>
+    <div class="road__stops">
+      <button type="button" data-stop="0">Dually</button>
+      <button type="button" data-stop="1">Lifted</button>
+      <button type="button" data-stop="2">Side-by-side</button>
+      <button type="button" data-stop="3">Tires</button>
+    </div>
+    <div class="road__plain">
+      <h3>Dually</h3><ul>
+        <li>JTX Forged Centerfire: 20x10, 20x12, 20x14, 22x8.25</li>
+        <li>American Force 6N33 Barrage SD: 22x8.25, 24x8.25, 26x8.25</li>
+        <li>Fenix Forged BT001 Talon: 24x8.25, 24x10, 24x12, 24x14</li>
+      </ul>
+      <h3>Lifted</h3><ul>
+        <li>Fuel FFC130 Impulse Concave: 20x12, 22x12, 22x14, 24x12</li>
+        <li>Hostile H142 Warrior: 20x8.25, 22x8.25, 22x12</li>
+        <li>Black Rhino Taleo: 17x8.5, 18x9, 20x9</li>
+      </ul>
+      <h3>Side-by-side</h3><ul>
+        <li>Price Designs Pro R &amp; Turbo R beadlock: 15x8, 15x10.5, 15x12, 17x8</li>
+        <li>Raceline Wheels Hostage: 14x7, 16x8, 17x9, 18x9</li>
+      </ul>
+      <h3>Tires</h3><ul>
+        <li>Nitto Ridge Grappler: 17&quot;, 18&quot;, 20&quot;, 22&quot;</li>
+        <li>AMP Mud Terrain Attack M/T A: 20&quot;, 22&quot;, 24&quot;</li>
+        <li>Fury Country Hunter M/T: 20&quot;, 22&quot;, 24&quot;, 26&quot;</li>
+      </ul>
+      <p>We check fitment before you order.</p>
     </div>
   </div>
 </section>
@@ -1696,62 +1755,329 @@ var WheelRelief = (function(){
   resize();
 })();
 </script>
-<script>
+<script id="road-data" type="application/json">[{"key": "dually", "label": "Dually", "items": [{"brand": "JTX Forged", "slug": "jtx", "logo": "road/logo/jtx.png", "model": "Centerfire", "img": "road/jtx-centerfire.png", "sizes": ["20x10", "20x12", "20x14", "22x8.25"], "cta": "Get a quote"}, {"brand": "American Force", "slug": "american-force", "logo": "road/logo/american-force.svg", "model": "6N33 Barrage SD", "img": "road/american-force-6n33-barrage-sd.png", "sizes": ["22x8.25", "24x8.25", "26x8.25"], "cta": "Configure"}, {"brand": "Fenix Forged", "slug": "fenix", "logo": "road/logo/fenix.jpg", "model": "BT001 Talon", "img": "road/fenix-bt001-talon.png", "sizes": ["24x8.25", "24x10", "24x12", "24x14"], "cta": "Get a quote"}]}, {"key": "lifted", "label": "Lifted", "items": [{"brand": "Fuel", "slug": "fuel", "logo": "road/logo/fuel.svg", "model": "FFC130 Impulse Concave", "img": "road/fuel-ffc130-impulse-concave.png", "sizes": ["20x12", "22x12", "22x14", "24x12"], "cta": "Configure"}, {"brand": "Hostile", "slug": "hostile", "logo": "road/logo/hostile.png", "model": "H142 Warrior", "img": "road/hostile-h142-warrior.png", "sizes": ["20x8.25", "22x8.25", "22x12"], "cta": "Get a quote"}, {"brand": "Black Rhino", "slug": "black-rhino", "logo": "road/logo/black-rhino.svg", "model": "Taleo", "img": "road/black-rhino-taleo.png", "sizes": ["17x8.5", "18x9", "20x9"], "cta": "Configure"}]}, {"key": "sxs", "label": "Side-by-side", "items": [{"brand": "Price Designs", "slug": "price-designs", "logo": "road/logo/price-designs.png", "model": "Pro R & Turbo R beadlock", "img": "road/price-designs-pro-r-turbo-r-beadlock.jpg", "sizes": ["15x8", "15x10.5", "15x12", "17x8"], "cta": "Configure"}, {"brand": "Raceline Wheels", "slug": "raceline", "logo": "road/logo/raceline.png", "model": "Hostage", "img": "road/raceline-hostage.png", "sizes": ["14x7", "16x8", "17x9", "18x9"], "cta": "Configure"}]}, {"key": "tires", "label": "Tires", "items": [{"brand": "Nitto", "slug": "ridge-grappler", "logo": "road/logo/tire-ridge-grappler.svg", "model": "Ridge Grappler", "img": "road/tire-ridge-grappler.png", "sizes": ["17\"", "18\"", "20\"", "22\""], "cta": "Ask about this tire", "terrain": "Hybrid all-terrain and mud"}, {"brand": "AMP", "slug": "mta", "logo": null, "model": "Mud Terrain Attack M/T A", "img": "road/tire-mta.png", "sizes": ["20\"", "22\"", "24\""], "cta": "Ask about this tire", "terrain": "Mud-terrain"}, {"brand": "Fury", "slug": "country-hunter", "logo": "road/logo/tire-country-hunter.png", "model": "Country Hunter M/T", "img": "road/tire-country-hunter.png", "sizes": ["20\"", "22\"", "24\"", "26\""], "cta": "Ask about this tire", "terrain": "Mud-terrain"}]}]</script>
+<script type="module">
+/* The showroom road. One corridor, built once, walked by the scroll.
+   Every station is a branded poster on the wall, the wheel on a plinth
+   and a plate with its real sizes, so the gallery names what it shows
+   instead of parading anonymous chrome. */
 (function(){
-"use strict";
+  "use strict";
+  var root = document.getElementById("shop");
+  if(!root) return;
+  var screen = root.querySelector(".screen");
+  var canvas = root.querySelector("canvas");
+  var open   = root.querySelector(".road__open");
+  var plate  = root.querySelector(".road__plate");
+  var stopsEl= root.querySelector(".road__stops");
+  var DATA   = JSON.parse(document.getElementById("road-data").textContent);
 
-/* ---- the shop wall, which keeps climbing while the section is pinned */
-var WALL = ["centerfire","allora","6n33barragesd","kd115guilttrip","combat",
-            "h142warrior","mr305nv","ffc130impulseconcave","pro-r-black-chrome",
-            "pro-r-purple-black","pro-r-black-machined","centerfire",
-            "kd115guilttrip","h142warrior","allora","combat","mr305nv","centerfire"];
-var wall = document.getElementById("wall");
-wall.innerHTML = WALL.concat(WALL).map(function(n){
-  return '<img src="w/'+n+'.webp" alt="" aria-hidden="true" loading="lazy">';
-}).join("");
+  var STATIONS = [];
+  DATA.forEach(function(stop,si){
+    stop.items.forEach(function(it){ STATIONS.push(Object.assign({stop:si},it)); });
+  });
+  /* Space the stands down the corridor, leaving room to read the
+     opening line and to arrive at the closing wall. */
+  var T0 = 0.085, T1 = 0.90;
+  STATIONS.forEach(function(s,i){
+    s.t = T0 + (T1-T0) * (i/(STATIONS.length-1));
+    s.side = i % 2 ? 1 : -1;            // alternate sides of the road
+  });
+  DATA.forEach(function(stop,si){
+    var mine = STATIONS.filter(function(s){return s.stop===si;});
+    stop.t = mine[0].t;
+  });
 
-var shop = document.getElementById("shop");
-function wallScroll(){
-  var top = shop.offsetTop, span = shop.offsetHeight - window.innerHeight;
-  var p = (window.scrollY - top) / Math.max(1, span);
-  if (p < -0.3 || p > 1.3) return;
-  p = Math.max(0, Math.min(1, p));
-  wall.style.transform = "translateY(" + (-p * 46) + "%)";
-}
+  root.style.height = "860svh";
 
-/* ---- the brand wall, overlapped so the next card shows early ------ */
-var BRANDS = [
-  ["JTX Forged","Forged"],["American Force","Forged"],["Price Designs","Beadlock"],
-  ["KG1 Forged","Forged"],["Amani Forged","Forged"],["Fenix Forged","Forged"],
-  ["Hostile","Cast"],["Fuel","Cast"],["Method Race Wheels","Cast"],
-  ["Black Rhino","Cast"],["KMC Forged","Forged"],["Raceline Wheels","Cast"],
-  ["TIS Wheels","Cast"],["AXE Offroad","Cast"],["Arkon Off-Road","Cast"],
-  ["Cali Off-Road","Cast"],["Hardrock Offroad","Cast"],["Hardcore Off-Road","Cast"],
-  ["Fittipaldi Off Road","Cast"],["Vision Wheel","Cast"],["XF Offroad","Cast"],
-  ["Liberty Wheels","Cast"]
-];
-var TONE = ["#13233f","#1c2b46","#122b55","#0f1f3a","#1a2340","#15304f",
-            "#101b30","#1d2742","#12243d","#172c4a","#0e1a2e","#1b2a44"];
-document.getElementById("brandRow").innerHTML = BRANDS.map(function(b,i){
-  return '<div class="brand" style="background:'+TONE[i%TONE.length]+
-    ';z-index:'+(BRANDS.length-i)+'">'+b[0]+'<small>'+b[1]+'</small></div>';
-}).join("");
+  var T=null, renderer, camera, curve, frame=0, visible=false, loading=false;
+  var live = -1, prog = 0;
 
-/* ---- the quote form: a preview, so it says so instead of pretending */
-document.getElementById("send").addEventListener("click", function(){
-  var f = document.getElementById("quoteForm");
-  var truck = [f.yr.value, f.mk.value, f.md.value].filter(Boolean).join(" ").trim();
-  var out = document.getElementById("sent");
-  out.hidden = false;
-  out.textContent = truck
-    ? "Preview build, so nothing was sent. On the live site this would reach the fitment desk as: "
-      + truck + ", " + f.cf.value + ", " + f.lf.value + "."
-    : "Preview build, so nothing was sent. Add the year, make and model and it will read back what the fitment desk would get.";
-});
+  /* ---- canvas-drawn signage. Sharper than a photograph of a sign and
+     it can carry the real logo file. ---- */
+  function panel(w,h,draw){
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    return c;
+  }
+  function poster(st, tex){
+    var c = panel(640,860,function(g,w,h){
+      var bg = g.createLinearGradient(0,0,0,h);
+      bg.addColorStop(0,"#0a0d16"); bg.addColorStop(.55,"#111726"); bg.addColorStop(1,"#070a11");
+      g.fillStyle = bg; g.fillRect(0,0,w,h);
+      g.strokeStyle = "rgba(90,150,255,.55)"; g.lineWidth = 7;
+      g.strokeRect(16,16,w-32,h-32);
+      g.strokeStyle = "rgba(255,255,255,.10)"; g.lineWidth = 2;
+      g.strokeRect(34,34,w-68,h-68);
+      /* brand name, always drawn; the logo lands on top when it loads */
+      g.fillStyle = "#f7f5f2";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = '700 54px Inter, system-ui, sans-serif';
+      var name = st.brand.toUpperCase();
+      if(g.measureText(name).width > w-140) g.font = '700 40px Inter, system-ui, sans-serif';
+      g.fillText(name, w/2, st.logo ? h*0.70 : h*0.5);
+      g.fillStyle = "rgba(93,160,255,.95)";
+      g.fillRect(w/2-54, h*0.78, 108, 5);
+      if(st.terrain){
+        g.fillStyle = "rgba(232,228,221,.6)";
+        g.font = '500 26px Inter, system-ui, sans-serif';
+        g.fillText(st.terrain, w/2, h*0.855);
+      }
+    });
+    if(st.logo){
+      var img = new Image();
+      img.onload = function(){
+        var g = c.getContext("2d");
+        var maxW = c.width*0.64, maxH = c.height*0.30;
+        var k = Math.min(maxW/img.width, maxH/img.height);
+        var dw = img.width*k, dh = img.height*k;
+        g.save();
+        g.shadowColor = "rgba(120,180,255,.5)"; g.shadowBlur = 26;
+        g.drawImage(img, (c.width-dw)/2, c.height*0.33-dh/2, dw, dh);
+        g.restore();
+        tex.needsUpdate = true;
+      };
+      img.src = st.logo;
+    }
+    return c;
+  }
 
-window.addEventListener("scroll", wallScroll, {passive:true});
-window.addEventListener("resize", wallScroll);
-wallScroll();
+  function build(){
+    renderer = new T.WebGLRenderer({canvas:canvas, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    var scene = new T.Scene();
+    scene.background = new T.Color("#eef2f8");
+    scene.fog = new T.Fog("#eef2f8", 26, 104);
+    camera = new T.PerspectiveCamera(58, 1, .1, 400);
+
+    /* the corridor's centreline: long, with two easy bends */
+    var pts = [];
+    for(var i=0;i<=14;i++){
+      pts.push(new T.Vector3(Math.sin(i*0.46)*8.4, 0, -i*25));
+    }
+    curve = new T.CatmullRomCurve3(pts);
+
+    var N = 420, HALF = 5.5, WALL_H = 6.6;
+    function frameAt(t){
+      var p = curve.getPointAt(t), tg = curve.getTangentAt(t);
+      var nx = -tg.z, nz = tg.x, l = Math.hypot(nx,nz)||1;
+      return {p:p, nx:nx/l, nz:nz/l};
+    }
+    function strip(off0, off1, y0, y1, repeatY){
+      var pos=[], uv=[], idx=[];
+      for(var i=0;i<=N;i++){
+        var t=i/N, f=frameAt(t);
+        pos.push(f.p.x+f.nx*off0, y0, f.p.z+f.nz*off0);
+        pos.push(f.p.x+f.nx*off1, y1, f.p.z+f.nz*off1);
+        uv.push(0, t*repeatY, 1, t*repeatY);
+        if(i<N){ var a=i*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+      }
+      var g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos,3));
+      g.setAttribute("uv", new T.Float32BufferAttribute(uv,2));
+      g.setIndex(idx); g.computeVertexNormals();
+      return g;
+    }
+    function tex(c, repeat){
+      var t2 = new T.CanvasTexture(c);
+      t2.wrapS = t2.wrapT = T.RepeatWrapping;
+      t2.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      if(repeat) t2.repeat.set(repeat[0], repeat[1]);
+      return t2;
+    }
+
+    /* road: dark asphalt, a dashed centre line, wet sheen at the edges */
+    var roadC = panel(256,256,function(g,w,h){
+      g.fillStyle="#24262c"; g.fillRect(0,0,w,h);
+      for(var i=0;i<2600;i++){
+        g.fillStyle="rgba("+(120+Math.random()*90|0)+","+(124+Math.random()*90|0)+",140,"+(Math.random()*.07)+")";
+        g.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+      }
+      g.fillStyle="#f2f4f8"; g.fillRect(w/2-5, 0, 10, h*0.46);
+      g.fillStyle="rgba(242,244,248,.9)"; g.fillRect(10,0,5,h); g.fillRect(w-15,0,5,h);
+    });
+    scene.add(new T.Mesh(strip(-HALF,HALF,0,0,36),
+      new T.MeshBasicMaterial({map:tex(roadC,[1,1])})));
+
+    /* walls: white above, the brand blue swept along the bottom */
+    /* U runs up the wall, V along the corridor, so the gradient that
+       lifts white off the blue has to be drawn across the canvas. */
+    var wallC = panel(512,64,function(g,w,h){
+      var lg=g.createLinearGradient(0,0,w,0);
+      lg.addColorStop(0,"#0b47b4"); lg.addColorStop(.16,"#1d5fd0");
+      lg.addColorStop(.33,"#3b7bea"); lg.addColorStop(.44,"#cfe0f7");
+      lg.addColorStop(.58,"#eef3fa"); lg.addColorStop(1,"#fbfcfe");
+      g.fillStyle=lg; g.fillRect(0,0,w,h);
+      /* a dark reveal where the wall meets the floor */
+      g.fillStyle="rgba(4,14,40,.55)"; g.fillRect(0,0,w*0.012,h);
+    });
+    [-1,1].forEach(function(s){
+      scene.add(new T.Mesh(strip(s*HALF, s*HALF, 0, WALL_H, 1),
+        new T.MeshBasicMaterial({map:tex(wallC,[1,1]), side:T.DoubleSide})));
+    });
+    /* ceiling with a run of strip lights */
+    var ceilC = panel(256,64,function(g,w,h){
+      g.fillStyle="#f4f7fb"; g.fillRect(0,0,w,h);
+      g.fillStyle="#ffffff"; g.fillRect(w*0.42,0,w*0.16,h);
+      g.fillStyle="rgba(255,255,255,.8)"; g.fillRect(w*0.14,0,w*0.06,h); g.fillRect(w*0.80,0,w*0.06,h);
+    });
+    scene.add(new T.Mesh(strip(-HALF,HALF,WALL_H,WALL_H,26),
+      new T.MeshBasicMaterial({map:tex(ceilC,[1,1]), side:T.DoubleSide})));
+
+    /* the stands */
+    var plinthMat = new T.MeshBasicMaterial({color:"#0d1017"});
+    var discMat   = new T.MeshBasicMaterial({color:"#0a66ff"});
+    STATIONS.forEach(function(st){
+      var f = frameAt(st.t);
+      var lat = st.side * (HALF - 1.72);
+      var px = f.p.x + f.nx*lat, pz = f.p.z + f.nz*lat;
+      var face = Math.atan2(-f.nx*st.side, -f.nz*st.side);
+
+      /* poster, flat to the wall just behind the stand */
+      var pf = frameAt(Math.min(1, st.t + 0.012));
+      var ptex = new T.Texture(); ptex.colorSpace = T.SRGBColorSpace;
+      var pc = poster(st, ptex); ptex.image = pc; ptex.needsUpdate = true;
+      ptex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      var post = new T.Mesh(new T.PlaneGeometry(3.3, 4.4),
+        new T.MeshBasicMaterial({map:ptex}));
+      post.position.set(pf.p.x + pf.nx*st.side*(HALF-0.07), 3.75,
+                        pf.p.z + pf.nz*st.side*(HALF-0.08));
+      post.rotation.y = Math.atan2(-pf.nx*st.side, -pf.nz*st.side);
+      scene.add(post);
+
+      /* plinth + the glow disc it stands on */
+      var pl = new T.Mesh(new T.CylinderGeometry(1.62,1.86,0.46,44), plinthMat);
+      pl.position.set(px, 0.23, pz); scene.add(pl);
+      var disc = new T.Mesh(new T.CircleGeometry(1.68,44), discMat);
+      disc.rotation.x = -Math.PI/2; disc.position.set(px, 0.47, pz); scene.add(disc);
+
+      /* the product itself */
+      var wt = new T.TextureLoader().load(st.img, invalidate);
+      wt.colorSpace = T.SRGBColorSpace;
+      wt.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      /* Double-sided: the stand is turned up-road, and a single-sided
+         plane simply vanishes when its back is to you. */
+      var wm = new T.Mesh(new T.PlaneGeometry(4.0,4.0),
+        new T.MeshBasicMaterial({map:wt, transparent:true, alphaTest:.04,
+          side:T.DoubleSide}));
+      /* Turned a third of the way up-road, so the face reads as you
+         approach instead of only when you are level with it. */
+      wm.position.set(px, 2.42, pz); wm.rotation.y = face - st.side*0.62;
+      scene.add(wm);
+      st.mesh = wm;
+      /* its reflection on the wet floor */
+      var rf = wm.clone();
+      rf.material = wm.material.clone();
+      rf.material.opacity = .2; rf.material.transparent = true;
+      rf.scale.y = -1; rf.position.y = -2.0;
+      scene.add(rf);
+    });
+
+    /* the wall the corridor ends on */
+    var endC = panel(1024,512,function(g,w,h){
+      g.fillStyle="#0a5bE6".replace("E","e"); g.fillRect(0,0,w,h);
+      g.fillStyle="#ffffff"; g.textAlign="center"; g.textBaseline="middle";
+      /* Size the type to the wall rather than trusting a guess: the
+         longer line decides, and both lines share its size. */
+      var lines = ["WE CHECK FITMENT","BEFORE YOU ORDER."];
+      var size = 118, room = w*0.86;
+      do { g.font = '700 '+size+'px Inter, system-ui, sans-serif'; size -= 2; }
+      while (size > 28 && Math.max(g.measureText(lines[0]).width,
+                                   g.measureText(lines[1]).width) > room);
+      g.fillText(lines[0], w/2, h*0.40);
+      g.fillText(lines[1], w/2, h*0.605);
+    });
+    var ef = frameAt(1);
+    var endM = new T.Mesh(new T.PlaneGeometry(HALF*2.04, WALL_H*1.02),
+      new T.MeshBasicMaterial({map:tex(endC), side:T.DoubleSide}));
+    endM.position.set(ef.p.x, WALL_H/2, ef.p.z);
+    /* Turned back down the corridor: the tangent points away from the
+       camera, so facing along it shows the wall its own back. */
+    var et = curve.getTangentAt(1);
+    endM.rotation.y = Math.atan2(-et.x, -et.z);
+    scene.add(endM);
+
+    window.__roadScene = scene;
+    resize(); invalidate();
+  }
+
+  function resize(){
+    if(!renderer) return;
+    var w = screen.clientWidth, h = screen.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+    invalidate();
+  }
+  function invalidate(){ if(visible && renderer && !frame) frame = requestAnimationFrame(render); }
+
+  function render(){
+    frame = 0;
+    if(!renderer || !visible) return;
+    var span = Math.max(1, root.offsetHeight - screen.offsetHeight);
+    var p = Math.max(0, Math.min(1, -root.getBoundingClientRect().top / span));
+    prog = p;
+    /* Hold at the mouth of the corridor, travel, then stop short of
+       the end wall so it fills the frame instead of being driven
+       through. The last of the scroll rests on the promise. */
+    var t = Math.max(0, Math.min(1, (p - 0.05) / 0.90)) * 0.962;
+    var here = curve.getPointAt(t);
+    var ahead = curve.getPointAt(Math.min(.9999, t + 0.012));
+    camera.position.set(here.x, 2.05, here.z);
+    camera.lookAt(ahead.x, 1.92, ahead.z);
+    renderer.render(window.__roadScene, camera);
+
+    open.style.opacity = Math.max(0, 1 - p/0.055);
+
+    /* whichever stand the camera is alongside owns the plate */
+    var best = -1, bestD = 9;
+    STATIONS.forEach(function(s,i){
+      var d = Math.abs(s.t - t);
+      if(d < bestD){ bestD = d; best = i; }
+    });
+    var near = bestD < 0.030;
+    if(near && best !== live){
+      live = best;
+      var st = STATIONS[best];
+      plate.querySelector(".brand").textContent = st.brand;
+      plate.querySelector("h3").textContent = st.model;
+      plate.querySelector(".sz").textContent = st.sizes.join("  ·  ");
+      plate.querySelector("button").textContent = st.cta;
+      plate.setAttribute("data-side", st.side < 0 ? "right" : "left");
+    }
+    if(!near) live = -1;
+    plate.setAttribute("data-on", near);
+    [].forEach.call(stopsEl.children, function(b,i){
+      var mine = STATIONS.filter(function(s){return s.stop===i;});
+      var on = near && STATIONS[best] && STATIONS[best].stop === i;
+      b.setAttribute("data-on", on);
+    });
+  }
+
+  stopsEl.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var stop = DATA[+b.getAttribute("data-stop")];
+    var span = root.offsetHeight - screen.offsetHeight;
+    var p = stop.t * 0.93 + 0.05;
+    window.scrollTo({top: root.offsetTop + p*span, behavior:"smooth"});
+  });
+  plate.querySelector("button").addEventListener("click", function(){
+    var q = document.getElementById("quote"); if(q) q.scrollIntoView({behavior:"smooth"});
+  });
+
+  new IntersectionObserver(function(en){
+    visible = en[0].isIntersecting;
+    if(!visible) return;
+    invalidate();
+    if(renderer || loading) return;
+    loading = true;
+    import("https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js")
+      .then(function(mod){ T = mod; build(); })
+      .catch(function(err){ console.warn("Road scene unavailable", err); });
+  },{rootMargin:"200px"}).observe(root);
+
+  window.addEventListener("scroll", invalidate, {passive:true});
+  window.addEventListener("resize", resize);
 })();
 </script>
 <script>
