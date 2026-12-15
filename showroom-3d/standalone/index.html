@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DROOOLY Wheel &amp; Tire</title>
+<meta name="claude:search" content="A scroll-driven homepage for a truck wheel and tire shop. Scrolling scrubs a 150-frame film that pushes the camera from a dusk forecourt into a lit showroom and in on a forged wheel, with four headlines timed to points in the move and three counters along the bottom. A preview build for review, dark with electric blue accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --coal:#151517; --steel:#8f9297; --bone:#e8e4dd;
+  --white:#f7f5f2; --blue:#075be6; --blue-2:#3484ff;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(20px,4vw,72px);
+  --bar:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--ink);color:var(--white);
+  font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+.h-display{font-family:Saira,Inter,sans-serif;font-weight:900;
+  font-variation-settings:"wdth" 62;line-height:.84;letter-spacing:-.01em;
+  text-transform:uppercase}
+.h-display em{font-style:normal;color:var(--blue-2)}
+.t-eyebrow{font-family:Saira,Inter,sans-serif;font-weight:700;
+  font-size:clamp(10px,1.1vw,12px);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue-2)}
+.t-body{font-size:clamp(14px,1.25vw,17px);line-height:1.5;color:var(--bone)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;top:14px;left:var(--gutter);right:var(--gutter);z-index:40;
+  display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;
+  border-radius:999px;background:rgba(247,245,242,.93);
+  backdrop-filter:blur(14px);color:var(--ink);
+  transition:transform .5s var(--ease),opacity .4s var(--ease),padding .3s var(--ease)}
+.hdr[data-hide="true"]{transform:translateY(-130%);opacity:0}
+.hdr[data-small="true"]{padding-top:7px;padding-bottom:7px}
+.hdr__logo{height:18px;width:auto;display:block;flex:none}
+.hdr__nav{position:relative;display:flex;gap:2px;margin:0 auto}
+.hdr__pill{position:absolute;top:0;height:100%;border-radius:999px;
+  background:var(--ink);transition:transform .5s var(--ease),width .5s var(--ease);
+  z-index:0}
+.hdr__a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;
+  transition:color .35s var(--ease);white-space:nowrap}
+.hdr__a[data-on="true"]{color:var(--white)}
+.hdr__call{flex:none;display:flex;align-items:center;gap:9px;
+  padding:8px 8px 8px 16px;border-radius:999px;background:var(--blue);
+  color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.hdr__call span:last-child{display:grid;place-items:center;width:22px;height:22px;
+  border-radius:999px;background:rgba(255,255,255,.22);font-size:11px}
+.hdr__prog{position:absolute;left:18px;right:18px;bottom:4px;height:1.5px;
+  background:rgba(11,11,12,.12);border-radius:2px;overflow:hidden}
+.hdr__prog i{display:block;height:100%;width:0;background:var(--blue);
+  transition:width .1s linear}
+@media(max-width:900px){
+  .hdr__nav{overflow-x:auto;scrollbar-width:none;margin:0 4px 0 0;
+    -webkit-overflow-scrolling:touch}
+  .hdr__nav::-webkit-scrollbar{display:none}
+  .hdr__pill{display:none}
+  .hdr__a{padding:7px 11px;font-size:12px}
+  .hdr__a[data-on="true"]{background:var(--ink);color:var(--white)}
+  .hdr__call{padding:7px 7px 7px 12px;font-size:12px}
+  .hdr__call span:first-child{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:400svh}
+.hero__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#05050a}
+.hero__canvas,.hero__first{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block}
+.hero__first{transition:opacity .4s var(--ease)}
+.hero__first[data-gone="true"]{opacity:0}
+.hero__shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,10,.55) 0%,rgba(5,5,10,.1) 32%,
+    rgba(5,5,10,.12) 58%,rgba(5,5,10,.72) 100%)}
+/* The bay posts read as two buildings for a few frames either side of
+   the doorway. This closes in from the edges exactly there, which is
+   also what going through a door actually looks like. */
+.hero__door{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 58% 74% at 50% 52%,
+    rgba(5,5,10,0) 24%,rgba(5,5,10,.74) 62%,#05050a 100%)}
+
+/* White neon, not blue: the building already wears blue along the
+   roofline and a blue sign would sink into it. Positioned against the
+   film itself, not the viewport, so it stays on the roof at any size. */
+.hero__sign{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0}
+.hero__sign i{display:block;width:100%;aspect-ratio:1180/190;background:#fff;
+  -webkit-mask:url(logo-ink.png) center/contain no-repeat;
+          mask:url(logo-ink.png) center/contain no-repeat;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.92))
+         drop-shadow(0 0 16px rgba(150,195,255,.8))
+         drop-shadow(0 0 42px rgba(7,91,230,.6))}
+
+.hero__msgs{position:absolute;inset:0;z-index:3;
+  padding:84px var(--gutter) calc(150px + var(--bar));
+  display:grid;align-content:center}
+.hero__msg{grid-area:1/1;opacity:0;transform:translateY(22px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+  pointer-events:none}
+.hero__msg[data-on="true"]{opacity:1;transform:none}
+.hero__msg--centre{text-align:center;justify-self:center;max-width:none;
+  align-self:start;margin-top:clamp(6px,2.2vh,26px)}
+.hero__msg--left{justify-self:start;max-width:min(46ch,52vw)}
+.hero__msg--right{justify-self:end;text-align:right;max-width:min(46ch,52vw)}
+/* The side messages land over the brightest part of the frame (the lit
+   wheel face), where unaided body copy is unreadable. A soft scrim that
+   fades out away from the text fixes it without boxing the copy in. */
+.hero__msg--left,.hero__msg--right{position:relative;isolation:isolate}
+.hero__msg--left::before,.hero__msg--right::before{
+  content:"";position:absolute;z-index:-1;
+  inset:-26px -40px -30px -40px;border-radius:28px;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask-image:radial-gradient(130% 115% at var(--mx) 50%,#000 38%,transparent 78%);
+  mask-image:radial-gradient(130% 115% at var(--mx) 50%,#000 38%,transparent 78%);
+  background:radial-gradient(130% 115% at var(--mx) 50%,
+    rgba(5,5,10,.78) 0%,rgba(5,5,10,.5) 46%,rgba(5,5,10,0) 78%)}
+.hero__msg--left{--mx:18%}
+.hero__msg--right{--mx:82%}
+.hero__h{color:var(--white)}
+.hero__msg--centre .hero__h{font-size:clamp(44px,11.2vw,164px)}
+.hero__msg--left .hero__h,.hero__msg--right .hero__h{
+  font-size:clamp(30px,4.6vw,62px);font-variation-settings:"wdth" 70}
+.hero__eyebrow{margin-bottom:clamp(10px,1.4vw,18px)}
+.hero__sub{margin-top:clamp(12px,1.6vw,20px);max-width:44ch;
+  text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero__msg--right .hero__sub{margin-left:auto}
+
+.hero__feet{position:absolute;left:0;right:0;z-index:4;
+  bottom:calc(22px + var(--bar));padding:0 var(--gutter);
+  display:flex;align-items:flex-end;justify-content:flex-end;gap:20px}
+.hero__stats{display:flex;gap:clamp(18px,3.4vw,52px)}
+.stat__n{font-family:Saira,Inter,sans-serif;font-weight:900;
+  font-variation-settings:"wdth" 70;font-size:clamp(26px,3.3vw,44px);
+  line-height:1;display:flex;align-items:baseline;gap:2px}
+.stat__sfx{font-size:.52em;color:var(--blue-2)}
+.stat__l{margin-top:6px;font-size:clamp(10px,1vw,12px);color:var(--bone);
+  letter-spacing:.04em}
+.hero__cue{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);
+  display:grid;justify-items:center;gap:10px;
+  transition:opacity .5s var(--ease)}
+.hero__cue[data-gone="true"]{opacity:0}
+.hero__cue span{font-size:12px;color:var(--bone);letter-spacing:.05em}
+.hero__arrows{display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid rgba(232,228,221,.4);border-radius:999px;
+  animation:bob 2.1s var(--ease) infinite}
+.hero__arrows::after{content:"";width:7px;height:7px;margin-top:-3px;
+  border-right:1.5px solid var(--bone);border-bottom:1.5px solid var(--bone);
+  transform:rotate(45deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* number drums */
+.odo{display:inline-flex;overflow:hidden;height:1em;line-height:1}
+.odo__d{display:block;transition:transform 1.05s var(--ease)}
+.odo__d i{display:block;height:1em;line-height:1;font-style:normal}
+
+/* ================= shared section furniture ================= */
+.sec{position:relative;padding:clamp(76px,9vw,150px) var(--gutter)}
+.sec__head{max-width:62ch;margin-bottom:clamp(30px,4vw,60px)}
+.sec__h{font-size:clamp(32px,5.6vw,78px);color:var(--white);margin-top:10px}
+.sec__sub{margin-top:16px;max-width:52ch}
+.rule{height:1px;background:linear-gradient(90deg,rgba(143,146,151,.35),transparent)}
+
+/* ================= 2. choose your wheel ===================== */
+.wheels{background:linear-gradient(180deg,var(--ink) 0%,#0e0e12 45%,var(--ink) 100%)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{padding:9px 16px;border-radius:999px;font:500 13px Inter,sans-serif;
+  color:var(--bone);background:rgba(143,146,151,.12);
+  border:1px solid rgba(143,146,151,.2);cursor:pointer;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.chip[data-on="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.rail{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 0 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(248px,25vw,330px);scroll-snap-align:start;
+  border-radius:20px;padding:22px 20px 20px;background:
+  radial-gradient(120% 70% at 50% 0%,rgba(52,132,255,.12),transparent 60%),#121216;
+  border:1px solid rgba(143,146,151,.16);
+  transition:transform .55s var(--ease),border-color .4s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:rgba(52,132,255,.45)}
+.card[hidden]{display:none}
+/* the wheel sits ON a floor: contact shadow under it, a reflection
+   below that, and it turns a little as the rail moves */
+.stage{position:relative;height:clamp(190px,17vw,232px);margin-bottom:16px;
+  display:grid;place-items:end center}
+.stage__w{width:84%;aspect-ratio:1;object-fit:contain;position:relative;z-index:2;
+  transform:rotate(var(--spin,0deg));transition:transform .1s linear;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.72))}
+.stage__sh{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:70%;height:16px;z-index:1;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.85),transparent 70%);
+  filter:blur(5px)}
+.stage__rf{position:absolute;bottom:-56px;left:50%;width:84%;aspect-ratio:1;
+  transform:translateX(-50%) scaleY(-.42);transform-origin:top center;
+  object-fit:contain;opacity:.2;filter:blur(2.4px);
+  -webkit-mask-image:linear-gradient(#000,transparent 55%);
+          mask-image:linear-gradient(#000,transparent 55%);pointer-events:none}
+.card__b{font:700 11px Saira,Inter,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue-2)}
+.card__m{font-family:Saira,Inter,sans-serif;font-weight:800;
+  font-variation-settings:"wdth" 78;font-size:clamp(19px,1.8vw,24px);
+  text-transform:uppercase;line-height:1;margin:6px 0 10px;color:var(--white)}
+.card__r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:11px;padding:4px 9px;border-radius:6px;color:var(--bone);
+  background:rgba(143,146,151,.14)}
+.card__f{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:12px;border-top:1px solid rgba(143,146,151,.16)}
+.card__p{font:600 14px Inter,sans-serif;color:var(--white)}
+.card__p small{display:block;font-weight:400;font-size:11px;color:var(--steel)}
+.dots{display:flex;gap:5px}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+
+/* ================= 3. the shop floor ======================== */
+.shop{position:relative;height:300svh}
+.shop__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#08080b;
+  display:grid;place-items:center}
+.shop__wall{position:absolute;inset:-18% 0;display:grid;gap:clamp(14px,2vw,30px);
+  grid-template-columns:repeat(auto-fit,minmax(118px,1fr));padding:0 var(--gutter);
+  will-change:transform;opacity:.5}
+.shop__wall img{width:100%;aspect-ratio:1;object-fit:contain;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+.shop__copy{position:relative;z-index:2;text-align:center;max-width:46ch;
+  padding:34px;border-radius:24px;background:rgba(8,8,11,.6);
+  -webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+
+/* ================= 4. truck types =========================== */
+.types__g{display:grid;gap:clamp(14px,1.6vw,22px);
+  grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.type{padding:clamp(24px,2.6vw,36px);border-radius:20px;background:#121216;
+  border:1px solid rgba(143,146,151,.16)}
+.type h3{font-family:Saira,Inter,sans-serif;font-weight:800;
+  font-variation-settings:"wdth" 76;text-transform:uppercase;
+  font-size:clamp(21px,2.1vw,28px);color:var(--white);margin:12px 0 10px;line-height:1}
+.type__n{font:700 12px Saira,Inter,sans-serif;letter-spacing:.16em;color:var(--blue-2)}
+.type ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.type li{font-size:13px;color:var(--bone);padding-left:16px;position:relative}
+.type li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;
+  border-radius:50%;background:var(--blue-2)}
+
+/* ================= 5. inside the wheel ====================== */
+.inside{background:linear-gradient(180deg,var(--ink),#0d0d11)}
+.inside__g{display:grid;gap:clamp(20px,3vw,46px);align-items:center;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px)}
+.cap{text-align:center}
+.cap img{width:100%;aspect-ratio:1;object-fit:contain;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.7))}
+.cap span{display:block;margin-top:8px;font-size:11.5px;color:var(--bone)}
+.spec{display:grid;gap:14px;margin-top:22px}
+.spec div{display:flex;justify-content:space-between;gap:14px;
+  padding-bottom:12px;border-bottom:1px solid rgba(143,146,151,.16);font-size:13.5px}
+.spec dt{color:var(--steel)}.spec dd{color:var(--white);text-align:right}
+
+/* ================= 6. brands ================================ */
+.brands__row{display:flex;flex-wrap:wrap;padding-top:8px}
+/* overlapped, so the next card's colour shows before you reach it */
+.brand{flex:0 0 auto;margin-left:-26px;padding:18px 26px 18px 46px;border-radius:16px;
+  border:1px solid rgba(143,146,151,.2);margin-bottom:12px;
+  font:600 14px Inter,sans-serif;color:var(--white);white-space:nowrap;
+  transition:transform .45s var(--ease),margin .45s var(--ease)}
+.brand:first-child{margin-left:0;padding-left:26px}
+.brand:hover{transform:translateY(-7px)}
+.brand small{display:block;font-weight:400;font-size:11px;color:rgba(255,255,255,.62)}
+
+/* ================= 7. tires ================================= */
+.tires__g{display:grid;gap:clamp(14px,1.8vw,26px);
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tire{text-align:center;padding:22px 16px;border-radius:18px;background:#121216;
+  border:1px solid rgba(143,146,151,.16)}
+.tire img{width:100%;aspect-ratio:1;object-fit:contain;
+  filter:drop-shadow(0 16px 22px rgba(0,0,0,.75))}
+.tire b{display:block;margin-top:12px;font:600 14px Inter,sans-serif;color:var(--white)}
+.tire span{display:block;margin-top:4px;font-size:12px;color:var(--steel)}
+.note{margin-top:26px;padding:18px 22px;border-radius:14px;
+  border:1px solid rgba(52,132,255,.3);background:rgba(7,91,230,.08);
+  font-size:13.5px;color:var(--bone)}
+
+/* ================= 8. quote ================================= */
+.quote{background:linear-gradient(180deg,#0d0d11,var(--ink))}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  margin-top:10px}
+.f{display:grid;gap:7px}
+.f label{font-size:12px;color:var(--steel);letter-spacing:.03em}
+.f input,.f select{padding:13px 14px;border-radius:11px;font:400 14px Inter,sans-serif;
+  color:var(--white);background:#121216;border:1px solid rgba(143,146,151,.24)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--blue-2)}
+.f--wide{grid-column:1/-1}
+.submit{margin-top:22px;display:inline-flex;align-items:center;gap:11px;
+  padding:15px 17px 15px 26px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--blue);color:#fff;font:600 15px Inter,sans-serif}
+.submit span{display:grid;place-items:center;width:26px;height:26px;
+  border-radius:999px;background:rgba(255,255,255,.22);font-size:12px}
+.sent{margin-top:16px;font-size:14px;color:var(--blue-2)}
+.foot{padding:40px var(--gutter) 56px;text-align:center;color:var(--steel);font-size:12.5px}
+
+/* ---------- preloader ---------- */
+.pre{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
+  background:var(--ink);transition:opacity .7s var(--ease)}
+.pre[data-gone="true"]{opacity:0;pointer-events:none}
+.pre img{width:min(260px,52vw);opacity:.95}
+.pre__bar{position:absolute;left:50%;transform:translateX(-50%);bottom:34%;
+  width:min(260px,52vw);height:1.5px;background:rgba(143,146,151,.22)}
+.pre__bar i{display:block;height:100%;width:0;background:var(--blue-2);
+  transition:width .25s linear}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="pre" id="pre">
+  <img src="logo.png" alt="DROOOLY Wheel &amp; Tire">
+  <div class="pre__bar"><i id="preBar"></i></div>
+</div>
+
+<header class="hdr" id="hdr">
+  <img class="hdr__logo" src="logo-ink.png" alt="DROOOLY">
+  <nav class="hdr__nav" id="nav">
+    <div class="hdr__pill" id="pill"></div>
+    <a class="hdr__a" href="#home" data-on="true">Home</a>
+    <a class="hdr__a" href="#wheels">Wheels</a>
+    <a class="hdr__a" href="#shop">Shop</a>
+    <a class="hdr__a" href="#types">Types</a>
+    <a class="hdr__a" href="#inside">Inside</a>
+    <a class="hdr__a" href="#brands">Brands</a>
+    <a class="hdr__a" href="#tires">Tires</a>
+    <a class="hdr__a" href="#quote">Quote</a>
+  </nav>
+  <a class="hdr__call" href="tel:+19312001676"><span>Call</span><span>&#8599;</span></a>
+  <div class="hdr__prog"><i id="prog"></i></div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero__pin">
+    <img class="hero__first" id="first" src="film/0000.jpg" alt="A lifted dually parked in the lit bay of the DROOOLY shop at dusk">
+    <canvas class="hero__canvas" id="film"></canvas>
+    <div class="hero__shade"></div>
+    <div class="hero__sign" id="sign"><i></i></div>
+    <div class="hero__door" id="door"></div>
+
+    <div class="hero__msgs" id="msgs">
+      <div class="hero__msg hero__msg--centre" data-on="true">
+        <!-- no eyebrow: the neon sign on the roof already says the name -->
+        <h1 class="h-display hero__h">Make &rsquo;em stare.<br><em>Make &rsquo;em drool.</em></h1>
+      </div>
+      <div class="hero__msg hero__msg--left">
+        <p class="t-eyebrow hero__eyebrow">Fitment first</p>
+        <h2 class="h-display hero__h">We check it<br>before we build it.</h2>
+        <p class="t-body hero__sub">Offset, backspacing, rim width and load rating, verified against your truck. Not guessed from a chart.</p>
+      </div>
+      <div class="hero__msg hero__msg--right">
+        <p class="t-eyebrow hero__eyebrow">8-lug and dually</p>
+        <h2 class="h-display hero__h">Dually. Wides.<br><em>Side-by-side.</em></h2>
+        <p class="t-body hero__sub">22s through 30s, in the widths and offsets that actually sit right under a lifted truck.</p>
+      </div>
+      <div class="hero__msg hero__msg--left">
+        <p class="t-eyebrow hero__eyebrow">Built to order</p>
+        <h2 class="h-display hero__h">The setups<br>other shops pass on.</h2>
+        <p class="t-body hero__sub">Aggressive duallys, wide wheels, tire-to-rim combinations the chain stores turn away.</p>
+      </div>
+    </div>
+
+    <div class="hero__cue" id="cue">
+      <span>Scroll into the shop</span>
+      <div class="hero__arrows"></div>
+    </div>
+
+    <div class="hero__feet">
+      <div class="hero__stats">
+        <div><div class="stat__n"><span class="odo" data-n="22"></span></div><div class="stat__l">Wheel brands</div></div>
+        <div><div class="stat__n"><span class="odo" data-n="50"></span></div><div class="stat__l">States we ship to</div></div>
+        <div><div class="stat__n"><span class="odo" data-n="22"></span><span class="stat__sfx">&ndash;30</span></div><div class="stat__l">Inches</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wheels" id="wheels">
+  <div class="sec__head">
+    <p class="t-eyebrow">Choose your wheel</p>
+    <h2 class="h-display sec__h">Duallys first.<br><em>Then everything wide.</em></h2>
+    <p class="t-body sec__sub">The 8-lug and dually setups most shops will not touch, then the wide single
+      fitments, then side-by-side. Every one of these is a real wheel we can source.</p>
+  </div>
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" data-on="true">Everything</button>
+    <button class="chip" data-f="dually">Dually</button>
+    <button class="chip" data-f="wides">Wides</button>
+    <button class="chip" data-f="sxs">Side-by-side</button>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="shop__pin">
+    <div class="shop__wall" id="wall"></div>
+    <div class="shop__copy">
+      <p class="t-eyebrow">The shop floor</p>
+      <h2 class="h-display sec__h" style="font-size:clamp(28px,4.4vw,56px)">Rack after rack,<br><em>in stock sizes.</em></h2>
+      <p class="t-body sec__sub" style="margin-inline:auto">Keep scrolling. The wall keeps going.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="types">
+  <div class="sec__head">
+    <p class="t-eyebrow">What are you running</p>
+    <h2 class="h-display sec__h">Three ways<br><em>to sit right.</em></h2>
+  </div>
+  <div class="types__g">
+    <div class="type"><p class="type__n">01</p><h3>Dually</h3>
+      <p class="t-body">Six wheels, four of them paired. Front and rear are different widths and
+        offsets, and the rears have to clear each other.</p>
+      <ul><li>22x8.25 through 30x8.25 fronts</li><li>Matched rear pairs</li><li>8x200, 8x210, 8x165.1</li></ul></div>
+    <div class="type"><p class="type__n">02</p><h3>Super single</h3>
+      <p class="t-body">One wheel per corner on a dually axle. Cleaner look, different load maths,
+        and the rear track changes.</p>
+      <ul><li>22x12 through 30x16</li><li>Load rating checked against your truck</li><li>Adapters where the pattern needs them</li></ul></div>
+    <div class="type"><p class="type__n">03</p><h3>Wides</h3>
+      <p class="t-body">Single rear wheel trucks running wide and aggressive. Offset and backspacing
+        decide whether it tucks or pokes.</p>
+      <ul><li>20x10 through 26x16</li><li>Negative offsets down to -76</li><li>6x135, 6x139.7, 8x170, 8x180</li></ul></div>
+  </div>
+</section>
+
+<section class="sec inside" id="inside">
+  <div class="sec__head">
+    <p class="t-eyebrow">Inside the wheel</p>
+    <h2 class="h-display sec__h">The part you only<br><em>see up close.</em></h2>
+  </div>
+  <div class="inside__g">
+    <div>
+      <p class="t-body">Floating centre caps sit on a bearing so the logo stays upright while the wheel
+        turns. They are a finish choice, not a fitment one, which means you pick them last and they
+        never change what bolts up.</p>
+      <dl class="spec">
+        <div><dt>Cap style</dt><dd>Floating, fixed or recessed</dd></div>
+        <div><dt>Finishes</dt><dd>Gloss black, machined, custom colour</dd></div>
+        <div><dt>Hardware</dt><dd>Exposed or hidden fastener</dd></div>
+        <div><dt>Beadlock</dt><dd>Simulated or true, by model</dd></div>
+      </dl>
+    </div>
+    <div class="caps">
+      <div class="cap"><img src="w/cap-black.webp" alt="Floating centre cap in gloss black"><span>Gloss black</span></div>
+      <div class="cap"><img src="w/cap-machined.webp" alt="Floating centre cap, machined face"><span>Machined</span></div>
+      <div class="cap"><img src="w/cap-purple.webp" alt="Floating centre cap in custom purple"><span>Custom colour</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brands">
+  <div class="sec__head">
+    <p class="t-eyebrow">The brand wall</p>
+    <h2 class="h-display sec__h">Twenty-two names,<br><em>one fitment desk.</em></h2>
+    <p class="t-body sec__sub">Forged, cast, beadlock and billet. If it is not on this wall we will
+      tell you, rather than sell you the nearest thing.</p>
+  </div>
+  <div class="brands__row" id="brandRow"></div>
+</section>
+
+<section class="sec" id="tires">
+  <div class="sec__head">
+    <p class="t-eyebrow">Rubber</p>
+    <h2 class="h-display sec__h">Tyres we can<br><em>actually source.</em></h2>
+  </div>
+  <div class="tires__g">
+    <div class="tire"><img src="t/terrahuntermt.webp" alt="Venom Power Terra Hunter M/T"><b>Terra Hunter M/T</b><span>Mud terrain</span></div>
+    <div class="tire"><img src="t/terrahunterrt.webp" alt="Venom Power Terra Hunter R/T"><b>Terra Hunter R/T</b><span>Rugged terrain</span></div>
+    <div class="tire"><img src="t/trailhunterats.webp" alt="Venom Power Trail Hunter A/T"><b>Trail Hunter A/T</b><span>All terrain</span></div>
+    <div class="tire"><img src="t/swampthingmt.webp" alt="Venom Power Swamp Thing M/T"><b>Swamp Thing M/T</b><span>Extreme mud</span></div>
+  </div>
+  <p class="note"><strong>Launch is wheels only.</strong> Wheel-and-tyre packages and mount and balance
+    are not switched on yet. Tell us the tyre you want on the quote and we will price it separately
+    with the freight stated on its own line.</p>
+</section>
+
+<section class="sec quote" id="quote">
+  <div class="sec__head">
+    <p class="t-eyebrow">Get a quote</p>
+    <h2 class="h-display sec__h">Tell us the truck.<br><em>We check it first.</em></h2>
+    <p class="t-body sec__sub">Fitment is verified against your truck before anything is built. If the
+      numbers do not work we say so, and we will tell you what does.</p>
+  </div>
+  <form class="form" id="quoteForm">
+    <div class="f"><label for="yr">Year</label><input id="yr" name="yr" placeholder="2023" autocomplete="off"></div>
+    <div class="f"><label for="mk">Make</label><input id="mk" name="mk" placeholder="Ford" autocomplete="off"></div>
+    <div class="f"><label for="md">Model</label><input id="md" name="md" placeholder="F-450" autocomplete="off"></div>
+    <div class="f"><label for="cf">Setup</label><select id="cf" name="cf">
+      <option>Dually</option><option>Super single</option><option>Wides (single rear)</option><option>Not sure yet</option>
+    </select></div>
+    <div class="f"><label for="lf">Lift / level</label><select id="lf" name="lf">
+      <option>Stock</option><option>Levelled</option><option>2–4 inch</option><option>6 inch or more</option>
+    </select></div>
+    <div class="f"><label for="wi">Wheel you are after</label><input id="wi" name="wi" placeholder="JTX Centerfire 26x14" autocomplete="off"></div>
+    <div class="f f--wide"><label for="em">Email or phone</label><input id="em" name="em" placeholder="How should we reach you" autocomplete="off"></div>
+  </form>
+  <button class="submit" id="send">Send it over <span>&#8599;</span></button>
+  <p class="sent" id="sent" hidden></p>
+</section>
+
+<p class="foot">Preview build &middot; DROOOLY Wheel &amp; Tire &middot; Tennessee</p>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- the film -------------------------------------------
+   Frames are loaded coarse first (every 16th, then 8th, 4th, 2nd, all)
+   so the whole move is scrubbable almost at once and sharpens as it
+   downloads. Only a window of frames around the playhead is held
+   decoded; the rest stay compressed. The canvas always draws the
+   nearest frame that is READY, so a scroll never waits on a download. */
+
+var COUNT = 150;
+var DECODES_AT_ONCE = 3, WINDOW = 20;
+
+var cv = document.getElementById("film");
+var cx = cv.getContext("2d", {alpha:false});
+var blobs = new Array(COUNT), bitmaps = new Array(COUNT);
+var decoding = 0;
+var position = 0, target = 0, near = true, ready = 0, placed = false;
+
+function resize(){
+  var d = Math.min(window.devicePixelRatio||1, 1.5);
+  cv.width  = Math.round(cv.clientWidth  * d);
+  cv.height = Math.round(cv.clientHeight * d);
+  draw();
+}
+
+/* Named .txt because the host only serves a fixed set of extensions
+   and .bin is not one of them. The bytes are untouched either way:
+   fetch hands back the raw stream regardless of the content type.
+   One file, read as it arrives. The frames inside it are stored
+   coarse-to-fine (every 16th, then 8th, 4th, 2nd, all), so simply
+   reading the stream in order gives the whole move scrubbable within
+   the first few frames and sharpening as the rest land. One request
+   instead of 150, which matters most on a phone. */
+var tail = new Uint8Array(0);
+
+function feed(chunk){
+  var buf = new Uint8Array(tail.length + chunk.length);
+  buf.set(tail, 0); buf.set(chunk, tail.length);
+  var dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), off = 0;
+  while (off + 8 <= buf.length){
+    var idx = dv.getUint32(off, true), len = dv.getUint32(off+4, true);
+    if (len <= 0 || off + 8 + len > buf.length) break;
+    if (idx >= 0 && idx < COUNT && !blobs[idx]){
+      blobs[idx] = new Blob([buf.subarray(off+8, off+8+len)], {type:"image/webp"});
+      ready++;
+    }
+    off += 8 + len;
+  }
+  tail = buf.slice(off);
+  plan();
+  if (ready === 1) draw();
+}
+
+function stream(){
+  fetch("film.txt").then(function(res){
+    if (!res.body || !res.body.getReader){
+      return res.arrayBuffer().then(function(ab){ feed(new Uint8Array(ab)); });
+    }
+    var reader = res.body.getReader();
+    (function pull(){
+      reader.read().then(function(r){
+        if (r.done) return;
+        feed(r.value); pull();
+      }).catch(function(){});
+    })();
+  }).catch(function(){});
+}
+
+/* decode the frames nearest the playhead, weighted ahead of travel */
+function plan(){
+  if (!near || decoding >= DECODES_AT_ONCE) return;
+  var dir = target - position >= 0 ? 1 : -1;
+  var best = -1, bestScore = 1e9;
+  for (var i=0;i<COUNT;i++){
+    if (!blobs[i] || bitmaps[i] || bitmaps[i]===0) continue;
+    var gap = i - position;
+    var score = Math.abs(gap) * (gap*dir < 0 ? 2.2 : 1);
+    if (score < bestScore && Math.abs(gap) <= WINDOW){ bestScore=score; best=i; }
+  }
+  if (best < 0) return;
+  decoding++; bitmaps[best] = 0; /* claimed */
+  createImageBitmap(blobs[best]).then(function(bm){
+    bitmaps[best] = bm; decoding--; draw(); plan();
+  }).catch(function(){ bitmaps[best]=null; decoding--; plan(); });
+}
+
+function release(){
+  for (var i=0;i<COUNT;i++){
+    if (bitmaps[i] && bitmaps[i].close && Math.abs(i-position) > WINDOW*1.6){
+      bitmaps[i].close(); bitmaps[i]=null;
+    }
+  }
+}
+
+function nearestReady(){
+  var p = Math.round(position);
+  for (var r=0;r<COUNT;r++){
+    if (bitmaps[p+r] && bitmaps[p+r].width) return bitmaps[p+r];
+    if (bitmaps[p-r] && bitmaps[p-r].width) return bitmaps[p-r];
+  }
+  return null;
+}
+
+var rect = null;   /* the film's drawn box in CSS px, for the sign */
+
+function draw(){
+  var bm = nearestReady();
+  if (!bm) return;
+  var cw=cv.width, ch=cv.height, iw=bm.width, ih=bm.height;
+  var s = Math.max(cw/iw, ch/ih);
+  var w = iw*s, h = ih*s;
+  cx.drawImage(bm, (cw-w)/2, (ch-h)/2, w, h);
+  var pw=cv.clientWidth, ph=cv.clientHeight;
+  var cs = Math.max(pw/iw, ph/ih);
+  rect = {w:iw*cs, h:ih*cs};
+  rect.x = (pw-rect.w)/2; rect.y = (ph-rect.h)/2;
+  var f = document.getElementById("first");
+  if (f && f.dataset.gone !== "true") f.dataset.gone = "true";
+}
+
+/* ---------------- scroll ---------------------------------------- */
+var hero = document.getElementById("home");
+var msgs = [].slice.call(document.querySelectorAll(".hero__msg"));
+var AT = [[0,.14],[.18,.42],[.46,.70],[.74,1.01]];
+var live = 0;
+var cue = document.getElementById("cue");
+var prog = document.getElementById("prog");
+
+/* Matthew's film crawls through the doorway, which is where its frames
+   are weakest. Linger on the clean forecourt, push through fast, then
+   settle inside. Control points are scroll fraction -> frame. */
+var CURVE = [[0,0],[0.40,24],[0.45,38],[1,COUNT-1]];
+function frameAt(p){
+  for (var i=1;i<CURVE.length;i++){
+    if (p <= CURVE[i][0]){
+      var a=CURVE[i-1], b=CURVE[i];
+      return a[1] + (b[1]-a[1]) * (p-a[0]) / Math.max(1e-6, b[0]-a[0]);
+    }
+  }
+  return COUNT-1;
+}
+
+var DOOR = [0.385, 0.425, 0.478];   /* in, peak, out */
+function doorAt(p){
+  if (p <= DOOR[0] || p >= DOOR[2]) return 0;
+  return p < DOOR[1] ? (p-DOOR[0])/(DOOR[1]-DOOR[0])
+                     : 1 - (p-DOOR[1])/(DOOR[2]-DOOR[1]);
+}
+
+/* p, top and width as fractions of the FILM, and opacity */
+/* Keyed off the roofline, measured frame by frame (the blue strip sits
+   at 0.268 of the frame at rest and climbs to 0.137 by the doorway), so
+   the sign rides the building instead of drifting against it. */
+/* ON the building, not floating in the sky: the corrugated fascia
+   between the roofline neon (measured at 0.271 of the frame at rest)
+   and the top of the bay opening. Keyed to the measured strip so it
+   stays mounted as the camera closes in. */
+var SIGN = [
+  [0.000, 0.2814, 0.130, 1],
+  [0.133, 0.2724, 0.145, 1],
+  [0.267, 0.2344, 0.175, 1],
+  [0.333, 0.1974, 0.205, 1],
+  [0.400, 0.1454, 0.250, 0.5],
+  [0.430, 0.0600, 0.320, 0]
+];
+var signEl = document.getElementById("sign");
+function placeSign(p){
+  if (!rect){ signEl.style.opacity = 0; return; }
+  var a = SIGN[0], b = SIGN[SIGN.length-1], t = 1;
+  for (var i=1;i<SIGN.length;i++){
+    if (p <= SIGN[i][0]){
+      a = SIGN[i-1]; b = SIGN[i];
+      t = (p-a[0]) / Math.max(1e-6, b[0]-a[0]);
+      break;
+    }
+  }
+  if (p >= b[0]) { t = 1; }
+  var top = a[1] + (b[1]-a[1])*t;
+  var wid = a[2] + (b[2]-a[2])*t;
+  var op  = a[3] + (b[3]-a[3])*t;
+  var w = wid * rect.w;
+  signEl.style.width = w + "px";
+  signEl.style.left  = (rect.x + rect.w/2 - w/2) + "px";
+  signEl.style.top   = (rect.y + top*rect.h) + "px";
+  signEl.style.opacity = Math.max(0, Math.min(1, op));
+}
+
+function messageAt(p){
+  for (var i=0;i<AT.length;i++) if (p>=AT[i][0] && p<AT[i][1]) return i;
+  /* The gaps between the ranges ARE the cross-fade: show nothing there.
+     Falling through to the last message made it flash out of order on
+     the way through the doorway. */
+  return -1;
+}
+
+function onScroll(){
+  var top = hero.offsetTop, span = hero.offsetHeight - window.innerHeight;
+  var p = Math.max(0, Math.min(1, (window.scrollY - top) / Math.max(1,span)));
+  target = frameAt(p);
+  document.getElementById("door").style.opacity = doorAt(p);
+  placeSign(p);
+  near = window.scrollY < top + hero.offsetHeight + window.innerHeight;
+  var m = messageAt(p);
+  if (m !== live){
+    live = m;
+    for (var i=0;i<msgs.length;i++) msgs[i].dataset.on = (i===m) ? "true" : "false";
+  }
+  if (cue) cue.dataset.gone = p > 0.02 ? "true" : "false";
+  var doc = document.documentElement.scrollHeight - window.innerHeight;
+  if (prog) prog.style.width = (window.scrollY/Math.max(1,doc)*100) + "%";
+  markSection();
+  header(p);
+}
+
+/* The dark pill slides under whichever link is current. Without this it
+   sat at width 0 and the active link was white text on a light bar. */
+var links = [].slice.call(document.querySelectorAll(".hdr__a"));
+var pill = document.getElementById("pill");
+function movePill(){
+  var on = document.querySelector('.hdr__a[data-on="true"]');
+  if (!on || !pill) return;
+  pill.style.width = on.offsetWidth + "px";
+  pill.style.transform = "translateX(" + on.offsetLeft + "px)";
+}
+function markSection(){
+  /* current once its top has passed 45% of the screen */
+  var line = window.scrollY + window.innerHeight * 0.45, pick = 0;
+  for (var i=0;i<links.length;i++){
+    var el = document.querySelector(links[i].getAttribute("href"));
+    if (el && el.offsetTop <= line) pick = i;
+  }
+  var changed = false;
+  for (var j=0;j<links.length;j++){
+    var want = (j===pick) ? "true" : "false";
+    if (links[j].dataset.on !== want){ links[j].dataset.on = want; changed = true; }
+  }
+  if (changed) movePill();
+}
+
+var lastY = 0;
+function header(){
+  var y = window.scrollY, h = document.getElementById("hdr");
+  h.dataset.small = y > 24 ? "true" : "false";
+  h.dataset.hide  = (y > 320 && y > lastY) ? "true" : "false";
+  lastY = y;
+}
+
+/* one clock: glide toward the target, draw, keep the pipeline fed */
+function tick(){
+  var gap = target - position;
+  if (Math.abs(gap) > (COUNT/3)) position = target;
+  else if (Math.abs(gap) > 0.01) position += gap * 0.13;
+  else position = target;
+  draw(); plan(); release();
+  if (rect && !placed){ placed = true; onScroll(); }
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- number drums ---------------------------------- */
+function odo(el){
+  var n = String(el.dataset.n), out = "";
+  for (var i=0;i<n.length;i++){
+    out += '<span class="odo__d" data-i="'+i+'">';
+    for (var d=0;d<=9;d++) out += "<i>"+d+"</i>";
+    out += "</span>";
+  }
+  el.innerHTML = out;
+  var ds = el.querySelectorAll(".odo__d");
+  for (var j=0;j<ds.length;j++){
+    (function(k, digit){
+      setTimeout(function(){
+        digit.style.transform = "translateY(-"+ Number(n[k]) +"em)";
+      }, 240 + k*70);
+    })(j, ds[j]);
+  }
+}
+
+/* ---------------- start ----------------------------------------- */
+function bar(){ /* the preloader never blocks: it leaves on a timer */
+  var i = document.getElementById("preBar"), t0 = Date.now();
+  (function step(){
+    var f = Math.min(1, (Date.now()-t0)/2000);
+    i.style.width = (f*100)+"%";
+    if (f<1) requestAnimationFrame(step);
+  })();
+  setTimeout(function(){
+    document.getElementById("pre").dataset.gone = "true";
+    var o = document.querySelectorAll(".odo");
+    for (var k=0;k<o.length;k++) odo(o[k]);
+  }, 2100);
+}
+
+function setBar(){
+  /* the phone address-bar allowance: anything on a pinned bottom edge
+     has to clear it or it hides behind the bar as it shows and goes */
+  var big = window.innerHeight, small = window.visualViewport
+    ? window.visualViewport.height : big;
+  document.documentElement.style.setProperty("--bar",
+    Math.max(0, Math.round(big - small)) + "px");
+}
+
+window.addEventListener("scroll", onScroll, {passive:true});
+window.addEventListener("resize", function(){ resize(); setBar(); onScroll(); movePill(); });
+document.fonts && document.fonts.ready.then(movePill);
+setBar(); resize(); onScroll(); movePill(); stream(); bar(); tick();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* Real wheels from the DROOOLY catalog. Prices only where the catalog
+   carries one: the rest are MAP-restricted, so they say so rather than
+   showing a number we are not allowed to advertise. Ordered dually
+   first, and no two lookalikes next to each other. */
+var WHEELS = [
+  {b:"JTX Forged", m:"Centerfire", g:"dually", img:"centerfire", p:897,
+   r:["Dually","Super single","22–30in"], f:["#cfd3d8","#8e949c","#17181b","#2b2d31"]},
+  {b:"Amani Forged", m:"Allora", g:"dually", img:"allora", p:null,
+   r:["Dually","Forged"], f:["#d7dade","#15161a","#6d7278"]},
+  {b:"American Force", m:"6N33 Barrage SD", g:"dually", img:"6n33barragesd", p:null,
+   r:["Dually","Super single"], f:["#c9ced4","#1a1b1f","#7e848b"]},
+  {b:"KG1 Forged", m:"KD115 Guilttrip", g:"dually", img:"kd115guilttrip", p:null,
+   r:["Dually","Forged"], f:["#babfc6","#101114","#4a4e55"]},
+  {b:"JTX Forged", m:"Combat", g:"dually", img:"combat", p:1373,
+   r:["Dually","Super single","8-lug HD"], f:["#cfd3d8","#8e949c","#17181b"]},
+  {b:"Hostile", m:"H142 Warrior", g:"wides", img:"h142warrior", p:774,
+   r:["Single","Wide"], f:["#15161a","#9aa0a7","#3a3d43"]},
+  {b:"Method Race Wheels", m:"MR305 NV", g:"wides", img:"mr305nv", p:355,
+   r:["Single","Cast"], f:["#2c2f34","#b7bcc3","#141518"]},
+  {b:"Fuel", m:"FFC130 Impulse", g:"wides", img:"ffc130impulseconcave", p:null,
+   r:["Single","Concave"], f:["#16171b","#c3c8ce","#5b6068"]},
+  {b:"Price Designs", m:"Pro-R Black Machined", g:"sxs", img:"pro-r-black-machined", p:null,
+   r:["Side-by-side","Beadlock"], f:["#16171b","#c7ccd2"]},
+  {b:"Price Designs", m:"Pro-R Black Chrome", g:"sxs", img:"pro-r-black-chrome", p:null,
+   r:["Side-by-side","Beadlock"], f:["#111216","#dfe3e8"]},
+  {b:"Price Designs", m:"Pro-R Purple Black", g:"sxs", img:"pro-r-purple-black", p:null,
+   r:["Side-by-side","Beadlock"], f:["#6c3fb5","#15161a"]}
+];
+
+var rail = document.getElementById("rail");
+function card(w){
+  var price = w.p ? ('<div class="card__p">$' + w.p + '<small>per wheel, before tyres</small></div>')
+                  : '<div class="card__p">Price on request<small>brand sets the advertised floor</small></div>';
+  return '<article class="card" data-g="' + w.g + '">' +
+    '<div class="stage">' +
+      '<img class="stage__rf" src="w/' + w.img + '.webp" alt="" aria-hidden="true">' +
+      '<div class="stage__sh"></div>' +
+      '<img class="stage__w" src="w/' + w.img + '.webp" alt="' + w.b + ' ' + w.m + '" loading="lazy">' +
+    '</div>' +
+    '<p class="card__b">' + w.b + '</p>' +
+    '<h3 class="card__m">' + w.m + '</h3>' +
+    '<div class="card__r">' + w.r.map(function(t){return '<span class="tag">'+t+'</span>';}).join("") + '</div>' +
+    '<div class="card__f">' + price +
+      '<div class="dots">' + w.f.map(function(c){return '<i class="dot" style="background:'+c+'"></i>';}).join("") + '</div>' +
+    '</div></article>';
+}
+rail.innerHTML = WHEELS.map(card).join("");
+
+/* filters */
+var chips = [].slice.call(document.querySelectorAll("#filters .chip"));
+chips.forEach(function(c){
+  c.addEventListener("click", function(){
+    chips.forEach(function(o){ o.dataset.on = (o===c) ? "true" : "false"; });
+    var f = c.dataset.f;
+    [].forEach.call(rail.children, function(el){
+      el.hidden = !(f === "all" || el.dataset.g === f);
+    });
+    rail.scrollTo({left:0, behavior:"smooth"});
+  });
+});
+
+/* the wheel turns a little as the rail moves, so it reads as an object
+   on a floor rather than a picture pasted onto the card */
+function spin(){
+  var mid = rail.scrollLeft + rail.clientWidth/2;
+  [].forEach.call(rail.children, function(el){
+    var c = el.offsetLeft + el.offsetWidth/2;
+    var w = el.querySelector(".stage__w");
+    if (w) w.style.setProperty("--spin", ((c-mid)/26).toFixed(2) + "deg");
+  });
+}
+rail.addEventListener("scroll", spin, {passive:true});
+spin();
+
+/* ---- the shop wall, which keeps climbing while the section is pinned */
+var WALL = ["centerfire","allora","6n33barragesd","kd115guilttrip","combat",
+            "h142warrior","mr305nv","ffc130impulseconcave","pro-r-black-chrome",
+            "pro-r-purple-black","pro-r-black-machined","centerfire",
+            "kd115guilttrip","h142warrior","allora","combat","mr305nv","centerfire"];
+var wall = document.getElementById("wall");
+wall.innerHTML = WALL.concat(WALL).map(function(n){
+  return '<img src="w/'+n+'.webp" alt="" aria-hidden="true" loading="lazy">';
+}).join("");
+
+var shop = document.getElementById("shop");
+function wallScroll(){
+  var top = shop.offsetTop, span = shop.offsetHeight - window.innerHeight;
+  var p = (window.scrollY - top) / Math.max(1, span);
+  if (p < -0.3 || p > 1.3) return;
+  p = Math.max(0, Math.min(1, p));
+  wall.style.transform = "translateY(" + (-p * 46) + "%)";
+}
+
+/* ---- the brand wall, overlapped so the next card shows early ------ */
+var BRANDS = [
+  ["JTX Forged","Forged"],["American Force","Forged"],["Price Designs","Beadlock"],
+  ["KG1 Forged","Forged"],["Amani Forged","Forged"],["Fenix Forged","Forged"],
+  ["Hostile","Cast"],["Fuel","Cast"],["Method Race Wheels","Cast"],
+  ["Black Rhino","Cast"],["KMC Forged","Forged"],["Raceline Wheels","Cast"],
+  ["TIS Wheels","Cast"],["AXE Offroad","Cast"],["Arkon Off-Road","Cast"],
+  ["Cali Off-Road","Cast"],["Hardrock Offroad","Cast"],["Hardcore Off-Road","Cast"],
+  ["Fittipaldi Off Road","Cast"],["Vision Wheel","Cast"],["XF Offroad","Cast"],
+  ["Liberty Wheels","Cast"]
+];
+var TONE = ["#13233f","#1c2b46","#122b55","#0f1f3a","#1a2340","#15304f",
+            "#101b30","#1d2742","#12243d","#172c4a","#0e1a2e","#1b2a44"];
+document.getElementById("brandRow").innerHTML = BRANDS.map(function(b,i){
+  return '<div class="brand" style="background:'+TONE[i%TONE.length]+
+    ';z-index:'+(BRANDS.length-i)+'">'+b[0]+'<small>'+b[1]+'</small></div>';
+}).join("");
+
+/* ---- the quote form: a preview, so it says so instead of pretending */
+document.getElementById("send").addEventListener("click", function(){
+  var f = document.getElementById("quoteForm");
+  var truck = [f.yr.value, f.mk.value, f.md.value].filter(Boolean).join(" ").trim();
+  var out = document.getElementById("sent");
+  out.hidden = false;
+  out.textContent = truck
+    ? "Preview build, so nothing was sent. On the live site this would reach the fitment desk as: "
+      + truck + ", " + f.cf.value + ", " + f.lf.value + "."
+    : "Preview build, so nothing was sent. Add the year, make and model and it will read back what the fitment desk would get.";
+});
+
+window.addEventListener("scroll", wallScroll, {passive:true});
+window.addEventListener("resize", function(){ wallScroll(); spin(); });
+wallScroll();
+})();
+</script>
+</body>
+</html>

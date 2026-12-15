@@ -1,0 +1,8 @@
+/* Every number on the site is a row of drums. Each drum carries 0-9 and
+   spins to its digit, so a number arriving reads as machinery settling
+   rather than text appearing. */
+.odo{display:inline-flex;overflow:hidden;line-height:1;vertical-align:baseline}
+.odo__drum{display:block;overflow:hidden;height:1em}
+.odo__strip{display:flex;flex-direction:column;
+  transition:transform 1.05s var(--ease)}
+.odo__strip span{height:1em;display:flex;align-items:center;justify-content:center}

@@ -1,0 +1,8 @@
+.pre{position:fixed;inset:0;z-index:200;background:var(--ink);
+  display:grid;place-items:center;transition:opacity .6s var(--ease)}
+.pre[data-out="true"]{opacity:0;pointer-events:none}
+.pre__mark{width:min(46vw,360px);height:auto;opacity:.96}
+.pre__bar{position:absolute;left:50%;bottom:38%;transform:translateX(-50%);
+  width:min(46vw,360px);height:2px;background:rgba(247,245,242,.14);overflow:hidden}
+.pre__bar i{display:block;height:100%;width:0;background:var(--blue);
+  transition:width .35s linear}

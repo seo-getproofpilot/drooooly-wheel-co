@@ -1,0 +1,68 @@
+.hdr{position:fixed;top:14px;left:50%;transform:translate(-50%,0);z-index:120;
+  width:min(1320px,calc(100% - 28px));
+  display:flex;align-items:center;gap:14px;
+  padding:11px 11px 11px 22px;border-radius:999px;
+  background:rgba(247,245,242,.9);color:#15171b;
+  box-shadow:0 18px 44px rgba(0,0,0,.34);
+  transition:transform .5s var(--ease),padding .4s var(--ease),background .3s}
+/* Blurring a moving film on every frame is too expensive on touch and
+   narrow screens, so there the pill is simply solid. */
+@media (hover:hover) and (min-width:861px){
+  .hdr{backdrop-filter:blur(16px) saturate(1.3)}
+}
+.hdr[data-small="true"]{padding:7px 7px 7px 18px}
+.hdr[data-hidden="true"]{transform:translate(-50%,-150%)}
+
+.hdr__logo img{height:17px;width:auto}
+.hdr__links{display:flex;align-items:center;gap:2px;margin-left:auto;position:relative}
+.hdr__links a{position:relative;z-index:1;font-size:12.5px;font-weight:500;
+  padding:9px 13px;border-radius:999px;color:#2a2d33;white-space:nowrap;
+  transition:color .25s var(--ease)}
+.hdr__links a[data-on="true"]{color:#fff;font-weight:600}
+/* the dark pill slides to the section you are in */
+.hdr__pill{position:absolute;z-index:0;top:0;height:100%;border-radius:999px;
+  background:var(--ink);transition:transform .5s var(--ease),width .5s var(--ease);
+  will-change:transform,width}
+/* a lighter pill follows the cursor */
+.hdr__ghost{position:absolute;z-index:0;top:0;height:100%;border-radius:999px;
+  background:rgba(0,0,0,.06);opacity:0;
+  transition:transform .32s var(--ease),width .32s var(--ease),opacity .25s}
+.hdr__links:hover .hdr__ghost{opacity:1}
+
+.hdr__call{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;
+  background:var(--blue);color:#fff;border-radius:999px;padding:7px 7px 7px 18px;
+  white-space:nowrap;transition:filter .2s}
+.hdr__call:hover{filter:brightness(1.12)}
+.hdr__call i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  background:var(--ink);color:#fff;font-style:normal;font-size:12px}
+
+/* how far down the page you are */
+.hdr__prog{position:absolute;left:22px;right:22px;bottom:4px;height:1.5px;
+  background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden}
+.hdr__prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}
+
+.hdr__burger{display:none;margin-left:auto;width:38px;height:38px;border-radius:50%;
+  align-items:center;justify-content:center;background:rgba(0,0,0,.06)}
+.hdr__burger span{display:block;width:16px;height:1.5px;background:#15171b;position:relative}
+.hdr__burger span::before,.hdr__burger span::after{content:"";position:absolute;left:0;
+  width:16px;height:1.5px;background:#15171b}
+.hdr__burger span::before{top:-5px}.hdr__burger span::after{top:5px}
+
+.sheet{position:fixed;inset:0;z-index:130;background:var(--ink);
+  padding:calc(90px + env(safe-area-inset-top)) var(--gutter) 40px;
+  display:flex;flex-direction:column;gap:6px;
+  transform:translateY(-100%);transition:transform .55s var(--ease)}
+.sheet[data-open="true"]{transform:translateY(0)}
+.sheet a{display:flex;align-items:baseline;gap:16px;padding:12px 0;
+  border-bottom:1px solid rgba(247,245,242,.1)}
+.sheet a b{font-family:var(--font-saira);font-weight:900;
+  font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:30px;color:var(--white)}
+.sheet a i{font-style:normal;font-size:11px;color:var(--blue-2);min-width:22px}
+.sheet__close{position:absolute;top:26px;right:var(--gutter);width:40px;height:40px;
+  border-radius:50%;background:rgba(247,245,242,.1);color:var(--white);font-size:18px}
+
+@media (max-width:860px){
+  .hdr__links{display:none}
+  .hdr__burger{display:flex}
+  .hdr__call{display:none}
+}

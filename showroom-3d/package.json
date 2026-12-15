@@ -1,0 +1,18 @@
+{
+  "name": "droooly-showroom",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 5313",
+    "build": "next build",
+    "start": "next start -p 5313"
+  },
+  "dependencies": {
+    "next": "^15.1.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.171.0",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18"
+  }
+}

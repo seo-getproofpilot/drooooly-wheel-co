@@ -1,0 +1,75 @@
+/* The hero is four screens tall with one pinned screen inside it: the
+   canvas stays still while the scroll plays the film through it. */
+.hero{position:relative;height:400svh}
+.hero__pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero__canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+/* The first frame is in the HTML as a picture, so there is something real
+   on screen before a single line of script has run. It is handed over the
+   moment the canvas draws. */
+.hero__first{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;
+  transition:opacity .4s var(--ease)}
+.hero__first[data-done="true"]{opacity:0}
+.hero__scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,12,.72) 0%,rgba(11,11,12,.12) 22%,
+      rgba(11,11,12,0) 46%,rgba(11,11,12,.42) 82%,rgba(11,11,12,.88) 100%)}
+
+.hero__msgs{position:absolute;inset:0;z-index:3;
+  padding:84px var(--gutter) calc(150px + var(--bar));
+  display:grid;align-content:center}
+.hero__msg{grid-area:1/1;opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease)}
+.hero__msg[data-on="true"]{opacity:1;pointer-events:auto}
+/* the opener sits high, so the truck stays readable under it */
+.hero__msg--centre{text-align:center;justify-self:center;max-width:none;
+  align-self:start}
+.hero__msg--left{justify-self:start;max-width:40ch;text-align:left}
+.hero__msg--right{justify-self:end;max-width:40ch;text-align:left}
+
+/* The opener is the full-width statement. The three messages after it are
+   a title plus a paragraph, so they take a smaller size — at opener size
+   "Side-by-side." broke across two lines mid-word. */
+.hero__h{color:var(--white)}
+.hero__msg--centre .hero__h{font-size:clamp(44px,11.2vw,164px)}
+.hero__msg--left .hero__h,
+.hero__msg--right .hero__h{font-size:clamp(30px,4.6vw,62px);
+  font-variation-settings:"wdth" 70}
+.hero__h em{font-style:normal;color:var(--blue)}
+.hero__sub{margin:18px 0 0;font-size:clamp(14px,1.5vw,18px);line-height:1.55;
+  color:rgba(247,245,242,.78)}
+.hero__msg--centre .hero__sub{margin-inline:auto;max-width:38ch}
+.hero__kicker{font-size:clamp(28px,4.4vw,56px);color:var(--white);margin:0 0 14px}
+
+/* Odometers sit on the bottom edge, so they clear the phone address bar. */
+.hero__feet{position:absolute;left:0;right:0;z-index:4;
+  bottom:calc(22px + var(--bar));padding:0 var(--gutter);
+  display:flex;align-items:flex-end;justify-content:flex-end;gap:20px}
+.hero__stats{display:flex;gap:clamp(18px,3.4vw,52px)}
+/* centred on the screen, not on what is left beside the stats */
+.hero__cue{position:absolute;left:50%;bottom:62px;transform:translateX(-50%)}
+.hero__stat{display:flex;align-items:center;gap:10px}
+.hero__stat b{font-family:var(--font-saira);font-weight:900;
+  font-variation-settings:"wdth" 70;font-size:clamp(20px,2.4vw,30px);
+  line-height:1;color:var(--white);display:flex}
+.hero__stat span{font-size:12px;line-height:1.25;color:rgba(247,245,242,.6);max-width:11ch}
+.hero__stat i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:rgba(7,91,230,.18);color:var(--blue-2);font-style:normal;font-size:13px}
+
+.hero__cue{display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.06em;color:rgba(247,245,242,.72);
+  transition:opacity .4s var(--ease)}
+.hero__cue[data-gone="true"]{opacity:0}
+.hero__arrows{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(247,245,242,.3)}
+.hero__arrows span{display:block;width:8px;height:8px;border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);
+  animation:heroBlink 1.6s var(--ease) infinite}
+.hero__arrows span:last-child{margin-top:-6px;animation-delay:.18s}
+@keyframes heroBlink{0%,100%{opacity:.25}50%{opacity:1}}
+
+@media (max-width:760px){
+  .hero__msg--left,.hero__msg--right{justify-self:start;max-width:none}
+  .hero__feet{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero__stats{margin-left:0;width:100%;justify-content:space-between;gap:12px}
+  .hero__stat span{font-size:11px}
+}

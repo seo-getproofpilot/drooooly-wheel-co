@@ -1,0 +1,82 @@
+/* ======================================================================
+   DROOOLY SHOWROOM — design tokens
+   Palette read off Matthew's build, not invented: ink, cream, the two
+   blues, paper and navy. "hot" is the colour type heats up to while it
+   moves — blue on dark ground, white wherever the ground is already blue.
+   ====================================================================== */
+:root{
+  --ink:#0b0b0c;
+  --coal:#151517;
+  --steel:#8f9297;
+  --bone:#e8e4dd;
+  --white:#f7f5f2;
+  --blue:#075be6;
+  --blue-2:#3484ff;
+  --deep-blue:#0442a8;
+  --paper:#f6f4f1;
+  --navy:#11203a;
+  --hot:var(--blue-2);
+
+  /* one ease for the whole site */
+  --ease:cubic-bezier(0.16,1,0.3,1);
+
+  /* side gutter: 4% of width, never under 20 or over 72 */
+  --gutter:clamp(20px,4vw,72px);
+
+  /* the address-bar allowance: largest viewport height minus smallest.
+     Anything standing on the bottom edge of a pinned section clears it. */
+  --bar:0px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);
+  color:var(--white);
+  font-family:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.5;
+  overflow-x:clip;
+}
+img,svg,canvas,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:4px}
+
+/* ---- type -------------------------------------------------------------
+   One family for headlines: Saira, carrying its WIDTH axis. Headlines sit
+   compressed at 62% and stretch — that width axis is the recurring idea in
+   the typography, not decoration. */
+.h-display{
+  font-family:var(--font-saira),"Arial Narrow",sans-serif;
+  font-weight:900;
+  font-variation-settings:"wdth" 62;
+  text-transform:uppercase;
+  line-height:.84;
+  letter-spacing:-.012em;
+  margin:0;
+}
+.t-body{font-size:17px;line-height:1.5;color:rgba(247,245,242,.72)}
+.t-eyebrow{
+  font-family:var(--font-saira),sans-serif;
+  font-weight:800;font-variation-settings:"wdth" 75;
+  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--blue-2);
+}
+
+/* a section is one screen, always */
+.section{position:relative;width:100%}
+.section--screen{min-height:100svh}
+
+/* Nothing decorative runs while its section is off screen. A running
+   animation costs style work on every frame even when nobody can see it. */
+[data-asleep="true"] *,
+[data-asleep="true"]{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
