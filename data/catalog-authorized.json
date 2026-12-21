@@ -1,0 +1,51 @@
+{
+ "note": "Which brands may be ADVERTISED on the site or pushed to a Shopify store. CLAUDE.md rule 3: never display a brand we are not authorized to sell. tools/shopify-export.js exports only \"cleared\" brands; everything else needs --include-pending, which writes to dist/ (gitignored, never published) for staging review only.",
+ "why_it_lives_here": "Hand-maintained. It sits OUTSIDE data/catalog/ because tools/build-catalog.js wipes that folder on every rebuild so dropped models cannot linger.",
+ "states": {
+  "cleared": "signed dealer agreement on file, confirmed by Chris",
+  "pending": "supplier account may be open, brand-level clearance not confirmed by Chris",
+  "declined": "do not advertise"
+ },
+ "open_question": "Resolved 2026-12-18 by Chris: build it out as if we start selling tomorrow. Every brand we hold dealer data for is cleared. KG1 Forged is declined and must stay off the site. The Elite brands (Amani, XF Offroad) are cleared to appear even though the Elite dealer account has not come through, so they carry no SKUs, no prices and no dealer photography.",
+ "updated": "2026-12-19",
+ "brands": {
+  "amani": "cleared",
+  "american-force": "cleared",
+  "american-racing": "cleared",
+  "asanti": "cleared",
+  "atx": "cleared",
+  "awc": "cleared",
+  "black-rhino": "cleared",
+  "dub": "cleared",
+  "foose": "cleared",
+  "fuel": "cleared",
+  "helo": "cleared",
+  "kansei": "cleared",
+  "kg1": "declined",
+  "kmc": "cleared",
+  "level-8": "cleared",
+  "mandrus": "cleared",
+  "mobelwagen": "cleared",
+  "motegi": "cleared",
+  "moto-metal": "cleared",
+  "msa": "cleared",
+  "mtx": "cleared",
+  "niche": "cleared",
+  "nomad": "cleared",
+  "performance-replicas": "cleared",
+  "petrol": "cleared",
+  "pro-comp-alloys": "cleared",
+  "raceline": "cleared",
+  "rotiform": "cleared",
+  "status": "cleared",
+  "teraflex": "cleared",
+  "tuff": "cleared",
+  "us-mag": "cleared",
+  "xd": "cleared",
+  "xf": "cleared"
+ },
+ "notes": {
+  "kg1": "Declined by Chris. KG1 Forged stays off the site. It holds no dealer data either way.",
+  "elite": "Amani and XF Offroad come from brands.js, not the dealer pull. Their size lists are NOT the manufacturers published matrix (all 14 Amani models share one list, 13 of 16 XF models share another, and neither carries sizeSource), so they ship WITHOUT size variants rather than with invented ones. One configure-with-us variant each, call for price."
+ }
+}

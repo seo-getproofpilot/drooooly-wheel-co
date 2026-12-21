@@ -30,3 +30,32 @@ __pycache__/
 
 # rendered email previews (tools/email/promo.mjs)
 emails/out/
+
+# Private DROOOLY material pulled from the seo@ Claude account (operating agreement,
+# partner deal numbers, chats). Kept local so it never ships with the site.
+docs/seo-account/
+
+# Shopify import files built by tools/shopify-export.js. Regenerated from
+# data/catalog/ on demand, and the --include-pending variant deliberately
+# contains brands we are not cleared to advertise, so it never ships.
+dist/
+
+# Generated dealer catalog. tools/build-catalog.js wipes and rebuilds it from
+# the Desktop dealer pull, so it is an output and not a source. It is also 28 MB
+# of our whole sourcing and pricing position, and this repo is public.
+data/catalog/
+
+# Supplier price and photo snapshots (tools/pull-allied-advertised.mjs,
+# tools/pull-wheelpros-public.mjs) and the sitemap caches they keep. The figures
+# are public ones, but together they map our entire catalog to its suppliers.
+data/suppliers/
+
+# Raceline's MAP letter and the SEMA Wheel and Tire Council install and cleaning
+# guides. The WTC sheets are SEMA's copyright, not ours (LAUNCH-CHECKLIST 8.16),
+# so committing them to a public repo would republish the artwork.
+docs/suppliers/
+
+# Shopify build notes. They name another client's staging store, the account the
+# Partner org sits on, and where its passkey lives. None of that belongs in a
+# public repo, so the file stays local.
+docs/shopify-build.md
